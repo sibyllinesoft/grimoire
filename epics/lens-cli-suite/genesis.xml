@@ -1,0 +1,1155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genesis xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+         xsi:noNamespaceSchemaLocation="../../rules/genesis.xsd"
+         version="1.0">
+  
+  <!-- Project Metadata -->
+  <metadata>
+    <projectName>Lens Agent CLI Suite</projectName>
+    <epicName>lens-cli-suite</epicName>
+    <created>2025-01-13T00:00:00Z</created>
+    <lastModified>2025-01-13T00:00:00Z</lastModified>
+    <version>1.0.0</version>
+    <complexity>High</complexity>
+    <estimatedDuration>3-4 weeks</estimatedDuration>
+    <priority>Critical</priority>
+    <tags>
+      <tag>rust</tag>
+      <tag>cli-tools</tag>
+      <tag>monorepo</tag>
+      <tag>performance-critical</tag>
+      <tag>agent-tooling</tag>
+    </tags>
+  </metadata>
+
+  <!-- Strategic Vision -->
+  <vision>
+    <problemStatement>
+      Grimoire agents require specialized CLI tools for Lens SPI integration that provide consistent interfaces, 
+      performance guarantees, and deterministic output suitable for agent consumption. Current tooling lacks 
+      the performance characteristics and standardized output formats needed for production agent workflows.
+    </problemStatement>
+    
+    <objectives>
+      <objective id="obj1">Create unified Rust SDK for all Lens SPI interactions with performance budgets</objective>
+      <objective id="obj2">Implement 10 specialized CLI tools with consistent JSONL output and error handling</objective>
+      <objective id="obj3">Establish 4-phase delivery pipeline enabling parallel development after foundation</objective>
+      <objective id="obj4">Achieve performance targets: 200ms CPU, 256MB memory, 1000ms wall time</objective>
+      <objective id="obj5">Enable mock-driven development with seamless production SPI integration</objective>
+    </objectives>
+    
+    <successCriteria>
+      <criterion id="sc1">All 11 artifacts (SDK + 10 CLIs) pass performance budgets under load</criterion>
+      <criterion id="sc2">Mock SPI enables 100% offline development and testing</criterion>
+      <criterion id="sc3">JSONL output format provides deterministic, parseable results</criterion>
+      <criterion id="sc4">Integration tests validate real SPI compatibility</criterion>
+      <criterion id="sc5">Documentation and examples enable immediate agent adoption</criterion>
+    </successCriteria>
+    
+    <constraints>
+      <constraint type="performance">Strict performance budgets must be validated continuously</constraint>
+      <constraint type="compatibility">Must work with existing Lens SPI without modifications</constraint>
+      <constraint type="consistency">All CLI tools must follow identical patterns and interfaces</constraint>
+      <constraint type="testability">Mock SPI must provide realistic development environment</constraint>
+    </constraints>
+  </vision>
+
+  <!-- Technical Architecture -->
+  <architecture>
+    <overview>
+      Rust monorepo with shared SDK library and 10 specialized CLI binaries. Foundation-first approach 
+      ensures consistency and enables parallel development. Mock SPI provides development isolation.
+    </overview>
+    
+    <components>
+      <component id="lens-cli-sdk">
+        <name>Lens CLI SDK</name>
+        <type>Library</type>
+        <description>Shared Rust library providing Lens SPI client, performance monitoring, and common utilities</description>
+        <technologies>Rust, Tokio, Clap, Serde, Reqwest</technologies>
+        <responsibilities>
+          <responsibility>SPI client abstraction with connection pooling</responsibility>
+          <responsibility>Performance budget enforcement and monitoring</responsibility>
+          <responsibility>Common CLI patterns and error handling</responsibility>
+          <responsibility>JSONL output formatting utilities</responsibility>
+          <responsibility>Mock SPI integration for development</responsibility>
+        </responsibilities>
+      </component>
+      
+      <component id="sripgrep">
+        <name>Smart Ripgrep (sripgrep)</name>
+        <type>CLI Tool</type>
+        <description>Context-aware code search with semantic understanding</description>
+        <dependencies>lens-cli-sdk</dependencies>
+        <responsibilities>
+          <responsibility>Pattern matching with semantic context</responsibility>
+          <responsibility>Multi-file search with relevance ranking</responsibility>
+          <responsibility>JSONL output with match context</responsibility>
+        </responsibilities>
+      </component>
+      
+      <component id="scontext">
+        <name>Smart Context (scontext)</name>
+        <type>CLI Tool</type>
+        <description>Intelligent context extraction and summarization</description>
+        <dependencies>lens-cli-sdk</dependencies>
+        <responsibilities>
+          <responsibility>Context window optimization</responsibility>
+          <responsibility>Semantic relevance filtering</responsibility>
+          <responsibility>Multi-format context aggregation</responsibility>
+        </responsibilities>
+      </component>
+      
+      <component id="spatch">
+        <name>Smart Patch (spatch)</name>
+        <type>CLI Tool</type>
+        <description>Semantic code patching with validation</description>
+        <dependencies>lens-cli-sdk</dependencies>
+        <responsibilities>
+          <responsibility>AST-aware code modifications</responsibility>
+          <responsibility>Patch validation and rollback</responsibility>
+          <responsibility>Multi-file atomic updates</responsibility>
+        </responsibilities>
+      </component>
+      
+      <component id="simpact">
+        <name>Smart Impact (simpact)</name>
+        <type>CLI Tool</type>
+        <description>Change impact analysis and dependency mapping</description>
+        <dependencies>lens-cli-sdk</dependencies>
+        <responsibilities>
+          <responsibility>Dependency graph analysis</responsibility>
+          <responsibility>Change propagation prediction</responsibility>
+          <responsibility>Risk assessment scoring</responsibility>
+        </responsibilities>
+      </component>
+      
+      <component id="sgraph">
+        <name>Smart Graph (sgraph)</name>
+        <type>CLI Tool</type>
+        <description>Code relationship visualization and analysis</description>
+        <dependencies>lens-cli-sdk</dependencies>
+        <responsibilities>
+          <responsibility>Call graph generation</responsibility>
+          <responsibility>Module dependency visualization</responsibility>
+          <responsibility>Circular dependency detection</responsibility>
+        </responsibilities>
+      </component>
+      
+      <component id="sdiffx">
+        <name>Smart Diff Extended (sdiffx)</name>
+        <type>CLI Tool</type>
+        <description>Semantic-aware diff with change classification</description>
+        <dependencies>lens-cli-sdk</dependencies>
+        <responsibilities>
+          <responsibility>Semantic change detection</responsibility>
+          <responsibility>Change type classification</responsibility>
+          <responsibility>Impact severity assessment</responsibility>
+        </responsibilities>
+      </component>
+      
+      <component id="srefactor">
+        <name>Smart Refactor (srefactor)</name>
+        <type>CLI Tool</type>
+        <description>Automated refactoring with safety validation</description>
+        <dependencies>lens-cli-sdk</dependencies>
+        <responsibilities>
+          <responsibility>Safe automated refactoring</responsibility>
+          <responsibility>Refactoring pattern application</responsibility>
+          <responsibility>Pre/post validation</responsibility>
+        </responsibilities>
+      </component>
+      
+      <component id="sdoc">
+        <name>Smart Documentation (sdoc)</name>
+        <type>CLI Tool</type>
+        <description>Intelligent documentation generation and validation</description>
+        <dependencies>lens-cli-sdk</dependencies>
+        <responsibilities>
+          <responsibility>Auto-generated documentation</responsibility>
+          <responsibility>Documentation consistency validation</responsibility>
+          <responsibility>Coverage gap identification</responsibility>
+        </responsibilities>
+      </component>
+      
+      <component id="sqa">
+        <name>Smart QA (sqa)</name>
+        <type>CLI Tool</type>
+        <description>Code quality analysis and improvement suggestions</description>
+        <dependencies>lens-cli-sdk</dependencies>
+        <responsibilities>
+          <responsibility>Multi-dimensional quality analysis</responsibility>
+          <responsibility>Improvement recommendation engine</responsibility>
+          <responsibility>Technical debt quantification</responsibility>
+        </responsibilities>
+      </component>
+      
+      <component id="shealth">
+        <name>Smart Health (shealth)</name>
+        <type>CLI Tool</type>
+        <description>System health monitoring and diagnostics</description>
+        <dependencies>lens-cli-sdk</dependencies>
+        <responsibilities>
+          <responsibility>Performance monitoring</responsibility>
+          <responsibility>Health check automation</responsibility>
+          <responsibility>Diagnostic report generation</responsibility>
+        </responsibilities>
+      </component>
+    </components>
+    
+    <dataFlow>
+      <description>
+        All CLI tools consume the shared SDK for SPI communication, performance monitoring, and output formatting.
+        Mock SPI provides development isolation while maintaining production compatibility.
+      </description>
+    </dataFlow>
+    
+    <securityModel>
+      <description>
+        SPI authentication handled centrally in SDK. All external communications secured via HTTPS.
+        Input validation prevents injection attacks. Resource limits prevent DoS conditions.
+      </description>
+    </securityModel>
+    
+    <performanceRequirements>
+      <requirement id="perf1">CPU usage: maximum 200ms per operation</requirement>
+      <requirement id="perf2">Memory usage: maximum 256MB resident set size</requirement>
+      <requirement id="perf3">Wall clock time: maximum 1000ms end-to-end</requirement>
+      <requirement id="perf4">Startup time: maximum 100ms cold start</requirement>
+    </performanceRequirements>
+  </architecture>
+
+  <!-- Execution Plan -->
+  <executionPlan>
+    <phases>
+      <phase id="phase1" name="Foundation" order="1">
+        <description>Establish SDK foundation and CLI contract specification</description>
+        <deliverables>
+          <deliverable>lens-cli-sdk with core functionality</deliverable>
+          <deliverable>CLI contract specification and templates</deliverable>
+          <deliverable>Mock SPI implementation</deliverable>
+          <deliverable>Performance testing framework</deliverable>
+        </deliverables>
+        <gateConditions>
+          <condition>SDK passes all performance budgets</condition>
+          <condition>Mock SPI provides realistic development environment</condition>
+          <condition>CLI contract validated with prototype implementation</condition>
+        </gateConditions>
+      </phase>
+      
+      <phase id="phase2" name="Search Tools" order="2">
+        <description>Implement context and search-focused CLI tools</description>
+        <deliverables>
+          <deliverable>sripgrep - Smart Ripgrep implementation</deliverable>
+          <deliverable>scontext - Smart Context implementation</deliverable>
+        </deliverables>
+        <gateConditions>
+          <condition>Both tools pass performance budgets</condition>
+          <condition>JSONL output format validated</condition>
+          <condition>Integration tests pass with mock SPI</condition>
+        </gateConditions>
+      </phase>
+      
+      <phase id="phase3" name="Core Tools" order="3">
+        <description>Implement core manipulation and analysis tools</description>
+        <deliverables>
+          <deliverable>spatch - Smart Patch implementation</deliverable>
+          <deliverable>simpact - Smart Impact implementation</deliverable>
+          <deliverable>sgraph - Smart Graph implementation</deliverable>
+        </deliverables>
+        <gateConditions>
+          <condition>All tools pass performance budgets</condition>
+          <condition>Complex operations complete within time limits</condition>
+          <condition>Integration tests validate SPI compatibility</condition>
+        </gateConditions>
+      </phase>
+      
+      <phase id="phase4" name="Advanced Tools" order="4">
+        <description>Implement advanced analysis and quality tools</description>
+        <deliverables>
+          <deliverable>sdiffx - Smart Diff Extended implementation</deliverable>
+          <deliverable>srefactor - Smart Refactor implementation</deliverable>
+          <deliverable>sdoc - Smart Documentation implementation</deliverable>
+          <deliverable>sqa - Smart QA implementation</deliverable>
+          <deliverable>shealth - Smart Health implementation</deliverable>
+        </deliverables>
+        <gateConditions>
+          <condition>All tools pass comprehensive performance testing</condition>
+          <condition>Real SPI integration tests pass</condition>
+          <condition>Documentation and examples complete</condition>
+          <condition>Production readiness validated</condition>
+        </gateConditions>
+      </phase>
+    </phases>
+
+    <!-- Task Definitions -->
+    <tasks>
+      <!-- Phase 1: Foundation Tasks -->
+      <task id="task-001">
+        <name>Create Rust Monorepo Structure</name>
+        <description>Set up Cargo workspace with SDK library and CLI binary structure</description>
+        <assignedAgent>rust-backend-developer</assignedAgent>
+        <estimatedDuration>4h</estimatedDuration>
+        <phase>phase1</phase>
+        <dependencies></dependencies>
+        <deliverables>
+          <deliverable>Cargo.toml workspace configuration</deliverable>
+          <deliverable>Directory structure for SDK and CLI tools</deliverable>
+          <deliverable>Common build and test configuration</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>Cargo workspace builds successfully</criterion>
+          <criterion>Directory structure follows Rust conventions</criterion>
+          <criterion>CI configuration validates build process</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="task-002">
+        <name>Implement Core SDK Foundation</name>
+        <description>Build lens-cli-sdk with SPI client, performance monitoring, and common utilities</description>
+        <assignedAgent>rust-backend-developer</assignedAgent>
+        <estimatedDuration>8h</estimatedDuration>
+        <phase>phase1</phase>
+        <dependencies>task-001</dependencies>
+        <deliverables>
+          <deliverable>SPI client with connection pooling</deliverable>
+          <deliverable>Performance budget enforcement</deliverable>
+          <deliverable>Common CLI patterns and error handling</deliverable>
+          <deliverable>JSONL output utilities</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>SPI client successfully connects and authenticates</criterion>
+          <criterion>Performance monitoring tracks CPU, memory, and wall time</criterion>
+          <criterion>Error handling provides structured responses</criterion>
+          <criterion>JSONL output is valid and parseable</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="task-003">
+        <name>Build Mock SPI Implementation</name>
+        <description>Create realistic mock SPI server for development and testing</description>
+        <assignedAgent>rust-backend-developer</assignedAgent>
+        <estimatedDuration>6h</estimatedDuration>
+        <phase>phase1</phase>
+        <dependencies>task-002</dependencies>
+        <deliverables>
+          <deliverable>Mock SPI server with all endpoint implementations</deliverable>
+          <deliverable>Configurable response scenarios</deliverable>
+          <deliverable>Performance simulation capabilities</deliverable>
+          <deliverable>Docker container for consistent deployment</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>Mock SPI responds to all required endpoints</criterion>
+          <criterion>Response format matches real SPI specification</criterion>
+          <criterion>Performance characteristics are configurable</criterion>
+          <criterion>Docker deployment works consistently</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="task-004">
+        <name>Define CLI Contract Specification</name>
+        <description>Create comprehensive CLI interface specification and validation framework</description>
+        <assignedAgent>backend-architect</assignedAgent>
+        <estimatedDuration>4h</estimatedDuration>
+        <phase>phase1</phase>
+        <dependencies>task-002</dependencies>
+        <deliverables>
+          <deliverable>CLI contract specification document</deliverable>
+          <deliverable>Command line argument standards</deliverable>
+          <deliverable>JSONL output schema definitions</deliverable>
+          <deliverable>Error handling and exit code conventions</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>Contract specification covers all CLI patterns</criterion>
+          <criterion>Output schemas are valid JSON Schema</criterion>
+          <criterion>Error handling is comprehensive and consistent</criterion>
+          <criterion>Standards enable automated validation</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="task-005">
+        <name>Build Performance Testing Framework</name>
+        <description>Create comprehensive performance validation and continuous monitoring</description>
+        <assignedAgent>performance-benchmarker</assignedAgent>
+        <estimatedDuration>6h</estimatedDuration>
+        <phase>phase1</phase>
+        <dependencies>task-003</dependencies>
+        <deliverables>
+          <deliverable>Performance test suite with budget validation</deliverable>
+          <deliverable>Continuous monitoring integration</deliverable>
+          <deliverable>Regression detection system</deliverable>
+          <deliverable>Performance reporting dashboard</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>Tests validate all performance budgets</criterion>
+          <criterion>Monitoring detects performance regressions</criterion>
+          <criterion>Reports provide actionable insights</criterion>
+          <criterion>Framework integrates with CI pipeline</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <!-- Phase 2: Search Tools Tasks -->
+      <task id="task-006">
+        <name>Implement sripgrep CLI Tool</name>
+        <description>Build Smart Ripgrep with context-aware search capabilities</description>
+        <assignedAgent>rust-backend-developer</assignedAgent>
+        <estimatedDuration>8h</estimatedDuration>
+        <phase>phase2</phase>
+        <dependencies>task-004,task-005</dependencies>
+        <deliverables>
+          <deliverable>sripgrep binary with full functionality</deliverable>
+          <deliverable>Pattern matching with semantic context</deliverable>
+          <deliverable>Multi-file search with relevance ranking</deliverable>
+          <deliverable>JSONL output with comprehensive match context</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>Search results include semantic context</criterion>
+          <criterion>Relevance ranking improves result quality</criterion>
+          <criterion>Performance budgets are maintained</criterion>
+          <criterion>Output format matches contract specification</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="task-007">
+        <name>Implement scontext CLI Tool</name>
+        <description>Build Smart Context with intelligent extraction and summarization</description>
+        <assignedAgent>rust-backend-developer</assignedAgent>
+        <estimatedDuration>8h</estimatedDuration>
+        <phase>phase2</phase>
+        <dependencies>task-004,task-005</dependencies>
+        <deliverables>
+          <deliverable>scontext binary with context optimization</deliverable>
+          <deliverable>Context window optimization algorithms</deliverable>
+          <deliverable>Semantic relevance filtering</deliverable>
+          <deliverable>Multi-format context aggregation</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>Context extraction optimizes for relevance</criterion>
+          <criterion>Window optimization respects token limits</criterion>
+          <criterion>Multiple input formats are supported</criterion>
+          <criterion>Performance meets budget requirements</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <!-- Phase 3: Core Tools Tasks -->
+      <task id="task-008">
+        <name>Implement spatch CLI Tool</name>
+        <description>Build Smart Patch with semantic code patching and validation</description>
+        <assignedAgent>rust-backend-developer</assignedAgent>
+        <estimatedDuration>10h</estimatedDuration>
+        <phase>phase3</phase>
+        <dependencies>task-006,task-007</dependencies>
+        <deliverables>
+          <deliverable>spatch binary with AST-aware modifications</deliverable>
+          <deliverable>Patch validation and rollback capabilities</deliverable>
+          <deliverable>Multi-file atomic update support</deliverable>
+          <deliverable>Safety checks and conflict detection</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>AST modifications preserve code semantics</criterion>
+          <criterion>Validation prevents unsafe patches</criterion>
+          <criterion>Atomic updates maintain consistency</criterion>
+          <criterion>Performance remains within budget</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="task-009">
+        <name>Implement simpact CLI Tool</name>
+        <description>Build Smart Impact with change analysis and dependency mapping</description>
+        <assignedAgent>rust-backend-developer</assignedAgent>
+        <estimatedDuration>10h</estimatedDuration>
+        <phase>phase3</phase>
+        <dependencies>task-006,task-007</dependencies>
+        <deliverables>
+          <deliverable>simpact binary with dependency analysis</deliverable>
+          <deliverable>Change propagation prediction algorithms</deliverable>
+          <deliverable>Risk assessment and scoring system</deliverable>
+          <deliverable>Impact visualization and reporting</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>Dependency analysis is comprehensive and accurate</criterion>
+          <criterion>Change propagation predictions are reliable</criterion>
+          <criterion>Risk scores help prioritize changes</criterion>
+          <criterion>Reports provide actionable insights</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="task-010">
+        <name>Implement sgraph CLI Tool</name>
+        <description>Build Smart Graph with code relationship visualization and analysis</description>
+        <assignedAgent>rust-backend-developer</assignedAgent>
+        <estimatedDuration>10h</estimatedDuration>
+        <phase>phase3</phase>
+        <dependencies>task-006,task-007</dependencies>
+        <deliverables>
+          <deliverable>sgraph binary with graph generation</deliverable>
+          <deliverable>Call graph and dependency visualization</deliverable>
+          <deliverable>Circular dependency detection</deliverable>
+          <deliverable>Graph analysis and metrics</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>Graph generation handles large codebases</criterion>
+          <criterion>Visualizations are clear and informative</criterion>
+          <criterion>Circular dependencies are accurately detected</criterion>
+          <criterion>Analysis provides useful metrics</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <!-- Phase 4: Advanced Tools Tasks -->
+      <task id="task-011">
+        <name>Implement sdiffx CLI Tool</name>
+        <description>Build Smart Diff Extended with semantic-aware diff and change classification</description>
+        <assignedAgent>rust-backend-developer</assignedAgent>
+        <estimatedDuration>8h</estimatedDuration>
+        <phase>phase4</phase>
+        <dependencies>task-008,task-009,task-010</dependencies>
+        <deliverables>
+          <deliverable>sdiffx binary with semantic change detection</deliverable>
+          <deliverable>Change type classification system</deliverable>
+          <deliverable>Impact severity assessment</deliverable>
+          <deliverable>Enhanced diff visualization</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>Semantic changes are accurately identified</criterion>
+          <criterion>Classification system is comprehensive</criterion>
+          <criterion>Severity assessment guides decisions</criterion>
+          <criterion>Visualization enhances understanding</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="task-012">
+        <name>Implement srefactor CLI Tool</name>
+        <description>Build Smart Refactor with automated refactoring and safety validation</description>
+        <assignedAgent>rust-backend-developer</assignedAgent>
+        <estimatedDuration>12h</estimatedDuration>
+        <phase>phase4</phase>
+        <dependencies>task-008,task-009,task-010</dependencies>
+        <deliverables>
+          <deliverable>srefactor binary with automated refactoring</deliverable>
+          <deliverable>Safe refactoring pattern library</deliverable>
+          <deliverable>Pre and post validation framework</deliverable>
+          <deliverable>Rollback and recovery mechanisms</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>Automated refactoring maintains code correctness</criterion>
+          <criterion>Pattern library covers common scenarios</criterion>
+          <criterion>Validation prevents unsafe transformations</criterion>
+          <criterion>Recovery mechanisms handle failures gracefully</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="task-013">
+        <name>Implement sdoc CLI Tool</name>
+        <description>Build Smart Documentation with intelligent generation and validation</description>
+        <assignedAgent>rust-backend-developer</assignedAgent>
+        <estimatedDuration>8h</estimatedDuration>
+        <phase>phase4</phase>
+        <dependencies>task-008,task-009,task-010</dependencies>
+        <deliverables>
+          <deliverable>sdoc binary with documentation generation</deliverable>
+          <deliverable>Consistency validation framework</deliverable>
+          <deliverable>Coverage gap identification</deliverable>
+          <deliverable>Multi-format output support</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>Generated documentation is accurate and complete</criterion>
+          <criterion>Validation catches inconsistencies</criterion>
+          <criterion>Gap identification improves coverage</criterion>
+          <criterion>Multiple output formats are supported</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="task-014">
+        <name>Implement sqa CLI Tool</name>
+        <description>Build Smart QA with code quality analysis and improvement suggestions</description>
+        <assignedAgent>rust-backend-developer</assignedAgent>
+        <estimatedDuration>10h</estimatedDuration>
+        <phase>phase4</phase>
+        <dependencies>task-008,task-009,task-010</dependencies>
+        <deliverables>
+          <deliverable>sqa binary with multi-dimensional analysis</deliverable>
+          <deliverable>Quality improvement recommendation engine</deliverable>
+          <deliverable>Technical debt quantification</deliverable>
+          <deliverable>Quality trend tracking</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>Analysis covers multiple quality dimensions</criterion>
+          <criterion>Recommendations are actionable and prioritized</criterion>
+          <criterion>Technical debt is accurately quantified</criterion>
+          <criterion>Trend tracking shows improvement over time</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="task-015">
+        <name>Implement shealth CLI Tool</name>
+        <description>Build Smart Health with system monitoring and diagnostics</description>
+        <assignedAgent>rust-backend-developer</assignedAgent>
+        <estimatedDuration>8h</estimatedDuration>
+        <phase>phase4</phase>
+        <dependencies>task-008,task-009,task-010</dependencies>
+        <deliverables>
+          <deliverable>shealth binary with performance monitoring</deliverable>
+          <deliverable>Health check automation framework</deliverable>
+          <deliverable>Diagnostic report generation</deliverable>
+          <deliverable>Alerting and notification system</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>Performance monitoring tracks all key metrics</criterion>
+          <criterion>Health checks validate system state</criterion>
+          <criterion>Diagnostic reports identify issues clearly</criterion>
+          <criterion>Alerting system provides timely notifications</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <!-- Integration and Testing Tasks -->
+      <task id="task-016">
+        <name>Comprehensive Integration Testing</name>
+        <description>Build and execute comprehensive integration test suite across all components</description>
+        <assignedAgent>test-writer-fixer</assignedAgent>
+        <estimatedDuration>12h</estimatedDuration>
+        <phase>phase4</phase>
+        <dependencies>task-011,task-012,task-013,task-014,task-015</dependencies>
+        <deliverables>
+          <deliverable>Integration test suite for all CLI tools</deliverable>
+          <deliverable>Real SPI compatibility validation</deliverable>
+          <deliverable>End-to-end workflow testing</deliverable>
+          <deliverable>Performance regression test automation</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>All CLI tools pass integration tests</criterion>
+          <criterion>Real SPI compatibility is validated</criterion>
+          <criterion>End-to-end workflows complete successfully</criterion>
+          <criterion>Performance regressions are detected automatically</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="task-017">
+        <name>Documentation and Examples</name>
+        <description>Create comprehensive documentation, usage examples, and agent integration guides</description>
+        <assignedAgent>file-creator</assignedAgent>
+        <estimatedDuration>8h</estimatedDuration>
+        <phase>phase4</phase>
+        <dependencies>task-016</dependencies>
+        <deliverables>
+          <deliverable>Comprehensive README and documentation</deliverable>
+          <deliverable>CLI usage examples and tutorials</deliverable>
+          <deliverable>Agent integration patterns and best practices</deliverable>
+          <deliverable>Performance tuning and optimization guide</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>Documentation covers all CLI tools comprehensively</criterion>
+          <criterion>Examples demonstrate real-world usage scenarios</criterion>
+          <criterion>Integration patterns enable easy agent adoption</criterion>
+          <criterion>Performance guide helps optimize usage</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="task-018">
+        <name>Production Deployment Preparation</name>
+        <description>Prepare production deployment artifacts and CI/CD pipeline integration</description>
+        <assignedAgent>devops-automator</assignedAgent>
+        <estimatedDuration>6h</estimatedDuration>
+        <phase>phase4</phase>
+        <dependencies>task-017</dependencies>
+        <deliverables>
+          <deliverable>Production build and release automation</deliverable>
+          <deliverable>Docker containers for all CLI tools</deliverable>
+          <deliverable>CI/CD pipeline integration</deliverable>
+          <deliverable>Monitoring and alerting configuration</deliverable>
+        </deliverables>
+        <acceptanceCriteria>
+          <criterion>Build automation produces consistent releases</criterion>
+          <criterion>Docker containers are optimized and secure</criterion>
+          <criterion>CI/CD pipeline validates all changes</criterion>
+          <criterion>Monitoring provides visibility into production usage</criterion>
+        </acceptanceCriteria>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>plan-generator</actor>
+          </event>
+        </statusHistory>
+      </task>
+    </tasks>
+
+    <!-- Execution DAG -->
+    <executionDag>
+      <parallelSets>
+        <!-- Phase 1: Foundation (Sequential) -->
+        <parallelGroup level="0">
+          <taskRef id="task-001"/>
+        </parallelGroup>
+        <parallelGroup level="1">
+          <taskRef id="task-002"/>
+        </parallelGroup>
+        <parallelGroup level="2">
+          <taskRef id="task-003"/>
+          <taskRef id="task-004"/>
+        </parallelGroup>
+        <parallelGroup level="3">
+          <taskRef id="task-005"/>
+        </parallelGroup>
+        
+        <!-- Phase 2: Search Tools (Parallel after foundation) -->
+        <parallelGroup level="4">
+          <taskRef id="task-006"/>
+          <taskRef id="task-007"/>
+        </parallelGroup>
+        
+        <!-- Phase 3: Core Tools (Parallel) -->
+        <parallelGroup level="5">
+          <taskRef id="task-008"/>
+          <taskRef id="task-009"/>
+          <taskRef id="task-010"/>
+        </parallelGroup>
+        
+        <!-- Phase 4: Advanced Tools (Parallel) -->
+        <parallelGroup level="6">
+          <taskRef id="task-011"/>
+          <taskRef id="task-012"/>
+          <taskRef id="task-013"/>
+          <taskRef id="task-014"/>
+          <taskRef id="task-015"/>
+        </parallelGroup>
+        
+        <!-- Final Integration (Sequential) -->
+        <parallelGroup level="7">
+          <taskRef id="task-016"/>
+        </parallelGroup>
+        <parallelGroup level="8">
+          <taskRef id="task-017"/>
+        </parallelGroup>
+        <parallelGroup level="9">
+          <taskRef id="task-018"/>
+        </parallelGroup>
+      </parallelSets>
+      
+      <dependencies>
+        <dependency>
+          <from>task-001</from>
+          <to>task-002</to>
+        </dependency>
+        <dependency>
+          <from>task-002</from>
+          <to>task-003</to>
+        </dependency>
+        <dependency>
+          <from>task-002</from>
+          <to>task-004</to>
+        </dependency>
+        <dependency>
+          <from>task-003</from>
+          <to>task-005</to>
+        </dependency>
+        <dependency>
+          <from>task-004</from>
+          <to>task-006</to>
+        </dependency>
+        <dependency>
+          <from>task-005</from>
+          <to>task-006</to>
+        </dependency>
+        <dependency>
+          <from>task-004</from>
+          <to>task-007</to>
+        </dependency>
+        <dependency>
+          <from>task-005</from>
+          <to>task-007</to>
+        </dependency>
+        <dependency>
+          <from>task-006</from>
+          <to>task-008</to>
+        </dependency>
+        <dependency>
+          <from>task-007</from>
+          <to>task-008</to>
+        </dependency>
+        <dependency>
+          <from>task-006</from>
+          <to>task-009</to>
+        </dependency>
+        <dependency>
+          <from>task-007</from>
+          <to>task-009</to>
+        </dependency>
+        <dependency>
+          <from>task-006</from>
+          <to>task-010</to>
+        </dependency>
+        <dependency>
+          <from>task-007</from>
+          <to>task-010</to>
+        </dependency>
+        <dependency>
+          <from>task-008</from>
+          <to>task-011</to>
+        </dependency>
+        <dependency>
+          <from>task-009</from>
+          <to>task-011</to>
+        </dependency>
+        <dependency>
+          <from>task-010</from>
+          <to>task-011</to>
+        </dependency>
+        <dependency>
+          <from>task-008</from>
+          <to>task-012</to>
+        </dependency>
+        <dependency>
+          <from>task-009</from>
+          <to>task-012</to>
+        </dependency>
+        <dependency>
+          <from>task-010</from>
+          <to>task-012</to>
+        </dependency>
+        <dependency>
+          <from>task-008</from>
+          <to>task-013</to>
+        </dependency>
+        <dependency>
+          <from>task-009</from>
+          <to>task-013</to>
+        </dependency>
+        <dependency>
+          <from>task-010</from>
+          <to>task-013</to>
+        </dependency>
+        <dependency>
+          <from>task-008</from>
+          <to>task-014</to>
+        </dependency>
+        <dependency>
+          <from>task-009</from>
+          <to>task-014</to>
+        </dependency>
+        <dependency>
+          <from>task-010</from>
+          <to>task-014</to>
+        </dependency>
+        <dependency>
+          <from>task-008</from>
+          <to>task-015</to>
+        </dependency>
+        <dependency>
+          <from>task-009</from>
+          <to>task-015</to>
+        </dependency>
+        <dependency>
+          <from>task-010</from>
+          <to>task-015</to>
+        </dependency>
+        <dependency>
+          <from>task-011</from>
+          <to>task-016</to>
+        </dependency>
+        <dependency>
+          <from>task-012</from>
+          <to>task-016</to>
+        </dependency>
+        <dependency>
+          <from>task-013</from>
+          <to>task-016</to>
+        </dependency>
+        <dependency>
+          <from>task-014</from>
+          <to>task-016</to>
+        </dependency>
+        <dependency>
+          <from>task-015</from>
+          <to>task-016</to>
+        </dependency>
+        <dependency>
+          <from>task-016</from>
+          <to>task-017</to>
+        </dependency>
+        <dependency>
+          <from>task-017</from>
+          <to>task-018</to>
+        </dependency>
+      </dependencies>
+    </executionDag>
+  </executionPlan>
+
+  <!-- Risk Management -->
+  <riskManagement>
+    <risks>
+      <risk id="risk-001" severity="High" probability="Medium">
+        <description>Performance budgets may be difficult to achieve with complex SPI interactions</description>
+        <mitigation>
+          <strategy>Implement early performance testing framework in Phase 1</strategy>
+          <strategy>Use mock SPI for development to isolate performance issues</strategy>
+          <strategy>Profile each CLI tool individually and optimize bottlenecks</strategy>
+        </mitigation>
+        <contingency>
+          <action>Adjust performance budgets based on realistic SPI response times</action>
+          <action>Implement caching strategies to reduce SPI calls</action>
+          <action>Consider asynchronous processing for non-critical operations</action>
+        </contingency>
+      </risk>
+      
+      <risk id="risk-002" severity="Medium" probability="Medium">
+        <description>Real SPI integration may reveal API limitations or changes</description>
+        <mitigation>
+          <strategy>Develop comprehensive mock SPI that matches real API exactly</strategy>
+          <strategy>Validate API contracts early in Phase 1</strategy>
+          <strategy>Build SDK with flexible SPI client that can handle API variations</strategy>
+        </mitigation>
+        <contingency>
+          <action>Update mock SPI to match any real API changes</action>
+          <action>Implement API versioning support in SDK</action>
+          <action>Create adapter patterns for API compatibility</action>
+        </contingency>
+      </risk>
+      
+      <risk id="risk-003" severity="Medium" probability="Low">
+        <description>Rust ecosystem dependencies may have compatibility issues</description>
+        <mitigation>
+          <strategy>Use stable, well-maintained Rust crates</strategy>
+          <strategy>Lock dependency versions for consistency</strategy>
+          <strategy>Test all dependencies in CI pipeline</strategy>
+        </mitigation>
+        <contingency>
+          <action>Maintain alternative dependency options</action>
+          <action>Implement custom solutions for critical functionality</action>
+          <action>Use Docker containers to ensure consistent environments</action>
+        </contingency>
+      </risk>
+      
+      <risk id="risk-004" severity="High" probability="Low">
+        <description>Complex CLI tools may require architectural changes during development</description>
+        <mitigation>
+          <strategy>Define comprehensive CLI contract in Phase 1</strategy>
+          <strategy>Build flexible SDK architecture that supports variation</strategy>
+          <strategy>Implement prototype versions before full development</strategy>
+        </mitigation>
+        <contingency>
+          <action>Refactor SDK architecture if needed</action>
+          <action>Update CLI contract specification based on learnings</action>
+          <action>Implement backward compatibility where possible</action>
+        </contingency>
+      </risk>
+    </risks>
+    
+    <qualityGates>
+      <gate id="gate-001" phase="phase1">
+        <name>Foundation Quality Gate</name>
+        <criteria>
+          <criterion>SDK passes all performance budget tests</criterion>
+          <criterion>Mock SPI provides realistic development environment</criterion>
+          <criterion>CLI contract validated with prototype</criterion>
+          <criterion>Performance testing framework operational</criterion>
+        </criteria>
+      </gate>
+      
+      <gate id="gate-002" phase="phase2">
+        <name>Search Tools Quality Gate</name>
+        <criteria>
+          <criterion>Both search tools pass performance budgets</criterion>
+          <criterion>JSONL output format validated</criterion>
+          <criterion>Integration tests pass with mock SPI</criterion>
+          <criterion>Tools demonstrate expected functionality</criterion>
+        </criteria>
+      </gate>
+      
+      <gate id="gate-003" phase="phase3">
+        <name>Core Tools Quality Gate</name>
+        <criteria>
+          <criterion>All core tools pass performance budgets</criterion>
+          <criterion>Complex operations complete within time limits</criterion>
+          <criterion>Integration tests validate SPI compatibility</criterion>
+          <criterion>Safety validations prevent unsafe operations</criterion>
+        </criteria>
+      </gate>
+      
+      <gate id="gate-004" phase="phase4">
+        <name>Production Readiness Gate</name>
+        <criteria>
+          <criterion>All tools pass comprehensive performance testing</criterion>
+          <criterion>Real SPI integration tests pass</criterion>
+          <criterion>Documentation and examples complete</criterion>
+          <criterion>Production deployment artifacts validated</criterion>
+        </criteria>
+      </gate>
+    </qualityGates>
+  </riskManagement>
+
+  <!-- Success Metrics -->
+  <successMetrics>
+    <performanceMetrics>
+      <metric id="perf-cpu" target="200ms" description="Maximum CPU time per operation"/>
+      <metric id="perf-memory" target="256MB" description="Maximum resident set size"/>
+      <metric id="perf-wall" target="1000ms" description="Maximum wall clock time"/>
+      <metric id="perf-startup" target="100ms" description="Maximum cold start time"/>
+    </performanceMetrics>
+    
+    <functionalMetrics>
+      <metric id="func-coverage" target="100%" description="CLI contract specification compliance"/>
+      <metric id="func-integration" target="100%" description="Real SPI compatibility"/>
+      <metric id="func-reliability" target="99.9%" description="Operation success rate"/>
+      <metric id="func-consistency" target="100%" description="Deterministic output format"/>
+    </functionalMetrics>
+    
+    <qualityMetrics>
+      <metric id="qual-documentation" target="100%" description="Documentation coverage"/>
+      <metric id="qual-testing" target="90%" description="Code coverage"/>
+      <metric id="qual-maintainability" target="A" description="Code quality grade"/>
+      <metric id="qual-security" target="0" description="Critical security vulnerabilities"/>
+    </qualityMetrics>
+  </successMetrics>
+
+  <!-- Audit Log -->
+  <auditLog>
+    <entry>
+      <timestamp>2025-01-13T00:00:00Z</timestamp>
+      <event>Genesis file created</event>
+      <actor>plan-generator</actor>
+      <description>Generated comprehensive Living Blueprint for Lens Agent CLI Suite based on strategic brief analysis</description>
+      <details>
+        Created 18 tasks across 4 phases with dependency management and performance validation framework.
+        Established comprehensive risk management and quality gates for production readiness.
+      </details>
+    </entry>
+  </auditLog>
+
+</genesis>
