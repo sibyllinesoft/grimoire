@@ -19,13 +19,13 @@ This suite provides 11 CLI tools (1 library + 10 binaries) that enable reliable,
 #### `sripgrep` - Semantic Search
 Ripgrep-like search over Lens SPI with hybrid mode support.
 ```bash
-sripgrep "function main" --mode hybrid --k 20 --budget-ms 200
+sripgrep "function main" --mode hybrid --token-budget 10000 --budget-ms 200
 ```
 
 #### `scontext` - Context Pack Builder  
 Constructs deduped, token-capped packs from refs/queries.
 ```bash
-scontext --ref lens://abc123/src/main.rs@def456#B1:10 --context-tokens 2000
+scontext --ref lens://abc123/src/main.rs@def456#B1:10 --token-budget 2000
 ```
 
 #### `spatch` - Structure-Aware Patching
@@ -92,7 +92,7 @@ cargo install --path .
 
 ### Prerequisites
 - Rust 1.70+
-- Lens SPI service running at http://localhost:7700/v1/spi
+- Lens SPI service running at http://localhost:3000/v1/spi
 
 ## 🛠 Usage
 
@@ -100,7 +100,7 @@ All tools support common arguments:
 
 ```bash
 # Common options
---spi-url <URL>         # Lens SPI endpoint (default: http://localhost:7700/v1/spi)  
+--spi-url <URL>         # Lens SPI endpoint (default: http://localhost:3000/v1/spi)  
 --format <FORMAT>       # Output format: jsonl, json, text (default: jsonl)
 --strict                # Fail fast on ambiguity (default: true)
 --budget-ms <MS>        # CPU budget in milliseconds (default: 200)

@@ -7,10 +7,10 @@ This document provides practical examples of using each tool in the Lens Agent C
 ### Basic Search
 ```bash
 # Find function definitions
-sripgrep "fn main" --mode hybrid --k 10
+sripgrep "fn main" --mode hybrid --token-budget 10000
 
 # Search with file filtering  
-sripgrep "async fn" --file-filter "*.rs" --k 20
+sripgrep "async fn" --file-filter "*.rs" --token-budget 20000
 
 # Search with timing breakdown
 sripgrep "struct Config" --timing --mode struct
@@ -30,12 +30,12 @@ sripgrep "struct Config" --timing --mode struct
 # From command line refs
 scontext --ref "lens://abc123/src/main.rs@def456#B1:10" \
          --ref "lens://abc123/src/lib.rs@789abc#B5:15" \
-         --context-tokens 2000
+         --token-budget 2000
 
 # From file containing refs
 echo "lens://abc123/src/main.rs@def456#B1:10" > refs.txt
 echo "lens://abc123/src/lib.rs@789abc#B5:15" >> refs.txt
-scontext --refs-file refs.txt --context-tokens 4096 --dedupe
+scontext --refs-file refs.txt --token-budget 4096 --dedupe
 
 # With statistics
 scontext --ref "lens://..." --stats --include-defs
@@ -248,7 +248,7 @@ shealth check --component spi --detailed
 ```bash
 # Search -> Context -> Q&A pipeline
 refs=$(sripgrep "error handling" --format json | jq -r '.ref // empty')
-context=$(scontext --ref "$refs" --context-tokens 4000)
+context=$(scontext --ref "$refs" --token-budget 4000)
 sqa "How should errors be handled?" --context-file <(echo "$context")
 
 # Impact analysis -> Targeted testing
@@ -259,7 +259,7 @@ simpact --target "critical_function" --explain | \
 # Health check -> Conditional operation
 if shealth status --component spi --quiet; then
   echo "SPI healthy, proceeding with search"
-  sripgrep "main function" --k 10
+  sripgrep "main function" --token-budget 10000
 else  
   echo "SPI unhealthy, aborting"
   exit 1
@@ -278,7 +278,7 @@ shealth monitor --enforce-budgets &
 HEALTH_PID=$!
 
 # Run operations with monitoring
-scontext --ref "lens://..." --context-tokens 8192
+scontext --ref "lens://..." --token-budget 8192
 
 # Stop monitoring
 kill $HEALTH_PID

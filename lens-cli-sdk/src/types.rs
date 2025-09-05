@@ -46,7 +46,6 @@ pub enum SearchMode {
     Hybrid,
 }
 
-
 /// Search request to Lens API (matching TypeScript schema)
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SearchRequest {
@@ -67,7 +66,6 @@ pub struct SearchRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub timeout_ms: Option<u32>,
 }
-
 
 fn default_k() -> u32 {
     10 // Match Lens API default

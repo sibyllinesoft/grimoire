@@ -159,7 +159,6 @@ impl JsonlOutput {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use serde_json::Value;
     use std::io::Cursor;
 
     #[test]

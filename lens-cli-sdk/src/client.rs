@@ -34,7 +34,6 @@ pub enum LensError {
 pub struct LensClient {
     client: Client,
     base_url: String,
-    timeout: Duration,
 }
 
 impl LensClient {
@@ -46,11 +45,7 @@ impl LensClient {
             .build()
             .expect("Failed to create HTTP client");
 
-        Self {
-            client,
-            base_url,
-            timeout: Duration::from_millis(timeout_ms),
-        }
+        Self { client, base_url }
     }
 
     /// Perform a search request using Lens API

@@ -447,11 +447,6 @@ mod ast_parser {
         pub fn new() -> Result<Self> {
             Ok(Self {})
         }
-
-        pub fn parse_file(&self, _content: &str, _language: &str) -> Result<()> {
-            // TODO: Implement AST parsing
-            Ok(())
-        }
     }
 }
 
@@ -471,12 +466,14 @@ mod patch_engine {
     }
 
     pub struct PatchEngine {
-        ast_parser: AstParser,
+        _ast_parser: AstParser,
     }
 
     impl PatchEngine {
         pub fn new(ast_parser: AstParser) -> Self {
-            Self { ast_parser }
+            Self {
+                _ast_parser: ast_parser,
+            }
         }
 
         pub async fn apply_patch(
@@ -522,7 +519,7 @@ mod verification {
         pub async fn run_verification(
             &self,
             command: &str,
-            timeout_ms: u64,
+            _timeout_ms: u64,
         ) -> Result<VerificationResult> {
             let start_time = Instant::now();
 

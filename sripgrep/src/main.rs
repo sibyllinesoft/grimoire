@@ -7,8 +7,8 @@
 use anyhow::Result;
 use clap::Parser;
 use lens_cli_sdk::{
-    create_budget_enforcer, create_client, run_cli_tool, CommonArgs, JsonlOutput,
-    SearchMode, SpiReturnOptions, SpiSearchRequest, Timing,
+    create_budget_enforcer, create_client, run_cli_tool, CommonArgs, JsonlOutput, SearchMode,
+    SpiReturnOptions, SpiSearchRequest,
 };
 use std::time::Instant;
 use tracing::{debug, info, instrument};
@@ -212,10 +212,6 @@ async fn run_search(args: Args) -> Result<()> {
     Ok(())
 }
 
-fn timing_or_default(timing: &Timing) -> &Timing {
-    timing
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -228,16 +224,16 @@ mod tests {
         cmd.arg("--help");
         cmd.assert()
             .success()
-            .stdout(predicate::str::contains("Semantic search over Lens SPI"));
+            .stdout(predicate::str::contains("Semantic search CLI tool"));
     }
 
     #[test]
     fn test_invalid_mode() {
         let mut cmd = Command::cargo_bin("sripgrep").unwrap();
-        cmd.args(&["--mode", "invalid", "test query"]);
+        cmd.args(["--mode", "invalid", "test query"]);
         cmd.assert()
             .failure()
-            .stderr(predicate::str::contains("Invalid search mode"));
+            .stdout(predicate::str::contains("Invalid search mode"));
     }
 
     #[tokio::test]

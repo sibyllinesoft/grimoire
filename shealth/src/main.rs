@@ -349,7 +349,7 @@ impl HealthChecker {
     async fn generate_health_report(
         &self,
         component: &str,
-        detailed: bool,
+        _detailed: bool,
     ) -> Result<HealthReport> {
         let mut components = Vec::new();
         let mut alerts = Vec::new();

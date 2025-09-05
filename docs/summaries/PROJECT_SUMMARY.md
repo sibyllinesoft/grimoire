@@ -136,10 +136,10 @@ Core functionality providing:
 
 ```bash
 # Search operations
-./target/debug/sripgrep "fn main" --mode hybrid --k 10
+./target/debug/sripgrep "fn main" --mode hybrid --token-budget 10000
 
 # Context building  
-./target/debug/scontext --ref "lens://abc123/src/main.rs@def456#B1:10" --context-tokens 2000
+./target/debug/scontext --ref "lens://abc123/src/main.rs@def456#B1:10" --token-budget 2000
 
 # Health monitoring
 ./target/debug/shealth status --component all --detailed

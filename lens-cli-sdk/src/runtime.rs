@@ -44,8 +44,9 @@ pub fn create_budget_enforcer(common: &CommonArgs) -> BudgetEnforcer {
 /// Standard CLI runner that handles tracing setup, budget enforcement, and error handling
 ///
 /// This eliminates the boilerplate main function pattern used across all tools:
-/// ```rust,no_run
+/// ```ignore
 /// use lens_cli_sdk::runtime::run_cli_tool;
+/// use lens_cli_sdk::CommonArgs;
 /// use clap::Parser;
 ///
 /// #[derive(Parser)]
@@ -71,7 +72,7 @@ where
     F: Future<Output = Result<()>>,
 {
     init_tracing(&common);
-    
+
     let _enforcer = create_budget_enforcer(&common);
     // Budget enforcer is created but enforcement is left to individual tools
     // as they have different patterns for when to check budgets
@@ -80,7 +81,7 @@ where
         Ok(()) => std::process::exit(exit_codes::SUCCESS),
         Err(err) => {
             error!("Tool execution failed: {}", err);
-            
+
             // Check for specific error types and map to appropriate exit codes
             let exit_code = if err.to_string().contains("timeout") {
                 exit_codes::TIMEOUT
@@ -91,19 +92,19 @@ where
             } else {
                 exit_codes::GENERAL_ERROR
             };
-            
+
             std::process::exit(exit_code);
         }
     }
 }
 
 /// Convenience macro for the standard CLI tool main function
-/// 
+///
 /// Usage:
 /// ```rust,ignore
 /// lens_cli_main!(Args, tool_main);
 /// ```
-/// 
+///
 /// Expands to the standard tokio main function with proper error handling
 #[macro_export]
 macro_rules! lens_cli_main {

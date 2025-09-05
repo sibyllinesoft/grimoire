@@ -6,8 +6,8 @@
 use anyhow::Result;
 use clap::Parser;
 use lens_cli_sdk::{
-    collect_all_refs, exit_codes, validate_refs_not_empty, CommonArgs, ContextRequest,
-    JsonlOutput, LensClient,
+    collect_all_refs, exit_codes, validate_refs_not_empty, CommonArgs, ContextRequest, JsonlOutput,
+    LensClient,
 };
 use serde::{Deserialize, Serialize};
 use tracing::{error, info, warn};
@@ -150,7 +150,7 @@ async fn answer_question(args: Args) -> Result<()> {
     Ok(())
 }
 
-fn generate_answer(question: &str, context: &str, refs: &[String], args: &Args) -> Result<Answer> {
+fn generate_answer(question: &str, _context: &str, refs: &[String], args: &Args) -> Result<Answer> {
     // This is a placeholder implementation
     // Real implementation would use an extractive QA model
 

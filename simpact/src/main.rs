@@ -261,14 +261,14 @@ async fn analyze_impact(args: Args) -> Result<()> {
 
 struct ImpactAnalyzer {
     threshold: f64,
-    include_transitive: bool,
+    _include_transitive: bool,
 }
 
 impl ImpactAnalyzer {
     fn new(threshold: f64, include_transitive: bool) -> Self {
         Self {
             threshold,
-            include_transitive,
+            _include_transitive: include_transitive,
         }
     }
 
@@ -420,7 +420,7 @@ mod tests {
     fn test_impact_analyzer_creation() {
         let analyzer = ImpactAnalyzer::new(0.5, true);
         assert_eq!(analyzer.threshold, 0.5);
-        assert!(analyzer.include_transitive);
+        assert!(analyzer._include_transitive);
     }
 
     #[test]

@@ -359,13 +359,13 @@ scenarios:
   - id: SCN-retrieval-latency
     title: "sripgrep latency and recall"
     arrange: "sample 5k queries from commit messages/tests"
-    act: "sripgrep q --k 10"
+    act: "sripgrep q --token-budget 10000"
     assert: ["Recall@10 ≥ baseline", "p95 < 120ms"]
     priority: p0
   - id: SCN-context-budget
     title: "scontext token budget coverage"
     arrange: "use gold spans from retrieval set"
-    act: "scontext --context-tokens 2000"
+    act: "scontext --token-budget 2000"
     assert: ["≥95% coverage", "no duplicates"]
     priority: p0
 ```

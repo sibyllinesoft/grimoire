@@ -172,7 +172,7 @@ pub struct RefResolver;
 
 impl RefResolver {
     /// Sort references in a deterministic order
-    pub fn sort_refs(refs: &mut Vec<LensRef>) {
+    pub fn sort_refs(refs: &mut [LensRef]) {
         refs.sort_by(|a, b| {
             a.repo_sha
                 .cmp(&b.repo_sha)

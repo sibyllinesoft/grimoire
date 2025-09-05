@@ -148,7 +148,7 @@ mod tests {
 
         // With very small budget, we shouldn't be approaching limit immediately
         // (since CPU time is placeholder returning 0)
-        let approaching = enforcer.is_approaching_limit();
+        let _approaching = enforcer.is_approaching_limit();
         // Can't assert specific value since timing depends on execution
     }
 }

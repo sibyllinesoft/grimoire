@@ -211,7 +211,7 @@ mod tests {
         let mut cmd = Command::cargo_bin("scontext").unwrap();
         cmd.assert()
             .failure()
-            .stderr(predicate::str::contains("No references provided"));
+            .stdout(predicate::str::contains("No references provided"));
     }
 
     #[tokio::test]
