@@ -1,0 +1,89 @@
+[package]
+name = "grimoire-tests"
+version = "0.1.0"
+edition = "2021"
+authors = ["Nathan Rice <nathan.alexander.rice@gmail.com>"]
+license = "MIT OR Apache-2.0"
+description = "Comprehensive test suite for grimoire lens toolkit"
+
+[dependencies]
+# Core testing framework
+tokio = { workspace = true, features = ["test-util"] }
+tokio-test = "0.4"
+
+# Test utilities
+tempfile = { workspace = true }
+assert_cmd = { workspace = true }
+predicates = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+
+# Property-based testing
+quickcheck = "1.0"
+quickcheck_macros = "1.0"
+proptest = "1.4"
+
+# Benchmarking and performance testing  
+criterion = { workspace = true, features = ["async_tokio"] }
+
+# Lens toolkit dependencies
+lens-cli-sdk = { path = "../lens-cli-sdk" }
+
+# HTTP client for SPI testing
+reqwest = { workspace = true }
+
+# Regex and text processing
+regex = { workspace = true }
+
+# File system utilities
+walkdir = "2.4"
+glob = "0.3"
+
+# Time and duration utilities
+chrono = { version = "0.4", features = ["serde"] }
+
+# Logging and tracing
+tracing = { workspace = true }
+tracing-test = "0.2"
+tracing-subscriber = { workspace = true }
+
+# Process management for tool execution
+subprocess = "0.2"
+
+# Cross-language testing support
+serde_yaml = "0.9"
+
+[dev-dependencies]
+# Mock server for SPI testing
+wiremock = "0.5"
+
+# Test data generation
+fake = { version = "2.9", features = ["derive"] }
+
+# Statistical analysis for benchmarks
+statistical = "1.0"
+
+[[bin]]
+name = "test-runner"
+path = "src/bin/test_runner.rs"
+
+[[bench]]
+name = "integration_benchmarks"
+harness = false
+
+[[bench]]
+name = "spi_benchmarks"
+harness = false
+
+[[bench]]
+name = "cross_language_benchmarks"
+harness = false
+
+[features]
+default = ["all-tools"]
+all-tools = []
+integration = []
+benchmarks = []
+golden-tests = []
+stress-tests = []

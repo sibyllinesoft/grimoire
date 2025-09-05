@@ -1,0 +1,449 @@
+# SHOW-impact-test-surfacing: Showcase scenario demonstrating
+# intelligent impact analysis and test surfacing capabilities
+
+id: "impact-test-surfacing"
+name: "Impact Analysis: Intelligent Test Surfacing"
+description: "Demonstrates how simpact identifies tests affected by code changes with semantic understanding"
+category: "impact"
+
+setup_steps:
+  - description: "Create example TypeScript project with complex interdependencies"
+    command: "mkdir -p example-app/src/{components,utils,services,tests} && cd example-app && npm init -y"
+    expected_exit_code: 0
+    file_operations:
+      - operation: "Create"
+        path: "example-app/src/utils/validation.ts"
+        content: |
+          export interface ValidationResult {
+            isValid: boolean;
+            errors: string[];
+          }
+          
+          export function validateEmail(email: string): ValidationResult {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const isValid = emailRegex.test(email);
+            
+            return {
+              isValid,
+              errors: isValid ? [] : ['Invalid email format']
+            };
+          }
+          
+          export function validateRequired(value: string, fieldName: string): ValidationResult {
+            const isValid = value.trim().length > 0;
+            
+            return {
+              isValid,
+              errors: isValid ? [] : [`${fieldName} is required`]
+            };
+          }
+
+      - operation: "Create"
+        path: "example-app/src/services/userService.ts"
+        content: |
+          import { validateEmail, validateRequired } from '../utils/validation';
+          
+          export interface User {
+            id: string;
+            email: string;
+            name: string;
+            isActive: boolean;
+          }
+          
+          export class UserService {
+            private users: User[] = [];
+            
+            async createUser(email: string, name: string): Promise<User> {
+              // Validate input using utility functions
+              const emailValidation = validateEmail(email);
+              const nameValidation = validateRequired(name, 'name');
+              
+              if (!emailValidation.isValid || !nameValidation.isValid) {
+                const errors = [...emailValidation.errors, ...nameValidation.errors];
+                throw new Error(`Validation failed: ${errors.join(', ')}`);
+              }
+              
+              const user: User = {
+                id: Math.random().toString(36),
+                email,
+                name,
+                isActive: true
+              };
+              
+              this.users.push(user);
+              return user;
+            }
+            
+            async getUserByEmail(email: string): Promise<User | null> {
+              return this.users.find(user => user.email === email) || null;
+            }
+          }
+
+      - operation: "Create"
+        path: "example-app/src/components/UserForm.ts"
+        content: |
+          import { UserService } from '../services/userService';
+          import { validateEmail } from '../utils/validation';
+          
+          export class UserForm {
+            private userService: UserService;
+            
+            constructor(userService: UserService) {
+              this.userService = userService;
+            }
+            
+            async submitForm(formData: { email: string; name: string }): Promise<boolean> {
+              try {
+                // Pre-validate email on the frontend
+                const emailValidation = validateEmail(formData.email);
+                if (!emailValidation.isValid) {
+                  this.showErrors(emailValidation.errors);
+                  return false;
+                }
+                
+                await this.userService.createUser(formData.email, formData.name);
+                this.showSuccess('User created successfully');
+                return true;
+              } catch (error) {
+                this.showErrors([error.message]);
+                return false;
+              }
+            }
+            
+            private showErrors(errors: string[]): void {
+              // Simulate UI error display
+              console.error('Form errors:', errors);
+            }
+            
+            private showSuccess(message: string): void {
+              // Simulate UI success display
+              console.log('Success:', message);
+            }
+          }
+
+      - operation: "Create"
+        path: "example-app/src/tests/validation.test.ts"
+        content: |
+          import { validateEmail, validateRequired } from '../utils/validation';
+          
+          describe('Validation Utils', () => {
+            describe('validateEmail', () => {
+              test('should validate correct email format', () => {
+                const result = validateEmail('test@example.com');
+                expect(result.isValid).toBe(true);
+                expect(result.errors).toHaveLength(0);
+              });
+              
+              test('should reject invalid email format', () => {
+                const result = validateEmail('invalid-email');
+                expect(result.isValid).toBe(false);
+                expect(result.errors).toContain('Invalid email format');
+              });
+            });
+            
+            describe('validateRequired', () => {
+              test('should accept non-empty values', () => {
+                const result = validateRequired('John Doe', 'name');
+                expect(result.isValid).toBe(true);
+                expect(result.errors).toHaveLength(0);
+              });
+              
+              test('should reject empty values', () => {
+                const result = validateRequired('', 'name');
+                expect(result.isValid).toBe(false);
+                expect(result.errors).toContain('name is required');
+              });
+            });
+          });
+
+      - operation: "Create"
+        path: "example-app/src/tests/userService.test.ts"
+        content: |
+          import { UserService } from '../services/userService';
+          
+          describe('UserService', () => {
+            let userService: UserService;
+            
+            beforeEach(() => {
+              userService = new UserService();
+            });
+            
+            test('should create user with valid data', async () => {
+              const user = await userService.createUser('test@example.com', 'John Doe');
+              
+              expect(user.email).toBe('test@example.com');
+              expect(user.name).toBe('John Doe');
+              expect(user.isActive).toBe(true);
+              expect(user.id).toBeDefined();
+            });
+            
+            test('should throw error for invalid email', async () => {
+              await expect(userService.createUser('invalid-email', 'John Doe'))
+                .rejects.toThrow('Validation failed: Invalid email format');
+            });
+            
+            test('should throw error for empty name', async () => {
+              await expect(userService.createUser('test@example.com', ''))
+                .rejects.toThrow('Validation failed: name is required');
+            });
+          });
+
+      - operation: "Create"
+        path: "example-app/src/tests/userForm.test.ts"
+        content: |
+          import { UserForm } from '../components/UserForm';
+          import { UserService } from '../services/userService';
+          
+          describe('UserForm', () => {
+            let userForm: UserForm;
+            let userService: UserService;
+            
+            beforeEach(() => {
+              userService = new UserService();
+              userForm = new UserForm(userService);
+            });
+            
+            test('should submit form with valid data', async () => {
+              const result = await userForm.submitForm({
+                email: 'test@example.com',
+                name: 'John Doe'
+              });
+              
+              expect(result).toBe(true);
+            });
+            
+            test('should reject form with invalid email', async () => {
+              const result = await userForm.submitForm({
+                email: 'invalid-email',
+                name: 'John Doe'
+              });
+              
+              expect(result).toBe(false);
+            });
+          });
+
+      - operation: "Create"
+        path: "example-app/validation-change.patch"
+        content: |
+          --- a/src/utils/validation.ts
+          +++ b/src/utils/validation.ts
+          @@ -4,8 +4,11 @@
+           }
+           
+           export function validateEmail(email: string): ValidationResult {
+          -  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          -  const isValid = emailRegex.test(email);
+          +  // Enhanced email validation with additional checks
+          +  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+          +  const isValid = emailRegex.test(email) && 
+          +                  email.length <= 254 && 
+          +                  !email.includes('..');
+           
+             return {
+               isValid,
+
+demo_steps:
+  - description: "Show current test dependencies with baseline tool (find/grep)"
+    tool:
+      Baseline:
+        tool: "grep"
+    command: "grep"
+    args: ["-r", "--include=*.test.ts", "validateEmail", "src/tests/"]
+    working_dir: "example-app"
+    expected_output:
+      - pattern: "validation.test.ts.*validateEmail"
+        should_match: true
+        description: "grep finds direct usage in validation tests"
+    timing:
+      max_duration_ms: 2000
+      typical_duration_ms: 500
+    highlights:
+      - target:
+          Pattern: "validation.test.ts"
+        style:
+          Color: "blue"
+        explanation: "Baseline tools only find direct textual references"
+
+  - description: "Analyze comprehensive impact with simpact (semantic analysis)"
+    tool:
+      Lens:
+        tool: "simpact"
+    command: "simpact"
+    args:
+      - "--analyze-change"
+      - "validation-change.patch"
+      - "--include-tests"
+      - "--semantic-depth=2"
+      - "--confidence-threshold=0.7"
+      - "--output-format=detailed"
+    working_dir: "example-app"
+    expected_output:
+      - pattern: "Direct impact.*validation.test.ts"
+        should_match: true
+        description: "Direct tests that call validateEmail"
+      - pattern: "Indirect impact.*userService.test.ts"
+        should_match: true
+        description: "Tests affected through UserService dependency chain"
+      - pattern: "Indirect impact.*userForm.test.ts"
+        should_match: true
+        description: "Tests affected through UserForm -> UserService -> validation chain"
+      - pattern: "Impact confidence.*0\\.[89][0-9]"
+        should_match: true
+        description: "High confidence in impact analysis"
+      - pattern: "Detected.*3.*test files requiring execution"
+        should_match: true
+        description: "Comprehensive test coverage identification"
+    timing:
+      max_duration_ms: 8000
+      typical_duration_ms: 3000
+    highlights:
+      - target:
+          Pattern: "Indirect impact"
+        style:
+          Color: "orange"
+        explanation: "simpact discovers transitive dependencies through semantic analysis"
+      - target:
+          Pattern: "3.*test files"
+        style:
+          Background: "yellow"
+        explanation: "Complete impact surface identified vs partial grep results"
+
+  - description: "Generate focused test execution plan"
+    tool:
+      Lens:
+        tool: "simpact"
+    command: "simpact"
+    args:
+      - "--test-plan"
+      - "validation-change.patch"
+      - "--prioritize=risk"
+      - "--format=execution-order"
+    working_dir: "example-app"
+    expected_output:
+      - pattern: "Priority 1.*validation.test.ts.*Direct dependency"
+        should_match: true
+        description: "Direct tests get highest priority"
+      - pattern: "Priority 2.*userService.test.ts.*Immediate consumer"
+        should_match: true
+        description: "Service tests ranked by usage frequency"
+      - pattern: "Priority 3.*userForm.test.ts.*Transitive dependency"
+        should_match: true
+        description: "UI tests ranked lower but still included"
+      - pattern: "Estimated execution time.*[0-9]+.*seconds"
+        should_match: true
+        description: "Realistic test execution time estimates"
+    timing:
+      max_duration_ms: 3000
+      typical_duration_ms: 1200
+    highlights:
+      - target:
+          Pattern: "Priority [123]"
+        style:
+          Color: "green"
+        explanation: "Risk-based prioritization optimizes test execution efficiency"
+
+  - description: "Verify semantic understanding with edge case analysis"
+    tool:
+      Lens:
+        tool: "sgraph"
+    command: "sgraph"
+    args:
+      - "--query=dependencies"
+      - "--from=validateEmail"
+      - "--max-depth=3"
+      - "--include-tests"
+      - "--format=impact-tree"
+    working_dir: "example-app"
+    expected_output:
+      - pattern: "validateEmail.*\\(utils/validation.ts\\)"
+        should_match: true
+        description: "Root function being analyzed"
+      - pattern: "├─.*UserService.createUser.*\\(services/userService.ts\\)"
+        should_match: true
+        description: "Service layer dependency"
+      - pattern: "│.*├─.*UserForm.submitForm.*\\(components/UserForm.ts\\)"
+        should_match: true
+        description: "UI layer dependency through service"
+      - pattern: "└─.*test files: 3 affected"
+        should_match: true
+        description: "Complete test impact summary"
+    timing:
+      max_duration_ms: 5000
+      typical_duration_ms: 2000
+    highlights:
+      - target:
+          Pattern: "├─.*│.*└─"
+        style:
+          Color: "cyan"
+        explanation: "Visual dependency tree shows complete impact propagation"
+
+expected_outcomes:
+  improvements:
+    - metric: "test_coverage_completeness"
+      baseline_value: 0.33
+      lens_value: 1.0
+      units: "ratio"
+      improvement_factor: 3.0
+      narrative: "simpact identifies all affected tests vs grep finding only direct references"
+    
+    - metric: "impact_analysis_accuracy"
+      baseline_value: 0.25
+      lens_value: 0.92
+      units: "precision"
+      improvement_factor: 3.68
+      narrative: "Semantic analysis provides comprehensive transitive impact vs textual search"
+    
+    - metric: "test_execution_efficiency"
+      baseline_value: 0.0
+      lens_value: 0.85
+      units: "prioritization_score"
+      improvement_factor: "∞"
+      narrative: "Risk-based prioritization enables focused testing vs running all tests"
+
+  qualitative_benefits:
+    - "Discovers hidden dependencies through semantic analysis"
+    - "Prioritizes test execution based on impact and risk"
+    - "Reduces false positives compared to textual search"
+    - "Provides confidence scores for impact assessments"
+    - "Handles complex transitive dependencies automatically"
+    - "Generates actionable test execution plans"
+
+  success_criteria:
+    - "simpact finds all 3 affected test files (validation, userService, userForm)"
+    - "grep baseline only finds 1 test file (validation)"
+    - "Impact analysis shows correct dependency chain depth"
+    - "Test prioritization ranks direct dependencies highest"
+    - "Confidence scores above 0.7 for all identified impacts"
+    - "Graph visualization shows complete dependency tree"
+
+  key_messages:
+    - "Semantic impact analysis is crucial for complex codebases"
+    - "Textual search tools miss critical transitive dependencies"
+    - "Risk-based test prioritization optimizes CI/CD efficiency"
+    - "Confidence scoring helps validate impact analysis quality"
+    - "Visual dependency graphs aid developer understanding"
+
+artifacts:
+  - path: "example-app/src/utils/validation.ts"
+    description: "Original validation utility being modified"
+    include_in_report: true
+  
+  - path: "example-app/validation-change.patch"
+    description: "The change patch being analyzed for impact"
+    include_in_report: true
+  
+  - path: "impact_analysis_results.json"
+    description: "Detailed JSON output from simpact analysis"
+    include_in_report: true
+  
+  - path: "dependency_tree.svg"
+    description: "Visual dependency tree generated by sgraph"
+    include_in_report: true
+
+metadata:
+  author: "Lens Benchmark Team"
+  created_at: "2024-09-04T10:30:00Z"
+  updated_at: "2024-09-04T10:30:00Z"
+  tags: ["impact-analysis", "testing", "dependencies", "semantic-analysis", "prioritization"]
+  difficulty: "Advanced"
+  estimated_duration_minutes: 12

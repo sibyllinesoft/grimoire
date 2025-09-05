@@ -1,0 +1,16 @@
+\begin{table*}[htbp]
+\centering
+\caption{Ablation study results showing component contributions}
+\label{tab:ablation_study}
+\begin{tabular}{lccc}
+\toprule
+Configuration & F1 Score & P95 Latency (ms) & Failure Rate \\
+\midrule
+AST Only & 0.625 ± 0.034 & 13.4 & 18.00\% \\
+AST + Fuzzy & 0.740 ± 0.029 & 85.9 & 13.00\% \\
+AST + Semantic & 0.800 ± 0.035 & 70.0 & 9.00\% \\
+Full System & 0.846 ± 0.031 & 48.3 & 7.00\% \\
+Minimal Baseline & 0.422 ± 0.033 & 8.3 & 34.00\% \\
+\bottomrule
+\end{tabular}
+\end{table*}

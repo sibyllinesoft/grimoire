@@ -1,0 +1,131 @@
+version: '3.8'
+
+# Grimoire Research Framework - Reproducible Evaluation Environment
+# Containerized infrastructure for publication-ready research
+
+services:
+  # Core Grimoire CLI Tools
+  grimoire-suite:
+    build:
+      context: ../../
+      dockerfile: research-framework/docker/Dockerfile.grimoire
+    volumes:
+      - ../data:/workspace/data:rw
+      - ../evaluation:/workspace/evaluation:rw
+      - ../analysis:/workspace/analysis:rw
+      - /var/run/docker.sock:/var/run/docker.sock  # For nested containers
+    working_dir: /workspace
+    environment:
+      - RUST_LOG=info
+      - GRIMOIRE_DATA_PATH=/workspace/data
+      - GRIMOIRE_RESULTS_PATH=/workspace/analysis/results
+    networks:
+      - research-network
+
+  # Baseline Tool: Comby
+  comby-baseline:
+    image: comby/comby:latest
+    volumes:
+      - ../data:/workspace/data:ro
+      - ../baselines/comby:/workspace/baselines:rw
+    working_dir: /workspace
+    command: tail -f /dev/null  # Keep container running
+    networks:
+      - research-network
+
+  # Tree-sitter Baseline Environment  
+  tree-sitter-baseline:
+    build:
+      context: ../baselines/tree-sitter
+      dockerfile: Dockerfile
+    volumes:
+      - ../data:/workspace/data:ro
+      - ../baselines/tree-sitter:/workspace/baselines:rw
+    working_dir: /workspace
+    environment:
+      - NODE_ENV=production
+    networks:
+      - research-network
+
+  # Statistical Analysis Environment
+  statistical-analysis:
+    image: jupyter/datascience-notebook:latest
+    ports:
+      - "8888:8888"
+    volumes:
+      - ../analysis:/home/jovyan/analysis:rw
+      - ../data:/home/jovyan/data:ro
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      - GRANT_SUDO=yes
+    user: root
+    networks:
+      - research-network
+
+  # Database for Results Storage
+  research-db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=grimoire_research
+      - POSTGRES_USER=researcher
+      - POSTGRES_PASSWORD=research_password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "5432:5432"
+    networks:
+      - research-network
+
+  # Redis for Caching and Job Queues
+  redis-cache:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - research-network
+
+  # Monitoring and Metrics Collection
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+    networks:
+      - research-network
+
+  # Resource Monitoring
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:rw
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    depends_on:
+      - redis-cache
+    networks:
+      - research-network
+
+networks:
+  research-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+    driver: local
+  redis-data:
+    driver: local  
+  prometheus-data:
+    driver: local

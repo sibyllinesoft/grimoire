@@ -1,0 +1,269 @@
+# Grimoire-bench Evaluation Configuration
+# Centralized configuration for reproducible evaluation
+
+# General settings
+version: "1.0.0"
+evaluation_name: "grimoire_reproducibility"
+random_seed: 42
+
+# System configuration
+system:
+  max_workers: 4
+  memory_limit: "8GB"
+  timeout_per_query: 30  # seconds
+  batch_size: 50
+  enable_profiling: true
+  log_level: "INFO"
+
+# Datasets configuration
+datasets:
+  base_path: "datasets"
+  languages:
+    - python
+    - typescript
+    - rust
+    - go
+    - javascript
+  
+  # Per-language configuration
+  python:
+    repositories: 500
+    queries_per_repo: 2
+    max_file_size: 100000  # bytes
+    extensions: [".py"]
+    
+  typescript:
+    repositories: 500
+    queries_per_repo: 2
+    max_file_size: 100000
+    extensions: [".ts", ".tsx"]
+    
+  rust:
+    repositories: 500
+    queries_per_repo: 2
+    max_file_size: 100000
+    extensions: [".rs"]
+    
+  go:
+    repositories: 500
+    queries_per_repo: 2
+    max_file_size: 100000
+    extensions: [".go"]
+    
+  javascript:
+    repositories: 500
+    queries_per_repo: 2
+    max_file_size: 100000
+    extensions: [".js", ".jsx"]
+
+# Baseline tool configurations
+baselines:
+  ripgrep:
+    enabled: true
+    binary_path: "rg"
+    args:
+      - "--type-add"
+      - "code:*.{py,ts,tsx,rs,go,js,jsx}"
+      - "--type"
+      - "code"
+      - "--json"
+      - "--max-count"
+      - "10"
+      - "--smart-case"
+      - "--no-heading"
+    timeout: 10  # seconds
+    
+  tree_sitter:
+    enabled: true
+    library_path: "tree_sitter"
+    languages:
+      python: "tree_sitter_python"
+      typescript: "tree_sitter_typescript"
+      rust: "tree_sitter_rust"
+      go: "tree_sitter_go"
+      javascript: "tree_sitter_javascript"
+    timeout: 15  # seconds
+    max_results: 10
+    
+  comby:
+    enabled: true
+    binary_path: "comby"
+    args:
+      - "-json"
+      - "-match-timeout"
+      - "10"
+      - "-max-matches"
+      - "10"
+    timeout: 20  # seconds
+    
+# Grimoire configuration
+grimoire:
+  enabled: true
+  components:
+    ast_parsing:
+      enabled: true
+      cache_enabled: true
+      timeout: 5
+    semantic_analysis:
+      enabled: true
+      model: "spacy_en_core_web_sm"
+      similarity_threshold: 0.7
+    fuzzy_matching:
+      enabled: true
+      algorithm: "rapidfuzz"
+      threshold: 0.8
+    result_ranking:
+      enabled: true
+      weights:
+        exact_match: 1.0
+        semantic_similarity: 0.8
+        structural_match: 0.6
+        fuzzy_match: 0.4
+  
+  # Ablation study configurations
+  ablation:
+    no_semantic_analysis:
+      components:
+        semantic_analysis:
+          enabled: false
+    no_fuzzy_matching:
+      components:
+        fuzzy_matching:
+          enabled: false
+    no_ast_parsing:
+      components:
+        ast_parsing:
+          enabled: false
+    syntax_only:
+      components:
+        semantic_analysis:
+          enabled: false
+        fuzzy_matching:
+          enabled: false
+
+# Evaluation metrics
+metrics:
+  primary:
+    - recall_at_k:
+        k_values: [1, 5, 10, 20]
+    - precision_at_k:
+        k_values: [1, 5, 10]
+    - exact_apply_rate
+    - damage_rate
+    - failure_rate
+    
+  secondary:
+    - mean_reciprocal_rank
+    - normalized_dcg
+    - f1_score
+    
+  performance:
+    - latency_p50
+    - latency_p95
+    - latency_p99
+    - memory_usage
+    - cpu_utilization
+
+# Statistical analysis configuration
+statistics:
+  confidence_level: 0.95
+  bootstrap_samples: 1000
+  significance_threshold: 0.05
+  effect_size_threshold: 0.2  # Cohen's d
+  multiple_comparisons: "bonferroni"
+  
+  # ANOVA configuration
+  anova:
+    alpha: 0.001
+    power: 0.8
+    min_effect_size: 0.5
+
+# Output configuration
+output:
+  base_path: "results"
+  formats:
+    - json
+    - csv
+    - latex
+  
+  figures:
+    format: "png"
+    dpi: 300
+    style: "publication"
+    
+  tables:
+    format: "latex"
+    precision: 3
+
+# Reproducibility settings
+reproducibility:
+  seeds:
+    numpy: 42
+    python: 42
+    torch: 42  # if using PyTorch
+  
+  environment:
+    python_version: "3.11"
+    key_packages:
+      numpy: "1.24.0"
+      scipy: "1.10.1"
+      pandas: "1.5.3"
+      scikit-learn: "1.2.2"
+      matplotlib: "3.7.1"
+      
+  validation:
+    tolerance: 0.02  # 2% tolerance for numerical comparisons
+    check_determinism: true
+    verify_checksums: true
+
+# Performance benchmarking
+benchmarking:
+  enabled: true
+  iterations: 10
+  warmup_iterations: 2
+  profile_memory: true
+  profile_cpu: true
+  
+  sla_targets:  # Service Level Agreement targets
+    latency_p95: 200  # milliseconds
+    memory_usage: 1000  # MB
+    success_rate: 0.95
+
+# Debug and development settings
+debug:
+  save_intermediate_results: false
+  verbose_logging: false
+  enable_profiler: false
+  save_query_traces: false
+  
+  # Enable for development
+  development_mode: false
+  quick_evaluation: false  # Use subset of data for faster testing
+  skip_baselines: false
+
+# Quality control
+quality_control:
+  min_repositories_per_language: 100
+  min_queries_per_language: 200
+  max_evaluation_time: 7200  # 2 hours in seconds
+  
+  validation_checks:
+    - dataset_completeness
+    - baseline_functionality
+    - result_consistency
+    - statistical_significance
+
+# Resource limits
+resources:
+  max_memory_per_process: "2GB"
+  max_cpu_per_process: 2
+  max_disk_usage: "50GB"
+  max_network_requests: 1000
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/evaluation.log"
+  max_size: "100MB"
+  backup_count: 5

@@ -1,0 +1,217 @@
+# Grimoire-bench Docker Compose Configuration
+# Complete research environment for reproducible evaluation
+
+version: '3.8'
+
+services:
+  # Main Grimoire-bench container
+  grimoire-bench:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: final
+    container_name: grimoire-bench
+    hostname: grimoire-bench
+    environment:
+      - GRIMOIRE_BENCH_ROOT=/home/researcher/grimoire-bench
+      - PYTHONPATH=/home/researcher/grimoire-bench
+      - GRIMOIRE_RANDOM_SEED=42
+      - PYTHONHASHSEED=42
+      - NUMPY_RANDOM_SEED=42
+      - OMP_NUM_THREADS=4
+    volumes:
+      # Persistent storage for results
+      - ./results:/home/researcher/grimoire-bench/results
+      - ./logs:/home/researcher/grimoire-bench/logs
+      - ./datasets:/home/researcher/grimoire-bench/datasets
+      # Optional: mount source for development
+      - ./src:/home/researcher/grimoire-bench/src:ro
+    ports:
+      - "8888:8888"  # Jupyter Lab
+      - "8000:8000"  # Optional web interface
+    networks:
+      - grimoire-network
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+          cpus: '4'
+        reservations:
+          memory: 2G
+          cpus: '1'
+    healthcheck:
+      test: ["CMD", "python3.11", "/home/researcher/validate-installation.py"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+    
+  # Optional: Separate container for large-scale evaluation
+  grimoire-evaluator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: final
+    container_name: grimoire-evaluator
+    hostname: grimoire-evaluator
+    environment:
+      - GRIMOIRE_BENCH_ROOT=/home/researcher/grimoire-bench
+      - PYTHONPATH=/home/researcher/grimoire-bench
+      - GRIMOIRE_RANDOM_SEED=42
+      - PYTHONHASHSEED=42
+      - NUMPY_RANDOM_SEED=42
+      - OMP_NUM_THREADS=8
+      - GRIMOIRE_MODE=evaluation
+    volumes:
+      - ./results:/home/researcher/grimoire-bench/results
+      - ./logs:/home/researcher/grimoire-bench/logs
+      - ./datasets:/home/researcher/grimoire-bench/datasets
+    networks:
+      - grimoire-network
+    deploy:
+      resources:
+        limits:
+          memory: 16G
+          cpus: '8'
+        reservations:
+          memory: 4G
+          cpus: '2'
+    profiles:
+      - full-evaluation
+    
+  # Optional: Development container with additional tools
+  grimoire-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: final
+      args:
+        INCLUDE_DEV_TOOLS: "true"
+    container_name: grimoire-dev
+    hostname: grimoire-dev
+    environment:
+      - GRIMOIRE_BENCH_ROOT=/home/researcher/grimoire-bench
+      - PYTHONPATH=/home/researcher/grimoire-bench
+      - GRIMOIRE_DEBUG=1
+      - GRIMOIRE_VERBOSE=1
+    volumes:
+      - ./results:/home/researcher/grimoire-bench/results
+      - ./logs:/home/researcher/grimoire-bench/logs
+      - ./datasets:/home/researcher/grimoire-bench/datasets
+      - ./debug:/home/researcher/grimoire-bench/debug
+      # Mount source for live editing
+      - ./src:/home/researcher/grimoire-bench/src
+      - ./scripts:/home/researcher/grimoire-bench/scripts
+    ports:
+      - "8889:8888"  # Jupyter Lab (different port for dev)
+      - "8001:8000"  # Web interface (different port for dev)
+    networks:
+      - grimoire-network
+    profiles:
+      - development
+    
+  # Optional: Database for caching results
+  postgres:
+    image: postgres:15-alpine
+    container_name: grimoire-postgres
+    environment:
+      - POSTGRES_DB=grimoire_bench
+      - POSTGRES_USER=researcher
+      - POSTGRES_PASSWORD=research_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./config/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - grimoire-network
+    profiles:
+      - with-database
+      
+  # Optional: Redis for caching
+  redis:
+    image: redis:7-alpine
+    container_name: grimoire-redis
+    command: redis-server --appendonly yes --maxmemory 1gb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - grimoire-network
+    profiles:
+      - with-cache
+      
+  # Optional: Monitoring with Prometheus
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: grimoire-prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--web.enable-lifecycle'
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - grimoire-network
+    profiles:
+      - monitoring
+      
+  # Optional: Visualization with Grafana
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grimoire-grafana
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=research_pass
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./config/grafana-provisioning:/etc/grafana/provisioning
+    ports:
+      - "3000:3000"
+    networks:
+      - grimoire-network
+    profiles:
+      - monitoring
+
+# Networks
+networks:
+  grimoire-network:
+    driver: bridge
+    name: grimoire-network
+
+# Volumes
+volumes:
+  postgres_data:
+    driver: local
+    name: grimoire_postgres_data
+    
+  redis_data:
+    driver: local
+    name: grimoire_redis_data
+    
+  prometheus_data:
+    driver: local
+    name: grimoire_prometheus_data
+    
+  grafana_data:
+    driver: local
+    name: grimoire_grafana_data
+
+# Configuration for different deployment scenarios
+x-common-variables: &common-variables
+  GRIMOIRE_BENCH_ROOT: /home/researcher/grimoire-bench
+  PYTHONPATH: /home/researcher/grimoire-bench
+  GRIMOIRE_RANDOM_SEED: 42
+  PYTHONHASHSEED: 42
+  NUMPY_RANDOM_SEED: 42
+
+x-common-volumes: &common-volumes
+  - ./results:/home/researcher/grimoire-bench/results
+  - ./logs:/home/researcher/grimoire-bench/logs
+  - ./datasets:/home/researcher/grimoire-bench/datasets

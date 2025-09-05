@@ -1,0 +1,58 @@
+[workspace]
+resolver = "2"
+members = [
+    "lens-cli-sdk",
+    "sripgrep",
+    "scontext", 
+    "spatch",
+    "simpact",
+    "sgraph",
+    "sdiffx",
+    "srefactor",
+    "sdoc",
+    "sqa",
+    "shealth",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Nathan Rice <nathan.alexander.rice@gmail.com>"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/nathanrice/lens-agent-cli-suite"
+keywords = ["cli", "agent", "search", "code", "tools"]
+
+[workspace.dependencies]
+# Core dependencies
+clap = { version = "4.5", features = ["derive", "env"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.0", features = ["full"] }
+anyhow = "1.0"
+thiserror = "1.0"
+
+# HTTP client for Lens SPI
+reqwest = { version = "0.12", features = ["json"] }
+
+# Logging and tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Tree-sitter for AST parsing
+tree-sitter = "0.20"
+tree-sitter-rust = "0.21"
+tree-sitter-javascript = "0.21" 
+tree-sitter-typescript = "0.21"
+tree-sitter-python = "0.21"
+
+# Performance and profiling
+criterion = { version = "0.5", features = ["html_reports"] }
+
+# Testing
+tempfile = "3.8"
+assert_cmd = "2.0"
+predicates = "3.0"
+
+# Utilities
+regex = "1.10"
+uuid = { version = "1.6", features = ["v4"] }

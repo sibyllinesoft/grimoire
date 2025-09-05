@@ -1,0 +1,287 @@
+# SHOW-spatch-rename-move: Showcase scenario demonstrating
+# structure-aware patching with rename and move operations
+
+id: "spatch-rename-move"
+name: "Structure-Aware Patching: Rename and Move Operations"
+description: "Demonstrates how spatch handles code that has been renamed and moved, where GNU patch fails"
+category: "spatch"
+
+setup_steps:
+  - description: "Create example Rust project with original structure"
+    command: "mkdir -p example-project/src && cd example-project && cargo init --name example-project"
+    working_dir: null
+    env_vars: null
+    expected_exit_code: 0
+    file_operations:
+      - operation: "Create"
+        path: "example-project/src/math_utils.rs"
+        content: |
+          // Original math utilities
+          pub fn calculate_sum(numbers: &[i32]) -> i32 {
+              numbers.iter().sum()
+          }
+          
+          pub fn calculate_average(numbers: &[i32]) -> f64 {
+              if numbers.is_empty() {
+                  0.0
+              } else {
+                  calculate_sum(numbers) as f64 / numbers.len() as f64
+              }
+          }
+          
+          #[cfg(test)]
+          mod tests {
+              use super::*;
+              
+              #[test]
+              fn test_sum() {
+                  assert_eq!(calculate_sum(&[1, 2, 3, 4]), 10);
+              }
+          }
+      
+      - operation: "Create"
+        path: "example-project/src/lib.rs"
+        content: |
+          pub mod math_utils;
+          
+          pub use math_utils::{calculate_sum, calculate_average};
+      
+      - operation: "Create"
+        path: "example-project/original.patch"
+        content: |
+          --- a/src/math_utils.rs
+          +++ b/src/math_utils.rs
+          @@ -1,7 +1,12 @@
+           // Original math utilities
+           pub fn calculate_sum(numbers: &[i32]) -> i32 {
+          -    numbers.iter().sum()
+          +    // Added input validation
+          +    if numbers.is_empty() {
+          +        0
+          +    } else {
+          +        numbers.iter().sum()
+          +    }
+           }
+           
+           pub fn calculate_average(numbers: &[i32]) -> f64 {
+
+  - description: "Simulate code evolution: rename function and move to different module"
+    command: "echo 'Simulating code evolution...'"
+    expected_exit_code: 0
+    file_operations:
+      - operation: "Create"
+        path: "example-project/src/statistics/mod.rs"
+        content: |
+          // Evolved statistics module (moved and renamed)
+          pub fn compute_sum(values: &[i32]) -> i32 {  // Renamed from calculate_sum
+              values.iter().sum()  // Parameter renamed from numbers to values
+          }
+          
+          pub fn compute_mean(values: &[i32]) -> f64 {  // Renamed from calculate_average
+              if values.is_empty() {
+                  0.0
+              } else {
+                  compute_sum(values) as f64 / values.len() as f64
+              }
+          }
+          
+          #[cfg(test)]
+          mod tests {
+              use super::*;
+              
+              #[test]
+              fn test_sum() {
+                  assert_eq!(compute_sum(&[1, 2, 3, 4]), 10);
+              }
+          }
+      
+      - operation: "Write"
+        path: "example-project/src/lib.rs"
+        content: |
+          pub mod statistics;
+          
+          pub use statistics::{compute_sum, compute_mean};
+      
+      - operation: "Delete"
+        path: "example-project/src/math_utils.rs"
+
+demo_steps:
+  - description: "Attempt to apply patch with GNU patch (should fail)"
+    tool:
+      Baseline:
+        tool: "patch"
+    command: "patch"
+    args: ["-p1", "--dry-run", "-i", "original.patch"]
+    working_dir: "example-project"
+    expected_output:
+      - pattern: "(FAILED|can't find file|No such file)"
+        should_match: true
+        description: "GNU patch fails because the file has been moved/renamed"
+      - pattern: "patching file src/math_utils.rs"
+        should_match: true
+        description: "GNU patch tries to patch the original filename"
+    timing:
+      max_duration_ms: 5000
+      typical_duration_ms: 1000
+    highlights:
+      - target:
+          Pattern: "FAILED"
+        style:
+          Color: "red"
+        explanation: "GNU patch cannot find the original file after rename/move"
+
+  - description: "Apply patch with spatch (structure-aware, should succeed)"
+    tool:
+      Lens:
+        tool: "spatch"
+    command: "spatch"
+    args: 
+      - "--patch"
+      - "original.patch"
+      - "--verify-after"
+      - "--drift-mode=semantic"
+      - "--confidence-threshold=0.8"
+    working_dir: "example-project"
+    expected_output:
+      - pattern: "Successfully applied patch"
+        should_match: true
+        description: "spatch successfully applies the patch despite rename/move"
+      - pattern: "Detected semantic equivalence.*compute_sum.*calculate_sum"
+        should_match: true
+        description: "spatch recognizes function rename"
+      - pattern: "File moved from.*math_utils.rs.*statistics"
+        should_match: true
+        description: "spatch detects file move"
+      - pattern: "Applied with confidence: 0\\.[89][0-9]"
+        should_match: true
+        description: "spatch reports high confidence in the application"
+    timing:
+      max_duration_ms: 10000
+      typical_duration_ms: 3000
+    highlights:
+      - target:
+          Pattern: "Successfully applied"
+        style:
+          Color: "green"
+        explanation: "spatch succeeds where GNU patch fails"
+      - target:
+          Pattern: "semantic equivalence"
+        style:
+          Color: "blue"
+        explanation: "AST-based analysis detects renamed functions"
+
+  - description: "Verify the patch was applied correctly"
+    tool:
+      Lens:
+        tool: "sripgrep"
+    command: "sripgrep"
+    args: 
+      - "--query=input validation"
+      - "--file-type=rust"
+      - "--format=detailed"
+    working_dir: "example-project"
+    expected_output:
+      - pattern: "src/statistics/mod.rs.*if values.is_empty"
+        should_match: true
+        description: "Input validation was added to the renamed function in the moved file"
+      - pattern: "confidence.*0\\.[89]"
+        should_match: true
+        description: "High confidence in the search result"
+    timing:
+      max_duration_ms: 3000
+      typical_duration_ms: 800
+    highlights:
+      - target:
+          Pattern: "if values.is_empty"
+        style:
+          Background: "yellow"
+        explanation: "The patch modification was correctly applied despite the rename"
+
+  - description: "Run tests to confirm functionality is preserved"
+    tool:
+      Both:
+        lens_tool: "shealth"
+        baseline_tool: "cargo"
+    command: "cargo"
+    args: ["test"]
+    working_dir: "example-project"
+    expected_output:
+      - pattern: "test result: ok"
+        should_match: true
+        description: "All tests pass after patch application"
+      - pattern: "test statistics::tests::test_sum.*ok"
+        should_match: true
+        description: "Specific test for the patched function passes"
+    timing:
+      max_duration_ms: 15000
+      typical_duration_ms: 5000
+    highlights:
+      - target:
+          Pattern: "test result: ok"
+        style:
+          Color: "green"
+        explanation: "Code functionality preserved despite structural changes"
+
+expected_outcomes:
+  improvements:
+    - metric: "patch_success_rate"
+      baseline_value: 0.0
+      lens_value: 1.0
+      units: "ratio"
+      improvement_factor: "∞"
+      narrative: "spatch succeeds where GNU patch completely fails on renamed/moved code"
+    
+    - metric: "detection_accuracy"
+      baseline_value: 0.0
+      lens_value: 0.95
+      units: "confidence"
+      improvement_factor: "∞"
+      narrative: "AST-based analysis correctly identifies semantic equivalences"
+    
+    - metric: "application_time"
+      baseline_value: 1000.0
+      lens_value: 3000.0
+      units: "milliseconds"
+      improvement_factor: 0.33
+      narrative: "spatch takes longer but provides reliable results vs instant failure"
+
+  qualitative_benefits:
+    - "Handles code evolution gracefully (renames, moves, refactoring)"
+    - "Preserves semantic correctness through AST analysis"
+    - "Provides confidence scores for patch application reliability"
+    - "Enables automated patching in evolving codebases"
+    - "Reduces manual intervention for patch conflicts"
+
+  success_criteria:
+    - "GNU patch fails to apply the patch (exit code != 0)"
+    - "spatch successfully applies the patch (exit code == 0)"
+    - "Code compiles and tests pass after spatch application"
+    - "Input validation is correctly added to the renamed function"
+    - "spatch confidence score is above 0.8"
+
+  key_messages:
+    - "Structure-aware patching is essential for evolving codebases"
+    - "AST analysis enables semantic patch application beyond textual matching"
+    - "Lens spatch bridges the gap between rigid patch tools and dynamic code evolution"
+    - "Automated confidence scoring helps validate patch application quality"
+
+artifacts:
+  - path: "example-project/src/statistics/mod.rs"
+    description: "Final patched file showing successful application despite rename/move"
+    include_in_report: true
+  
+  - path: "example-project/original.patch"
+    description: "Original patch file that demonstrates the challenge"
+    include_in_report: true
+  
+  - path: "patch_comparison_output.txt"
+    description: "Side-by-side comparison of GNU patch vs spatch output"
+    include_in_report: true
+
+metadata:
+  author: "Lens Benchmark Team"
+  created_at: "2024-09-04T10:00:00Z"
+  updated_at: "2024-09-04T10:00:00Z"
+  tags: ["patching", "structure-aware", "rename", "move", "ast-analysis"]
+  difficulty: "Intermediate"
+  estimated_duration_minutes: 8

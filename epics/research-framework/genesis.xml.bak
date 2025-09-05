@@ -1,0 +1,704 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectGenesis version="1.0">
+  
+  <metadata>
+    <projectName>Grimoire</projectName>
+    <epicName>research-framework-enhancement</epicName>
+    <status>planning</status>
+    <createdAt>2025-01-13T00:00:00Z</createdAt>
+    <lastUpdatedAt>2025-01-13T00:00:00Z</lastUpdatedAt>
+    <version>1.0.0</version>
+    <owner>strategic-planner</owner>
+  </metadata>
+
+  <vision>
+    <problemStatement>
+      Transform the existing Grimoire Lens Agent CLI suite from a working prototype into a publication-ready research framework that meets top-tier conference standards (ICSE, FSE, ASE). Address 5 critical research gaps: missing retrieval ground truth from IDE navigation logs, insufficient ablation studies, weak external baselines, absent systematic failure analysis, and incomplete end-to-end performance metrics.
+    </problemStatement>
+    
+    <objectives>
+      <objective>Create comprehensive retrieval ground truth dataset with 10k+ real IDE navigation traces from OSS repositories</objective>
+      <objective>Implement systematic ablation studies comparing AST-only vs AST+fuzzy vs AST+fuzzy+semantic approaches</objective>
+      <objective>Integrate and fairly compare against structure-aware baselines (Comby, tree-sitter tools, git apply --3way)</objective>
+      <objective>Develop systematic failure analysis with 20+ categorized exemplars and reliability prediction (AUC ≥0.8)</objective>
+      <objective>Complete end-to-end pipeline performance analysis with P50/P95 latency CDFs across languages</objective>
+      <objective>Generate publication-ready whitepaper with rigorous empirical validation for top-tier conference submission</objective>
+    </objectives>
+
+    <successCriteria>
+      <criterion>Ground truth dataset with ≥10k labeled IDE navigation traces across 5+ languages</criterion>
+      <criterion>Complete ablation study showing quantitative contribution of each system component</criterion>
+      <criterion>Head-to-head comparison with ≥3 structure-aware baseline tools using equivalent evaluation</criterion>
+      <criterion>Systematic failure taxonomy with ≥20 exemplars and reliability prediction model (AUC ≥0.8)</criterion>
+      <criterion>End-to-end performance analysis with P50/P95/P99 latencies for all tools across languages</criterion>
+      <criterion>Publication-ready whitepaper accepted at top-tier conference (ICSE/FSE/ASE/OOPSLA)</criterion>
+      <criterion>Open-source reproducible artifact package enabling follow-up research</criterion>
+    </successCriteria>
+
+    <constraints>
+      <constraint>Timeline: 24 weeks for complete research framework with conference submission readiness</constraint>
+      <constraint>Resources: Access to 32+ core compute, 128GB RAM, 2TB storage for large-scale evaluation</constraint>
+      <constraint>Legal: All OSS repository analysis must comply with license terms and ethical research standards</constraint>
+      <constraint>Academic: Results must meet peer review standards for top-tier software engineering conferences</constraint>
+    </constraints>
+
+    <assumptions>
+      <assumption>OSS repositories provide sufficient diversity for generalizable ground truth collection</assumption>
+      <assumption>Existing baseline tools (Comby, tree-sitter) can be fairly integrated into evaluation framework</assumption>
+      <assumption>IDE navigation logs can be extracted or reconstructed from commit histories and symbol usage</assumption>
+      <assumption>Conference submission timeline aligns with 24-week development cycle</assumption>
+    </assumptions>
+  </vision>
+
+  <architecture>
+    <technicalStack>
+      <language>Rust</language>
+      <language>Python</language>
+      <language>JavaScript/TypeScript</language>
+      <language>Go</language>
+      <language>Java</language>
+      <framework>Existing Grimoire CLI Suite</framework>
+      <framework>Benchmark Suite Framework</framework>
+      <framework>Docker containerization</framework>
+      <framework>Statistical analysis (R/Python)</framework>
+      <framework>Comby integration</framework>
+      <framework>Tree-sitter parsing</framework>
+      <database>SQLite for evaluation results</database>
+      <database>Git repositories for OSS analysis</database>
+      <infrastructure>AWS/Cloud compute for parallel evaluation</infrastructure>
+      <infrastructure>Docker containers for baseline isolation</infrastructure>
+    </technicalStack>
+
+    <systemBoundaries>
+      <boundary>Focus on structure-aware code analysis tools, not general-purpose search</boundary>
+      <boundary>Evaluate retrieval, patching, context, and analysis tasks - not code generation</boundary>
+      <boundary>OSS repositories only - no proprietary code or sensitive data</boundary>
+      <boundary>Research evaluation framework - not production deployment system</boundary>
+    </systemBoundaries>
+
+    <integrationPoints>
+      <integration>Existing Grimoire CLI tools (sripgrep, spatch, scontext, simpact, etc.)</integration>
+      <integration>Comby structure-aware search baseline</integration>
+      <integration>Tree-sitter parsing for AST baselines</integration>
+      <integration>Git repositories for commit history mining</integration>
+      <integration>Statistical analysis tools for significance testing</integration>
+    </integrationPoints>
+
+    <qualityAttributes>
+      <attribute>
+        <name>Reproducibility</name>
+        <target>100% reproducible results with fixed seeds and deterministic processing</target>
+        <measurement>Bit-identical outputs across multiple runs with same inputs</measurement>
+      </attribute>
+      <attribute>
+        <name>Statistical Rigor</name>
+        <target>95% confidence intervals, multiple comparison correction, effect size reporting</target>
+        <measurement>All claims supported by appropriate statistical tests with p-values and effect sizes</measurement>
+      </attribute>
+      <attribute>
+        <name>Baseline Fairness</name>
+        <target>Equivalent evaluation conditions for all compared tools</target>
+        <measurement>Same datasets, metrics, and evaluation protocols across all tools</measurement>
+      </attribute>
+      <attribute>
+        <name>Ground Truth Quality</name>
+        <target>≥95% accuracy in ground truth labels with inter-rater reliability ≥0.8</target>
+        <measurement>Independent validation of ground truth labels by multiple experts</measurement>
+      </attribute>
+    </qualityAttributes>
+  </architecture>
+
+  <executionPlan>
+    <executionDag>
+      <parallelSets>
+        <parallelGroup level="0">
+          <taskRef id="setup-infrastructure"/>
+          <taskRef id="establish-evaluation-framework"/>
+        </parallelGroup>
+        
+        <parallelGroup level="1">
+          <taskRef id="mine-oss-repositories"/>
+          <taskRef id="implement-baseline-integrations"/>
+          <taskRef id="create-ablation-framework"/>
+        </parallelGroup>
+        
+        <parallelGroup level="2">
+          <taskRef id="extract-ide-navigation-ground-truth"/>
+          <taskRef id="build-comby-baseline"/>
+          <taskRef id="build-tree-sitter-baseline"/>
+          <taskRef id="implement-ast-only-mode"/>
+        </parallelGroup>
+        
+        <parallelGroup level="3">
+          <taskRef id="create-labeled-retrieval-dataset"/>
+          <taskRef id="validate-baseline-equivalence"/>
+          <taskRef id="run-ablation-experiments"/>
+        </parallelGroup>
+        
+        <parallelGroup level="4">
+          <taskRef id="run-retrieval-benchmarks"/>
+          <taskRef id="run-patching-benchmarks"/>
+          <taskRef id="run-impact-benchmarks"/>
+          <taskRef id="collect-failure-exemplars"/>
+        </parallelGroup>
+        
+        <parallelGroup level="5">
+          <taskRef id="analyze-failure-patterns"/>
+          <taskRef id="build-reliability-prediction"/>
+          <taskRef id="measure-end-to-end-performance"/>
+        </parallelGroup>
+        
+        <parallelGroup level="6">
+          <taskRef id="statistical-analysis"/>
+          <taskRef id="generate-visualizations"/>
+          <taskRef id="validate-claims"/>
+        </parallelGroup>
+        
+        <parallelGroup level="7">
+          <taskRef id="write-comprehensive-whitepaper"/>
+          <taskRef id="create-artifact-package"/>
+          <taskRef id="prepare-conference-submission"/>
+        </parallelGroup>
+      </parallelSets>
+      
+      <dependencies>
+        <dependency><from>setup-infrastructure</from><to>mine-oss-repositories</to></dependency>
+        <dependency><from>establish-evaluation-framework</from><to>implement-baseline-integrations</to></dependency>
+        <dependency><from>mine-oss-repositories</from><to>extract-ide-navigation-ground-truth</to></dependency>
+        <dependency><from>implement-baseline-integrations</from><to>build-comby-baseline</to></dependency>
+        <dependency><from>implement-baseline-integrations</from><to>build-tree-sitter-baseline</to></dependency>
+        <dependency><from>create-ablation-framework</from><to>implement-ast-only-mode</to></dependency>
+        <dependency><from>extract-ide-navigation-ground-truth</from><to>create-labeled-retrieval-dataset</to></dependency>
+        <dependency><from>build-comby-baseline</from><to>validate-baseline-equivalence</to></dependency>
+        <dependency><from>build-tree-sitter-baseline</from><to>validate-baseline-equivalence</to></dependency>
+        <dependency><from>implement-ast-only-mode</from><to>run-ablation-experiments</to></dependency>
+        <dependency><from>create-labeled-retrieval-dataset</from><to>run-retrieval-benchmarks</to></dependency>
+        <dependency><from>validate-baseline-equivalence</from><to>run-patching-benchmarks</to></dependency>
+        <dependency><from>run-ablation-experiments</from><to>run-impact-benchmarks</to></dependency>
+        <dependency><from>run-retrieval-benchmarks</from><to>analyze-failure-patterns</to></dependency>
+        <dependency><from>run-patching-benchmarks</from><to>analyze-failure-patterns</to></dependency>
+        <dependency><from>run-impact-benchmarks</from><to>analyze-failure-patterns</to></dependency>
+        <dependency><from>collect-failure-exemplars</from><to>analyze-failure-patterns</to></dependency>
+        <dependency><from>analyze-failure-patterns</from><to>build-reliability-prediction</to></dependency>
+        <dependency><from>build-reliability-prediction</from><to>statistical-analysis</to></dependency>
+        <dependency><from>measure-end-to-end-performance</from><to>statistical-analysis</to></dependency>
+        <dependency><from>statistical-analysis</from><to>generate-visualizations</to></dependency>
+        <dependency><from>generate-visualizations</from><to>validate-claims</to></dependency>
+        <dependency><from>validate-claims</from><to>write-comprehensive-whitepaper</to></dependency>
+        <dependency><from>statistical-analysis</from><to>create-artifact-package</to></dependency>
+        <dependency><from>write-comprehensive-whitepaper</from><to>prepare-conference-submission</to></dependency>
+        <dependency><from>create-artifact-package</from><to>prepare-conference-submission</to></dependency>
+      </dependencies>
+    </executionDag>
+
+    <tasks>
+      <task id="setup-infrastructure">
+        <name>Setup Research Infrastructure</name>
+        <description>Provision cloud compute resources, configure development environment, and establish CI/CD for reproducible evaluation</description>
+        <assignedAgent>devops-automator</assignedAgent>
+        <estimatedDuration>1w</estimatedDuration>
+        <dependencies></dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="establish-evaluation-framework">
+        <name>Establish Evaluation Framework</name>
+        <description>Define metrics, statistical tests, evaluation protocols, and fairness constraints for rigorous comparison</description>
+        <assignedAgent>backend-architect</assignedAgent>
+        <estimatedDuration>1w</estimatedDuration>
+        <dependencies></dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="mine-oss-repositories">
+        <name>Mine OSS Repository Data</name>
+        <description>Clone and analyze target OSS repositories, extract commit histories, symbol definitions, and PR metadata</description>
+        <assignedAgent>python-backend-developer</assignedAgent>
+        <estimatedDuration>2w</estimatedDuration>
+        <dependencies>setup-infrastructure</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="implement-baseline-integrations">
+        <name>Implement Baseline Tool Integrations</name>
+        <description>Create integration layer for Comby, tree-sitter, git apply, and other structure-aware baselines</description>
+        <assignedAgent>rust-backend-developer</assignedAgent>
+        <estimatedDuration>2w</estimatedDuration>
+        <dependencies>establish-evaluation-framework</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="create-ablation-framework">
+        <name>Create Ablation Study Framework</name>
+        <description>Design and implement framework for systematic component ablation (AST-only, AST+fuzzy, full system)</description>
+        <assignedAgent>typescript-node-developer</assignedAgent>
+        <estimatedDuration>2w</estimatedDuration>
+        <dependencies></dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="extract-ide-navigation-ground-truth">
+        <name>Extract IDE Navigation Ground Truth</name>
+        <description>Extract and reconstruct IDE navigation patterns from commit histories, symbol usage, and PR targeting data</description>
+        <assignedAgent>ai-engineer</assignedAgent>
+        <estimatedDuration>3w</estimatedDuration>
+        <dependencies>mine-oss-repositories</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="build-comby-baseline">
+        <name>Build Comby Baseline Implementation</name>
+        <description>Create fair Comby integration with equivalent query translation and evaluation protocols</description>
+        <assignedAgent>rapid-prototyper</assignedAgent>
+        <estimatedDuration>2w</estimatedDuration>
+        <dependencies>implement-baseline-integrations</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="build-tree-sitter-baseline">
+        <name>Build Tree-sitter Baseline Implementation</name>
+        <description>Create tree-sitter based search and analysis baseline with equivalent functionality</description>
+        <assignedAgent>rapid-prototyper</assignedAgent>
+        <estimatedDuration>2w</estimatedDuration>
+        <dependencies>implement-baseline-integrations</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="implement-ast-only-mode">
+        <name>Implement AST-Only Ablation Mode</name>
+        <description>Create AST-only version of Grimoire tools for ablation study, removing fuzzy and semantic components</description>
+        <assignedAgent>rust-backend-developer</assignedAgent>
+        <estimatedDuration>2w</estimatedDuration>
+        <dependencies>create-ablation-framework</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="create-labeled-retrieval-dataset">
+        <name>Create Labeled Retrieval Dataset</name>
+        <description>Build comprehensive ground truth dataset with 10k+ labeled retrieval examples from IDE navigation data</description>
+        <assignedAgent>python-backend-developer</assignedAgent>
+        <estimatedDuration>2w</estimatedDuration>
+        <dependencies>extract-ide-navigation-ground-truth</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="validate-baseline-equivalence">
+        <name>Validate Baseline Tool Equivalence</name>
+        <description>Ensure baseline tools are configured fairly and equivalently, validate integration correctness</description>
+        <assignedAgent>test-writer-fixer</assignedAgent>
+        <estimatedDuration>1w</estimatedDuration>
+        <dependencies>build-comby-baseline,build-tree-sitter-baseline</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="run-ablation-experiments">
+        <name>Run Ablation Study Experiments</name>
+        <description>Execute comprehensive ablation study comparing AST-only vs AST+fuzzy vs full system performance</description>
+        <assignedAgent>performance-benchmarker</assignedAgent>
+        <estimatedDuration>2w</estimatedDuration>
+        <dependencies>implement-ast-only-mode</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="run-retrieval-benchmarks">
+        <name>Run Retrieval Benchmark Evaluation</name>
+        <description>Execute comprehensive retrieval benchmarks comparing Grimoire vs baselines on ground truth dataset</description>
+        <assignedAgent>performance-benchmarker</assignedAgent>
+        <estimatedDuration>2w</estimatedDuration>
+        <dependencies>create-labeled-retrieval-dataset</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="run-patching-benchmarks">
+        <name>Run Structure-Aware Patching Benchmarks</name>
+        <description>Execute patching benchmarks comparing spatch vs GNU patch, git apply under various drift conditions</description>
+        <assignedAgent>performance-benchmarker</assignedAgent>
+        <estimatedDuration>2w</estimatedDuration>
+        <dependencies>validate-baseline-equivalence</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="run-impact-benchmarks">
+        <name>Run Impact Analysis Benchmarks</name>
+        <description>Execute impact analysis benchmarks measuring simpact vs traditional approaches on test discovery</description>
+        <assignedAgent>performance-benchmarker</assignedAgent>
+        <estimatedDuration>2w</estimatedDuration>
+        <dependencies>run-ablation-experiments</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="collect-failure-exemplars">
+        <name>Collect and Categorize Failure Exemplars</name>
+        <description>Systematically collect and categorize 20+ failure cases across all benchmark domains</description>
+        <assignedAgent>test-writer-fixer</assignedAgent>
+        <estimatedDuration>2w</estimatedDuration>
+        <dependencies></dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="analyze-failure-patterns">
+        <name>Analyze Systematic Failure Patterns</name>
+        <description>Analyze failure exemplars to identify patterns, create taxonomy, and understand system limitations</description>
+        <assignedAgent>ai-engineer</assignedAgent>
+        <estimatedDuration>2w</estimatedDuration>
+        <dependencies>run-retrieval-benchmarks,run-patching-benchmarks,run-impact-benchmarks,collect-failure-exemplars</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="build-reliability-prediction">
+        <name>Build Reliability Prediction Model</name>
+        <description>Create reliability prediction model correlating confidence scores with actual failure rates (AUC ≥0.8)</description>
+        <assignedAgent>ai-engineer</assignedAgent>
+        <estimatedDuration>2w</estimatedDuration>
+        <dependencies>analyze-failure-patterns</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="measure-end-to-end-performance">
+        <name>Measure End-to-End Performance Metrics</name>
+        <description>Comprehensive measurement of P50/P95/P99 latencies, cross-language variance, and encoding fix rates</description>
+        <assignedAgent>performance-benchmarker</assignedAgent>
+        <estimatedDuration>2w</estimatedDuration>
+        <dependencies></dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="statistical-analysis">
+        <name>Comprehensive Statistical Analysis</name>
+        <description>Statistical significance testing, effect size calculation, confidence intervals, and multiple comparison correction</description>
+        <assignedAgent>python-backend-developer</assignedAgent>
+        <estimatedDuration>2w</estimatedDuration>
+        <dependencies>build-reliability-prediction,measure-end-to-end-performance</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="generate-visualizations">
+        <name>Generate Publication-Quality Visualizations</name>
+        <description>Create comprehensive plots, charts, and visualizations for all experimental results</description>
+        <assignedAgent>ui-designer</assignedAgent>
+        <estimatedDuration>1w</estimatedDuration>
+        <dependencies>statistical-analysis</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="validate-claims">
+        <name>Validate Performance Claims</name>
+        <description>Systematically validate all performance claims against experimental results with statistical support</description>
+        <assignedAgent>backend-architect</assignedAgent>
+        <estimatedDuration>1w</estimatedDuration>
+        <dependencies>generate-visualizations</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="write-comprehensive-whitepaper">
+        <name>Write Comprehensive Research Whitepaper</name>
+        <description>Compose publication-ready whitepaper with complete methodology, results, and analysis</description>
+        <assignedAgent>content-creator</assignedAgent>
+        <estimatedDuration>3w</estimatedDuration>
+        <dependencies>validate-claims</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="create-artifact-package">
+        <name>Create Reproducible Artifact Package</name>
+        <description>Package all code, data, and analysis into reproducible artifact for peer review and replication</description>
+        <assignedAgent>devops-automator</assignedAgent>
+        <estimatedDuration>2w</estimatedDuration>
+        <dependencies>statistical-analysis</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+
+      <task id="prepare-conference-submission">
+        <name>Prepare Conference Submission Materials</name>
+        <description>Finalize all submission materials including paper formatting, artifact packaging, and submission logistics</description>
+        <assignedAgent>project-shipper</assignedAgent>
+        <estimatedDuration>1w</estimatedDuration>
+        <dependencies>write-comprehensive-whitepaper,create-artifact-package</dependencies>
+        <statusHistory>
+          <event>
+            <timestamp>2025-01-13T00:00:00Z</timestamp>
+            <status>pending</status>
+            <description>Task created from strategic brief analysis</description>
+            <actor>strategic-planner</actor>
+          </event>
+        </statusHistory>
+      </task>
+    </tasks>
+
+    <statusTracker>
+      <pending>
+        <taskRef id="setup-infrastructure"/>
+        <taskRef id="establish-evaluation-framework"/>
+        <taskRef id="mine-oss-repositories"/>
+        <taskRef id="implement-baseline-integrations"/>
+        <taskRef id="create-ablation-framework"/>
+        <taskRef id="extract-ide-navigation-ground-truth"/>
+        <taskRef id="build-comby-baseline"/>
+        <taskRef id="build-tree-sitter-baseline"/>
+        <taskRef id="implement-ast-only-mode"/>
+        <taskRef id="create-labeled-retrieval-dataset"/>
+        <taskRef id="validate-baseline-equivalence"/>
+        <taskRef id="run-ablation-experiments"/>
+        <taskRef id="run-retrieval-benchmarks"/>
+        <taskRef id="run-patching-benchmarks"/>
+        <taskRef id="run-impact-benchmarks"/>
+        <taskRef id="collect-failure-exemplars"/>
+        <taskRef id="analyze-failure-patterns"/>
+        <taskRef id="build-reliability-prediction"/>
+        <taskRef id="measure-end-to-end-performance"/>
+        <taskRef id="statistical-analysis"/>
+        <taskRef id="generate-visualizations"/>
+        <taskRef id="validate-claims"/>
+        <taskRef id="write-comprehensive-whitepaper"/>
+        <taskRef id="create-artifact-package"/>
+        <taskRef id="prepare-conference-submission"/>
+      </pending>
+      <inProgress>
+      </inProgress>
+      <completed>
+      </completed>
+      <failed>
+      </failed>
+    </statusTracker>
+  </executionPlan>
+
+  <knowledgeBase>
+    <learnings>
+    </learnings>
+    
+    <decisions>
+      <decision>
+        <title>24-Week Timeline for Publication Readiness</title>
+        <context>Balancing comprehensive research requirements against conference submission deadlines</context>
+        <decision>Adopt aggressive but achievable 24-week timeline with parallel execution across multiple workstreams</decision>
+        <rationale>Conference deadlines require coordinated execution, but thorough research cannot be compromised. Parallel execution with clear dependencies enables comprehensive evaluation within timeline constraints.</rationale>
+        <timestamp>2025-01-13T00:00:00Z</timestamp>
+      </decision>
+      
+      <decision>
+        <title>Focus on Structure-Aware Baselines</title>
+        <context>Need for fair comparison with existing approaches in the structure-aware code analysis space</context>
+        <decision>Prioritize Comby and tree-sitter based baselines over generic text-based tools</decision>
+        <rationale>Academic credibility requires comparison with best-in-class structure-aware tools, not just traditional text search. This positions Grimoire appropriately in the research landscape.</rationale>
+        <timestamp>2025-01-13T00:00:00Z</timestamp>
+      </decision>
+      
+      <decision>
+        <title>IDE Navigation Ground Truth Strategy</title>
+        <context>Missing direct access to IDE navigation logs requires reconstruction from available data</context>
+        <decision>Reconstruct navigation patterns from commit histories, symbol usage, and PR targeting data</decision>
+        <rationale>While not perfect, this approach provides scalable ground truth generation that correlates with real developer behavior patterns at sufficient scale for statistical significance.</rationale>
+        <timestamp>2025-01-13T00:00:00Z</timestamp>
+      </decision>
+    </decisions>
+    
+    <references>
+      <reference>
+        <title>ICSE 2025 Call for Papers</title>
+        <url>https://conf.researchr.org/home/icse-2025</url>
+        <description>Target conference with submission requirements and evaluation criteria</description>
+      </reference>
+      <reference>
+        <title>Comby Structure-Aware Search Tool</title>
+        <url>https://comby.dev</url>
+        <description>Primary structure-aware baseline for comparison</description>
+      </reference>
+      <reference>
+        <title>Tree-sitter Universal Parsing</title>
+        <url>https://tree-sitter.github.io</url>
+        <description>AST-based parsing foundation for baseline implementations</description>
+      </reference>
+    </references>
+  </knowledgeBase>
+
+  <auditLog>
+    <events>
+      <event>
+        <timestamp>2025-01-13T00:00:00Z</timestamp>
+        <type>genesis_created</type>
+        <description>Genesis file created from strategic brief analysis</description>
+        <actor>strategic-planner</actor>
+        <changes>Initial genesis structure with 25 tasks across 8 parallel execution levels</changes>
+      </event>
+    </events>
+  </auditLog>
+
+  <metrics>
+    <progress>
+      <totalTasks>25</totalTasks>
+      <completedTasks>0</completedTasks>
+      <inProgressTasks>0</inProgressTasks>
+      <failedTasks>0</failedTasks>
+      <percentageComplete>0.0</percentageComplete>
+    </progress>
+  </metrics>
+
+</projectGenesis>

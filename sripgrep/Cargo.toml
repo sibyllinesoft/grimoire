@@ -1,0 +1,28 @@
+[package]
+name = "sripgrep"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Semantic search CLI tool using Lens SPI with hybrid mode support"
+
+[[bin]]
+name = "sripgrep"
+path = "src/main.rs"
+
+[dependencies]
+lens-cli-sdk = { path = "../lens-cli-sdk" }
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+assert_cmd.workspace = true
+predicates.workspace = true

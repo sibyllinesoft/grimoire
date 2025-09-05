@@ -1,0 +1,103 @@
+[package]
+name = "lens-benchmark-suite"
+version = "0.1.0"
+edition = "2021"
+authors = ["Lens Team"]
+description = "Comprehensive benchmark suite for Lens Agent CLI tools"
+license = "MIT"
+
+[[bin]]
+name = "benchmark-runner"
+path = "src/main.rs"
+
+[dependencies]
+# CLI and argument parsing
+clap = { version = "4.0", features = ["derive", "env"] }
+
+# Async runtime
+tokio = { version = "1.0", features = ["full"] }
+futures = "0.3"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging and tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# HTTP client for SPI communication
+reqwest = { version = "0.11", features = ["json", "stream"] }
+
+# File system operations
+walkdir = "2.3"
+tempfile = "3.0"
+
+# Statistics and analysis
+statrs = "0.16"
+ndarray = "0.15"
+
+# Plotting and visualization
+plotters = "0.3"
+
+# Time and date handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Parallel processing
+rayon = "1.7"
+
+# Random number generation
+rand = "0.8"
+rand_chacha = "0.3"
+
+# Configuration
+config = "0.13"
+
+# Progress bars
+indicatif = "0.17"
+
+# Process execution
+tokio-process = "0.2"
+
+# PDF generation
+printpdf = "0.6"
+
+# HTML templating
+minijinja = "1.0"
+
+# Optimization algorithms
+argmin = "0.8"
+argmin-math = { version = "0.3", features = ["ndarray_v0_15-serde"] }
+
+# Data mining and git operations
+git2 = "0.18"
+
+# Compression
+flate2 = "1.0"
+
+# Docker integration
+bollard = "0.14"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+proptest = "1.0"
+tokio-test = "0.4"
+
+[[bench]]
+name = "benchmark_runner"
+harness = false
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.bench]
+opt-level = 3
+debug = true

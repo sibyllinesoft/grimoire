@@ -1,0 +1,26 @@
+[package]
+name = "lens-cli-sdk"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Shared SDK for Lens CLI tools providing SPI access and common contracts"
+
+[dependencies]
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+reqwest.workspace = true
+tracing.workspace = true
+regex.workspace = true
+uuid.workspace = true
+lazy_static = "1.4"
+chrono = { version = "0.4", features = ["serde"] }
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio-test = "0.4"

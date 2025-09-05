@@ -1,0 +1,15 @@
+[spi]
+url = "http://localhost:3000/v1/spi"
+timeout_ms = 5000
+
+[output]
+format = "jsonl"
+deterministic = true
+
+[performance]
+budget_ms = 750
+max_payload_bytes = 65536
+
+[testing]
+seed = 42
+strict = true

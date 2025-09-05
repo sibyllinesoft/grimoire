@@ -1,0 +1,588 @@
+# SRF v1.1 - Structured Requirements Format
+
+## Project Metadata
+
+```yaml
+srf.metadata:
+  version: "1.1"
+  project_name: "lens-agent-cli-suite"
+  project_id: "lens-cli"
+  description: "A compact, unixy suite of agent-grade CLIs on top of Lens's SPI for agent workflows"
+  created_at: "2025-09-03T13:00:00Z"
+  last_modified: "2025-09-04T04:51:27Z"
+  stakeholders:
+    product_owner: "Nathan"
+    tech_lead: "Nathan"
+    team: "DevX"
+  tags: ["cli", "rust", "agent-tools", "search", "spi"]
+  status: "active"
+```
+
+## Project Context
+
+### Problem Statement
+Agents need a unified suite of CLI tools that provide reliable, deterministic access to code analysis and transformation capabilities. Current tools lack the strict contracts, reproducibility, and safety measures required for agent workflows.
+
+### Success Criteria
+- Deliver 10 CLI tools with measurable SLOs and shared contracts
+- Achieve >95% patch success rate with verification
+- Maintain <120ms p95 latency for search operations
+- Enable agent workflows: retrieve → build context → safe patch → analyze impact → verify
+
+### Constraints and Assumptions
+- All tools built in Rust for performance and safety
+- Lens SPI remains the single source of truth for indexing
+- Deterministic output required for agent reproducibility
+- Memory and CPU budgets strictly enforced
+
+## Technical Specifications
+
+```yaml
+srf.technical:
+  artifact_profile: "cli"
+  language_primary: "Rust"
+  languages_secondary: []
+  frameworks:
+    primary: "Clap"
+    secondary: ["tree-sitter", "serde", "tokio"]
+  runtime_environment: "Native binary"
+  deployment_targets: ["homebrew", "cargo-install", "github-releases"]
+  compatibility:
+    platforms: ["linux", "macos", "windows"]
+    versions: "Rust 1.70+"
+```
+
+## Requirements Categories
+
+### Functional Requirements
+
+```yaml
+srf.requirements.functional:
+  - id: "FR-001"
+    title: "Shared CLI Contract"
+    description: "Provide JSONL I/O, exit codes, budgets, tracing, and stable refs across tools"
+    priority: "critical"
+    category: "core"
+    acceptance_criteria:
+      - "Given any tool, when executed, then output is valid JSONL with deterministic key order"
+      - "Given any tool error, when exit codes are checked, then codes {0,2,3,4} are mapped consistently"
+      - "Given a ref, when resolved via /spi/resolve, then same slice is returned for same source_hash"
+    dependencies: []
+    effort_estimate: "24 hours"
+    business_value: "HIGH"
+
+  - id: "FR-002"
+    title: "Semantic Search (sripgrep)"
+    description: "rg-shaped search over Lens SPI with timing breakdown and budgets"
+    priority: "critical"
+    category: "core"
+    acceptance_criteria:
+      - "Given k<=50 query, when search executed, then p95 local latency < 120ms"
+      - "Given identical query, when run multiple times, then deterministic ordering including tie-breakers"
+      - "Given baseline corpus, when compared to rg+ctags, then Recall@10 ≥ baseline"
+    dependencies: ["FR-001"]
+    effort_estimate: "24 hours"
+    business_value: "HIGH"
+
+  - id: "FR-003"
+    title: "Context Pack Builder (scontext)"
+    description: "Construct deduped, token-capped packs from refs/queries with minimal overlap"
+    priority: "critical"
+    category: "core"
+    acceptance_criteria:
+      - "Given set of refs, when packed, then no duplicate lines across refs in pack"
+      - "Given context_tokens limit, when pack built, then pack size ≤ context_tokens"
+      - "Given matched hits, when context built, then includes symbol definitions"
+    dependencies: ["FR-001", "FR-002"]
+    effort_estimate: "24 hours"
+    business_value: "HIGH"
+
+  - id: "FR-004"
+    title: "Structure-aware Patch (spatch)"
+    description: "Apply edit plans/unified diffs under drift using AST+fuzzy+semantic anchoring"
+    priority: "high"
+    category: "core"
+    acceptance_criteria:
+      - "Given drifted corpus, when patches applied, then >=95% success rate"
+      - "Given patch, when re-applied, then results in no-op (idempotence)"
+      - "Given --verify flag, when patch applied, then verification gate passes or exit=4"
+    dependencies: ["FR-001"]
+    effort_estimate: "56 hours"
+    business_value: "HIGH"
+
+  - id: "FR-005"
+    title: "Change Impact Analyzer (simpact)"
+    description: "Rank downstream symbols/files affected by a ref or patch via xrefs + imports graph"
+    priority: "high"
+    category: "feature"
+    acceptance_criteria:
+      - "Given gold set of changes, when impact analyzed, then Top-10 includes >80% of true impacts"
+      - "Given impact results, when reviewed, then outputs include reasons with xref evidence"
+    dependencies: ["FR-001"]
+    effort_estimate: "24 hours"
+    business_value: "MEDIUM"
+
+  - id: "FR-006"
+    title: "Code Graph Queries (sgraph)"
+    description: "Provide deps/rdeps/who-calls/path queries with scope filters"
+    priority: "high"
+    category: "feature"
+    acceptance_criteria:
+      - "Given medium repos, when graph queries executed, then answers return in <300ms"
+      - "Given DOT output, when validated with dot(1), then output validates successfully"
+    dependencies: ["FR-001"]
+    effort_estimate: "24 hours"
+    business_value: "MEDIUM"
+
+  - id: "FR-007"
+    title: "Semantic Diff (sdiffx)"
+    description: "AST-aware diff that detects moves/renames and normalizes formatting noise"
+    priority: "medium"
+    category: "feature"
+    acceptance_criteria:
+      - "Given corpus with moves/renames, when diff analyzed, then detection F1 ≥ 0.9"
+      - "Given whitespace-only changes, when diff processed, then changes are suppressed"
+    dependencies: ["FR-001"]
+    effort_estimate: "32 hours"
+    business_value: "MEDIUM"
+
+  - id: "FR-008"
+    title: "Constrained Codemods (srefactor)"
+    description: "Rename/extract/reorder with xref-updated refs and verification"
+    priority: "medium"
+    category: "feature"
+    acceptance_criteria:
+      - "Given symbol rename, when refactored, then all references updated across repo"
+      - "Given --verify flag, when refactoring applied, then build/test pass"
+    dependencies: ["FR-007", "FR-006"]
+    effort_estimate: "40 hours"
+    business_value: "MEDIUM"
+
+  - id: "FR-009"
+    title: "Documentation Surfacer (sdoc)"
+    description: "Assemble docstrings/examples/tests for a symbol with ranked exemplars"
+    priority: "medium"
+    category: "feature"
+    acceptance_criteria:
+      - "Given symbol, when docs assembled, then returns stitched note ≤ N tokens"
+      - "Given examples needed, when docs generated, then includes ≥2 cited refs for examples"
+    dependencies: ["FR-001", "FR-002"]
+    effort_estimate: "20 hours"
+    business_value: "LOW"
+
+  - id: "FR-010"
+    title: "Quick Answers (sqa)"
+    description: "Answer factual queries over packs with immutable citations; --strict enforces agreement"
+    priority: "medium"
+    category: "feature"
+    acceptance_criteria:
+      - "Given --strict mode, when answers provided, then two agreeing spans required"
+      - "Given evaluation set, when precision measured, then zero hallucinations (precision ≥ 0.99)"
+    dependencies: ["FR-003"]
+    effort_estimate: "28 hours"
+    business_value: "LOW"
+
+  - id: "FR-011"
+    title: "Health Guardrail (shealth)"
+    description: "Health checks, budget enforcement, auto-downgrade of modes, and ambiguity detection"
+    priority: "critical"
+    category: "ops"
+    acceptance_criteria:
+      - "Given degraded /health endpoint, when writes attempted, then writes are blocked"
+      - "Given budget_ms limit, when exceeded, then returns timed_out:true"
+    dependencies: ["FR-001"]
+    effort_estimate: "12 hours"
+    business_value: "HIGH"
+```
+
+### Non-Functional Requirements
+
+```yaml
+srf.requirements.non_functional:
+  performance:
+    response_time:
+      target: "120ms"
+      max_acceptable: "500ms"
+    throughput:
+      target: "50 queries/second"
+      peak_load: "100 queries/second"
+    resource_usage:
+      memory_limit: "256MB"
+      cpu_limit: "70%"
+  scalability:
+    concurrent_users: "10"
+    data_volume: "1M files per repo"
+    growth_projection: "20% per quarter"
+  reliability:
+    availability_slo: "99.9%"
+    error_budget: "0.1%"
+    mttr_target: "15 minutes"
+    backup_frequency: "Not applicable"
+  security:
+    authentication: "none"
+    authorization: "none"
+    data_encryption: "none"
+    compliance: []
+    vulnerability_scanning: "optional"
+  usability:
+    accessibility: "not_applicable"
+    browser_support: []
+    mobile_responsive: "not_applicable"
+    i18n_support: "none"
+```
+
+## Architecture & Design
+
+```yaml
+srf.architecture:
+  pattern: "cli"
+  components:
+    - name: "lens-cli-sdk"
+      type: "library"
+      responsibility: "Shared SPI access and CLI contracts"
+      interfaces: ["lens_spi::Client", "cli::Output", "cli::Budget"]
+    - name: "sripgrep"
+      type: "binary"
+      responsibility: "Semantic search with hybrid mode support"
+      interfaces: ["SearchReq", "SearchResp"]
+    - name: "scontext"
+      type: "binary"
+      responsibility: "Context pack construction and deduplication"
+      interfaces: ["ContextReq", "ContextPack"]
+    - name: "spatch"
+      type: "binary"
+      responsibility: "Structure-aware patching with verification"
+      interfaces: ["PatchReq", "PatchResult"]
+    - name: "simpact"
+      type: "binary"
+      responsibility: "Change impact analysis via dependency graph"
+      interfaces: ["ImpactReq", "ImpactList"]
+    - name: "sgraph"
+      type: "binary"
+      responsibility: "Code graph queries and visualization"
+      interfaces: ["GraphReq", "Graph"]
+    - name: "sdiffx"
+      type: "binary"
+      responsibility: "Semantic diff with move/rename detection"
+      interfaces: ["DiffReq", "SemanticDiff"]
+    - name: "srefactor"
+      type: "binary"
+      responsibility: "Safe refactoring operations with verification"
+      interfaces: ["RefactorReq", "RefactorResult"]
+    - name: "sdoc"
+      type: "binary"
+      responsibility: "Documentation assembly and citation"
+      interfaces: ["DocReq", "DocNote"]
+    - name: "sqa"
+      type: "binary"
+      responsibility: "Extractive Q&A over context packs"
+      interfaces: ["QAReq", "Answer"]
+    - name: "shealth"
+      type: "binary"
+      responsibility: "Health monitoring and budget enforcement"
+      interfaces: ["HealthReq", "HealthReport"]
+  data_storage:
+    primary: "None (stateless)"
+    secondary: ["LRU cache", "Local file system"]
+    data_retention: "Cache: 1 hour, Logs: 7 days"
+  external_dependencies:
+    apis:
+      - name: "Lens SPI"
+        url: "http://localhost:7700/v1/spi"
+        authentication: "none"
+        rate_limits: "TBD"
+        fallback_strategy: "Graceful degradation with partial results"
+    services: []
+```
+
+## API Specifications
+
+```yaml
+srf.api:
+  style: "rest"
+  base_url: "http://localhost:7700/v1/spi"
+  version_strategy: "path"
+  authentication:
+    method: "none"
+    scopes: []
+  endpoints:
+    - path: "/search"
+      method: "POST"
+      description: "Search for code patterns with hybrid mode"
+      request_schema: "SearchReq"
+      response_schema: "SearchResp"
+      error_codes: ["400", "408", "429", "500"]
+      rate_limit: "TBD"
+    - path: "/context"
+      method: "POST"
+      description: "Build context packs from refs"
+      request_schema: "ContextReq"
+      response_schema: "ContextResp"
+      error_codes: ["400", "500"]
+      rate_limit: "TBD"
+    - path: "/resolve"
+      method: "GET"
+      description: "Resolve refs to code slices"
+      request_schema: "ResolveReq"
+      response_schema: "ResolveResp"
+      error_codes: ["400", "404", "500"]
+      rate_limit: "TBD"
+    - path: "/xref"
+      method: "POST"
+      description: "Cross-reference analysis"
+      request_schema: "XrefReq"
+      response_schema: "XrefResp"
+      error_codes: ["400", "500"]
+      rate_limit: "TBD"
+  data_schemas:
+    - name: "SearchReq"
+      type: "object"
+      properties:
+        query:
+          type: "string"
+          required: true
+          description: "Search query text"
+        mode:
+          type: "enum"
+          required: false
+          description: "Search mode: lex, struct, hybrid"
+        k:
+          type: "integer"
+          required: false
+          description: "Maximum results to return"
+    - name: "SearchResp"
+      type: "object"
+      properties:
+        results:
+          type: "array"
+          required: true
+          description: "Array of search results with refs"
+        timing:
+          type: "object"
+          required: true
+          description: "Timing breakdown by phase"
+        total_count:
+          type: "integer"
+          required: true
+          description: "Total matching results"
+```
+
+## Quality Assurance
+
+```yaml
+srf.quality:
+  testing_strategy:
+    unit_tests:
+      coverage_target: "85%"
+      framework: "Rust native tests"
+    integration_tests:
+      coverage_target: "80%"
+      test_data_strategy: "Golden corpus with known results"
+    end_to_end_tests:
+      coverage_target: "90%"
+      automation_level: "100%"
+    performance_tests:
+      load_testing: "required"
+      stress_testing: "required"
+      tools: ["criterion", "hyperfine"]
+  code_quality:
+    linting: "required"
+    static_analysis: "required"
+    complexity_limits:
+      cyclomatic: "10"
+      nesting_depth: "4"
+    documentation:
+      api_docs: "required"
+      inline_comments: "required"
+      architecture_docs: "required"
+```
+
+## Operations & Deployment
+
+```yaml
+srf.operations:
+  deployment:
+    strategy: "direct"
+    environments: ["development", "ci", "user-machines"]
+    automation_level: "90%"
+    rollback_strategy: "Version pinning"
+  monitoring:
+    metrics:
+      - name: "command_duration_seconds"
+        type: "histogram"
+        description: "Command execution time"
+        labels: ["tool", "command", "status"]
+      - name: "memory_usage_bytes"
+        type: "gauge"
+        description: "Peak memory usage"
+        labels: ["tool"]
+      - name: "api_requests_total"
+        type: "counter"
+        description: "Total SPI API requests"
+        labels: ["endpoint", "status"]
+    logging:
+      level: "info"
+      structured: true
+      retention: "7 days"
+    alerting:
+      channels: ["github-issues"]
+      escalation_policy: "TBD"
+  maintenance:
+    backup_strategy: "Not applicable"
+    update_frequency: "Monthly releases"
+    maintenance_windows: "Not applicable"
+```
+
+## Project Constraints
+
+```yaml
+srf.constraints:
+  timeline:
+    start_date: "2025-09-01"
+    target_date: "2025-09-14"
+    hard_deadline: "2025-09-30"
+    milestones:
+      - name: "Foundation Complete"
+        date: "2025-09-07"
+        deliverables: ["lens-cli-sdk", "sripgrep", "scontext"]
+      - name: "Core Tools Complete"
+        date: "2025-09-12"
+        deliverables: ["spatch", "simpact", "sgraph", "shealth"]
+      - name: "Advanced Tools Complete"
+        date: "2025-09-14"
+        deliverables: ["sdiffx", "srefactor", "sdoc", "sqa"]
+  budget:
+    development_cost: "320 hours"
+    operational_cost_monthly: "$0"
+    infrastructure_cost: "$0"
+    third_party_costs: "$0"
+  resources:
+    team_size: "1 developer"
+    skill_requirements: ["Rust", "CLI design", "Tree-sitter", "API integration"]
+    external_dependencies: ["Lens SPI service"]
+  compliance:
+    regulations: []
+    certifications: []
+    audit_requirements: []
+```
+
+## Risk Assessment
+
+```yaml
+srf.risks:
+  - id: "RISK-001"
+    description: "AST parse failures in edge cases"
+    category: "technical"
+    probability: "medium"
+    impact: "high"
+    risk_score: "6"
+    mitigation_strategy: "Whitelist grammars; fallback anchors; telemetry"
+    contingency_plan: "Graceful degradation to fuzzy matching"
+    owner: "search-infra"
+    review_date: "2025-09-10"
+  
+  - id: "RISK-002"
+    description: "Index drift vs working tree"
+    category: "technical"
+    probability: "high"
+    impact: "high"
+    risk_score: "9"
+    mitigation_strategy: "Compare source_hash; block writes if dirty"
+    contingency_plan: "Force refresh or fail-fast with clear error"
+    owner: "devx"
+    review_date: "2025-09-10"
+  
+  - id: "RISK-003"
+    description: "Ambiguous match leads to wrong edit"
+    category: "operational"
+    probability: "low"
+    impact: "high"
+    risk_score: "4"
+    mitigation_strategy: "--strict default, reliability score, --verify"
+    contingency_plan: "Manual review process for critical edits"
+    owner: "cli-core"
+    review_date: "2025-09-10"
+```
+
+## Validation Criteria
+
+```yaml
+srf.validation:
+  acceptance_tests:
+    - scenario: "Fast search under budget"
+      given: "Sample repo indexed with k=20"
+      when: "sripgrep q 'read file' --mode hybrid --k 20 --budget-ms 200"
+      then: "p95 < 120ms, results >= 1, deterministic ordering"
+      verification_method: "automated"
+    
+    - scenario: "Token-bounded context pack"
+      given: "Set of refs from search results"
+      when: "scontext --context-tokens 2000"
+      then: "size_tokens <= 2000, no duplicate lines"
+      verification_method: "automated"
+    
+    - scenario: "Safe patch with verification"
+      given: "Small API change in sample repo"
+      when: "spatch --plan plan.yaml --verify 'cargo build' --strict"
+      then: "reliability >= 0.8, idempotent writes, verify passes"
+      verification_method: "automated"
+      
+  performance_criteria:
+    - metric: "search_latency_p95"
+      baseline: "200ms"
+      target: "120ms"
+      measurement_method: "Automated benchmarking with criterion"
+    
+    - metric: "patch_success_rate"
+      baseline: "80%"
+      target: "95%"
+      measurement_method: "Corpus-based testing"
+      
+    - metric: "memory_usage_peak"
+      baseline: "512MB"
+      target: "256MB"
+      measurement_method: "Runtime monitoring"
+      
+  quality_gates:
+    - gate: "Test Coverage"
+      criteria: "All tools >= 85% line coverage"
+      measurement: "cargo tarpaulin"
+      threshold: "85%"
+      
+    - gate: "Performance SLO"
+      criteria: "Search p95 latency < 120ms"
+      measurement: "Benchmark suite"
+      threshold: "120ms"
+      
+    - gate: "Documentation Completeness"
+      criteria: "All public APIs documented"
+      measurement: "cargo doc --document-private-items"
+      threshold: "100%"
+```
+
+## Appendices
+
+### Glossary
+- **ref**: Stable URI to a code slice: `lens://{repo_sha}/{path}@{source_hash}#B{start}:{end}|AST:{path}`
+- **budget**: CPU/wall/token caps for a call
+- **pack**: Token-bounded, deduped context bundle
+- **invariants**: Post-conditions required after an edit
+
+### References
+- SRF-H v1.1.md specification
+- Lens SPI documentation
+- Agent tool integration plans
+- Tree-sitter grammar specifications
+
+### Change Log
+```yaml
+srf.changelog:
+  - version: "1.1.0"
+    date: "2025-09-03T13:00:00Z"
+    changes: ["Initial SRF for CLI suite", "Set P0/P1 scopes and SLOs"]
+    author: "Nathan"
+  - version: "1.1.1"
+    date: "2025-09-04T04:51:27Z"
+    changes: ["Converted proto-spec to formal SRF", "Added comprehensive validation criteria"]
+    author: "Claude (Arbiter conversion)"
+```

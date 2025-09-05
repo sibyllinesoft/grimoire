@@ -1,0 +1,37 @@
+[
+  {
+    "type": "summary",
+    "query": "test_function",
+    "mode": "hybrid",
+    "total_results": 1,
+    "returned_results": 1,
+    "search_time_ms": 42
+  },
+  {
+    "type": "result",
+    "rank": 1,
+    "file": "src/lib.rs",
+    "line": 42,
+    "col": 5,
+    "score": 0.95,
+    "snippet": "pub fn test_function() {",
+    "why": "exact match on function name",
+    "lang": "rust",
+    "symbol_kind": "function",
+    "context_before": "/// A test function",
+    "context_after": "    println!(\"test\");",
+    "ast_path": "SourceFile.ItemList.Item.Function",
+    "pattern_type": "identifier",
+    "symbol_name": "test_function",
+    "signature": "pub fn test_function()",
+    "ref": "rust:test:src/lib.rs:42:5",
+    "source_hash": "deterministic_hash_123"
+  },
+  {
+    "type": "stats",
+    "budget_used_pct": {
+      "wall": 8,
+      "cpu": 6
+    }
+  }
+]

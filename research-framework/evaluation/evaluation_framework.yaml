@@ -1,0 +1,198 @@
+# Grimoire Research Evaluation Framework
+# Publication-ready evaluation framework for top-tier conference submission
+
+metadata:
+  framework_version: "1.0.0"
+  created_at: "2025-01-13"
+  target_conferences: ["ICSE", "FSE", "ASE", "OOPSLA"]
+  compliance: "ACM/IEEE artifact evaluation guidelines"
+
+# Core Evaluation Domains
+evaluation_domains:
+  retrieval:
+    description: "Structure-aware code retrieval and search"
+    primary_tool: "sripgrep"
+    ground_truth_source: "ide_navigation_traces"
+    metrics:
+      - precision_at_k: [1, 5, 10, 20]
+      - recall_at_k: [1, 5, 10, 20]
+      - mean_reciprocal_rank: true
+      - ndcg_at_k: [5, 10]
+    
+  patching:
+    description: "Structure-aware semantic patch application"
+    primary_tool: "spatch"
+    ground_truth_source: "pr_hunks_with_drift"
+    metrics:
+      - success_rate: true
+      - patch_accuracy: true
+      - drift_tolerance: [0, 1, 2, 5, 10]
+      - encoding_fix_rate: true
+    
+  impact_analysis:
+    description: "Test selection and impact prediction"
+    primary_tool: "simpact"
+    ground_truth_source: "test_execution_traces"
+    metrics:
+      - test_selection_precision: true
+      - test_selection_recall: true
+      - impact_prediction_accuracy: true
+      - false_positive_rate: true
+
+# Baseline Comparison Strategy
+baselines:
+  structure_aware:
+    comby:
+      description: "Structure-aware search and replace"
+      integration_approach: "equivalent_query_translation"
+      fairness_constraints:
+        - same_target_repositories
+        - equivalent_query_complexity
+        - identical_evaluation_metrics
+    
+    tree_sitter:
+      description: "AST-based search with tree-sitter"
+      integration_approach: "ast_query_translation"
+      fairness_constraints:
+        - same_parse_trees
+        - equivalent_structural_constraints
+        - identical_evaluation_protocols
+    
+    git_apply:
+      description: "Traditional patch application"
+      integration_approach: "three_way_merge_comparison"
+      fairness_constraints:
+        - same_patch_files
+        - equivalent_drift_conditions
+        - identical_success_criteria
+
+# Ablation Study Framework
+ablation_studies:
+  components:
+    ast_only:
+      description: "Pure AST-based analysis without fuzzy matching"
+      implementation: "disable_fuzzy_semantic_layers"
+      baseline_mode: true
+    
+    ast_plus_fuzzy:
+      description: "AST + fuzzy matching without semantic analysis"  
+      implementation: "enable_fuzzy_disable_semantic"
+      intermediate_mode: true
+      
+    full_system:
+      description: "Complete AST + fuzzy + semantic analysis"
+      implementation: "enable_all_components"
+      target_mode: true
+
+  experimental_design:
+    within_subjects: true
+    randomization: "latin_square"
+    multiple_comparison_correction: "bonferroni"
+    effect_size_reporting: "cohen_d"
+
+# Statistical Analysis Framework
+statistical_analysis:
+  significance_testing:
+    alpha_level: 0.05
+    power_analysis: 0.8
+    effect_size_threshold: 0.2  # Small effect size minimum
+    
+  confidence_intervals:
+    level: 0.95
+    bootstrap_samples: 10000
+    
+  multiple_comparisons:
+    correction_method: "bonferroni"
+    family_wise_error_rate: 0.05
+    
+  reproducibility:
+    random_seeds: [42, 123, 456, 789, 1337]
+    cross_validation_folds: 5
+    replication_runs: 3
+
+# Ground Truth Data Requirements
+ground_truth:
+  retrieval_dataset:
+    target_size: 10000
+    minimum_size: 5000
+    languages: ["rust", "python", "typescript", "go", "java"]
+    quality_threshold: 0.95
+    inter_rater_reliability: 0.8
+    
+  navigation_traces:
+    source: "commit_history_reconstruction"
+    validation: "pr_hunk_targeting_correlation"
+    coverage: "symbol_usage_patterns"
+    
+  failure_exemplars:
+    target_count: 25
+    minimum_count: 20
+    categories:
+      - parse_failures
+      - encoding_issues
+      - semantic_mismatches
+      - structural_ambiguities
+      - context_limitations
+
+# Performance Measurement Framework
+performance_metrics:
+  latency_analysis:
+    measurements: ["p50", "p95", "p99"]
+    target_operations:
+      - single_file_search: "< 100ms p95"
+      - repository_search: "< 5s p95" 
+      - patch_application: "< 500ms p95"
+      - impact_analysis: "< 2s p95"
+    
+  scalability_analysis:
+    repository_sizes: [100, 1000, 10000, 100000]  # files
+    concurrent_operations: [1, 4, 8, 16, 32]
+    memory_constraints: ["1GB", "4GB", "16GB"]
+    
+  cross_language_variance:
+    coefficient_of_variation: "< 0.3"
+    language_specific_optimizations: false
+    encoding_handling: "utf8_with_fallbacks"
+
+# Quality Assurance Gates
+quality_gates:
+  reproducibility:
+    deterministic_outputs: true
+    seed_controlled_randomization: true
+    bit_identical_results: true
+    
+  baseline_fairness:
+    equivalent_input_data: true
+    same_evaluation_metrics: true
+    identical_resource_constraints: true
+    
+  ground_truth_quality:
+    validation_accuracy: ">= 0.95"
+    inter_annotator_agreement: ">= 0.8"
+    systematic_bias_detection: true
+    
+  statistical_rigor:
+    effect_size_reporting: true
+    confidence_intervals: true
+    multiple_comparison_correction: true
+    publication_ready_plots: true
+
+# Infrastructure Requirements
+infrastructure:
+  compute_requirements:
+    cores: 32
+    memory: "128GB"
+    storage: "2TB"
+    docker_support: true
+    
+  reproducibility_environment:
+    containerization: "docker_compose"
+    dependency_pinning: true
+    environment_isolation: true
+    artifact_packaging: true
+    
+  data_management:
+    version_control: "dvc_or_git_lfs"
+    backup_strategy: "3_2_1_rule"
+    access_control: "ethical_research_compliance"
+    retention_policy: "5_years_minimum"
