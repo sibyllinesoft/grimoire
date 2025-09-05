@@ -262,7 +262,7 @@ mod tests {
             q: "test function".to_string(),
             mode: SearchMode::Hybrid,
             fuzzy: 1,
-            k: None,
+            k: 20,
             timeout_ms: None,
             scopes: None,
             constraints: None,
@@ -280,6 +280,6 @@ mod tests {
         assert!(matches!(request.mode, SearchMode::Hybrid));
         assert_eq!(request.k, 20);
         assert_eq!(request.budget_ms, Some(5000));
-        assert_eq!(request.context_tokens, Some(2048));
+        assert_eq!(request.token_budget, Some(10000));
     }
 }
