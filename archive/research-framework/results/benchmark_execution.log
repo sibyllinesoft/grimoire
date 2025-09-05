@@ -373,3 +373,4 @@ INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_targe
 INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_target/large/medium
 INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_target/large/complex
 INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_target/xlarge/simple
+INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_target/xlarge/medium

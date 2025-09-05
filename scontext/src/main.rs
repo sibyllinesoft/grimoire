@@ -6,7 +6,7 @@
 use anyhow::Result;
 use clap::Parser;
 use lens_cli_sdk::{
-    exit_codes, Budget, BudgetEnforcer, CommonArgs, ContextRequest, JsonlOutput, LensClient,
+    create_budget_enforcer, create_client, run_cli_tool, CommonArgs, ContextRequest, JsonlOutput,
     LensRef, RefResolver,
 };
 use std::time::Instant;
@@ -51,25 +51,7 @@ struct Args {
 #[tokio::main]
 async fn main() {
     let args = Args::parse();
-
-    // Initialize tracing
-    let subscriber = tracing_subscriber::FmtSubscriber::builder()
-        .with_max_level(if args.common.debug {
-            tracing::Level::DEBUG
-        } else {
-            tracing::Level::INFO
-        })
-        .finish();
-    tracing::subscriber::set_global_default(subscriber).expect("Failed to set tracing subscriber");
-
-    // Run context pack building
-    match build_context_pack(args).await {
-        Ok(()) => std::process::exit(exit_codes::SUCCESS),
-        Err(e) => {
-            error!("Context pack building failed: {}", e);
-            std::process::exit(exit_codes::GENERAL_ERROR);
-        }
-    }
+    run_cli_tool(args.common.clone(), build_context_pack(args)).await;
 }
 
 #[instrument(skip_all)]
@@ -77,15 +59,10 @@ async fn build_context_pack(args: Args) -> Result<()> {
     let start_time = Instant::now();
 
     // Set up budget enforcement
-    let budget = Budget::new(
-        args.common.budget_ms,
-        args.common.budget_mb,
-        args.common.budget_ms,
-    );
-    let budget_enforcer = BudgetEnforcer::new(budget);
+    let budget_enforcer = create_budget_enforcer(&args.common);
 
     // Create Lens client
-    let client = LensClient::new(args.common.spi_url.clone(), args.common.budget_ms);
+    let client = create_client(&args.common);
 
     // Collect all references
     let mut all_refs = args.refs.clone();
