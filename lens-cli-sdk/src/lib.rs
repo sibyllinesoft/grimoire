@@ -8,12 +8,14 @@ pub mod budget;
 pub mod client;
 pub mod output;
 pub mod refs;
+pub mod runtime;
 pub mod types;
 
 pub use budget::{Budget, BudgetEnforcer};
 pub use client::{LensClient, LensError};
 pub use output::{JsonlOutput, OutputFormat};
 pub use refs::{LensRef, RefResolver};
+pub use runtime::{create_budget_enforcer, create_client, init_tracing, run_cli_tool};
 pub use types::*;
 
 /// CLI exit codes used across all tools

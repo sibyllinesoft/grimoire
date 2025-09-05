@@ -7,11 +7,11 @@
 use anyhow::Result;
 use clap::Parser;
 use lens_cli_sdk::{
-    exit_codes, Budget, BudgetEnforcer, CommonArgs, JsonlOutput, LensClient,
+    create_budget_enforcer, create_client, run_cli_tool, CommonArgs, JsonlOutput,
     SearchMode, SpiReturnOptions, SpiSearchRequest, Timing,
 };
 use std::time::Instant;
-use tracing::{debug, error, info, instrument};
+use tracing::{debug, info, instrument};
 
 /// Semantic ripgrep-like search over Lens SPI
 #[derive(Parser)]
@@ -51,25 +51,7 @@ struct Args {
 #[tokio::main]
 async fn main() {
     let args = Args::parse();
-
-    // Initialize tracing
-    let subscriber = tracing_subscriber::FmtSubscriber::builder()
-        .with_max_level(if args.common.debug {
-            tracing::Level::DEBUG
-        } else {
-            tracing::Level::INFO
-        })
-        .finish();
-    tracing::subscriber::set_global_default(subscriber).expect("Failed to set tracing subscriber");
-
-    // Run the search
-    match run_search(args).await {
-        Ok(()) => std::process::exit(exit_codes::SUCCESS),
-        Err(e) => {
-            error!("Search failed: {}", e);
-            std::process::exit(exit_codes::GENERAL_ERROR);
-        }
-    }
+    run_cli_tool(args.common.clone(), run_search(args)).await;
 }
 
 #[instrument(skip_all)]
@@ -90,15 +72,10 @@ async fn run_search(args: Args) -> Result<()> {
     };
 
     // Set up budget enforcement
-    let budget = Budget::new(
-        args.common.budget_ms,
-        args.common.budget_mb,
-        args.common.budget_ms,
-    );
-    let budget_enforcer = BudgetEnforcer::new(budget);
+    let budget_enforcer = create_budget_enforcer(&args.common);
 
     // Create Lens client
-    let client = LensClient::new(args.common.spi_url.clone(), args.common.budget_ms);
+    let client = create_client(&args.common);
 
     // Prepare SPI search request for Lens API with token budget and pagination
     let search_request = SpiSearchRequest {
