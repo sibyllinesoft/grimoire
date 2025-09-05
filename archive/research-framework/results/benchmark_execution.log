@@ -362,3 +362,12 @@ INFO:__main__:Completed 40 latency measurements for comby/rust/pattern_match/lar
 INFO:__main__:Completed 40 latency measurements for comby/rust/pattern_match/large/complex
 INFO:__main__:Completed 40 latency measurements for comby/rust/pattern_match/xlarge/simple
 INFO:__main__:Completed 40 latency measurements for comby/rust/pattern_match/xlarge/medium
+INFO:__main__:Completed 40 latency measurements for comby/rust/pattern_match/xlarge/complex
+INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_target/small/simple
+INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_target/small/medium
+INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_target/small/complex
+INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_target/medium/simple
+INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_target/medium/medium
+INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_target/medium/complex
+INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_target/large/simple
+INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_target/large/medium
