@@ -68,19 +68,6 @@ pub struct SearchRequest {
     pub timeout_ms: Option<u32>,
 }
 
-/// Legacy search request for backward compatibility
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct LegacySearchRequest {
-    pub query: String,
-    #[serde(default)]
-    pub mode: SearchMode,
-    #[serde(default = "default_k")]
-    pub k: u32,
-    #[serde(default)]
-    pub repo_filter: Option<String>,
-    #[serde(default)]
-    pub file_filter: Option<String>,
-}
 
 fn default_k() -> u32 {
     10 // Match Lens API default

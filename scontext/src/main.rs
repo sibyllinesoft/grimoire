@@ -6,8 +6,8 @@
 use anyhow::Result;
 use clap::Parser;
 use lens_cli_sdk::{
-    create_budget_enforcer, create_client, run_cli_tool, CommonArgs, ContextRequest, JsonlOutput,
-    LensRef, RefResolver,
+    collect_all_refs, create_budget_enforcer, create_client, run_cli_tool, validate_refs_not_empty,
+    CommonArgs, ContextRequest, JsonlOutput, LensRef, RefResolver,
 };
 use std::time::Instant;
 use tracing::{debug, error, info, instrument};
@@ -64,25 +64,9 @@ async fn build_context_pack(args: Args) -> Result<()> {
     // Create Lens client
     let client = create_client(&args.common);
 
-    // Collect all references
-    let mut all_refs = args.refs.clone();
-
-    // Read refs from file if specified
-    if let Some(refs_file) = &args.refs_file {
-        let file_content = tokio::fs::read_to_string(refs_file).await?;
-        for line in file_content.lines() {
-            let line = line.trim();
-            if !line.is_empty() && !line.starts_with('#') {
-                all_refs.push(line.to_string());
-            }
-        }
-    }
-
-    if all_refs.is_empty() {
-        return Err(anyhow::anyhow!(
-            "No references provided. Use --ref or --refs-file"
-        ));
-    }
+    // Collect all references from CLI args and file
+    let all_refs = collect_all_refs(&args.refs, args.refs_file.as_deref()).await?;
+    validate_refs_not_empty(&all_refs, "references")?;
 
     info!("Building context pack from {} references", all_refs.len());
 

@@ -5,7 +5,10 @@
 
 use anyhow::Result;
 use clap::Parser;
-use lens_cli_sdk::{exit_codes, CommonArgs, ContextRequest, JsonlOutput, LensClient};
+use lens_cli_sdk::{
+    collect_all_refs, exit_codes, validate_refs_not_empty, CommonArgs, ContextRequest,
+    JsonlOutput, LensClient,
+};
 use serde::{Deserialize, Serialize};
 use tracing::{error, info, warn};
 
@@ -82,22 +85,9 @@ async fn answer_question(args: Args) -> Result<()> {
 
     let client = LensClient::new(args.common.spi_url.clone(), args.common.budget_ms);
 
-    // Collect all references
-    let mut all_refs = args.refs.clone();
-
-    if let Some(context_file) = &args.context_file {
-        let content = tokio::fs::read_to_string(context_file).await?;
-        for line in content.lines() {
-            let line = line.trim();
-            if !line.is_empty() && !line.starts_with('#') {
-                all_refs.push(line.to_string());
-            }
-        }
-    }
-
-    if all_refs.is_empty() {
-        return Err(anyhow::anyhow!("No context references provided"));
-    }
+    // Collect all references from CLI args and file
+    let all_refs = collect_all_refs(&args.refs, args.context_file.as_deref()).await?;
+    validate_refs_not_empty(&all_refs, "context references")?;
 
     // Build context pack
     let context_req = ContextRequest {

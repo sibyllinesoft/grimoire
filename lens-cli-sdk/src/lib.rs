@@ -8,6 +8,7 @@ pub mod budget;
 pub mod client;
 pub mod output;
 pub mod refs;
+pub mod refs_utils;
 pub mod runtime;
 pub mod types;
 
@@ -15,6 +16,7 @@ pub use budget::{Budget, BudgetEnforcer};
 pub use client::{LensClient, LensError};
 pub use output::{JsonlOutput, OutputFormat};
 pub use refs::{LensRef, RefResolver};
+pub use refs_utils::{collect_all_refs, read_refs_from_file, validate_refs_not_empty};
 pub use runtime::{create_budget_enforcer, create_client, init_tracing, run_cli_tool};
 pub use types::*;
 

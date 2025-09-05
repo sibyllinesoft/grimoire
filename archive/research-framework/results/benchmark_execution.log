@@ -374,3 +374,11 @@ INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_targe
 INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_target/large/complex
 INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_target/xlarge/simple
 INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_target/xlarge/medium
+INFO:__main__:Completed 40 latency measurements for comby/rust/refactoring_target/xlarge/complex
+INFO:__main__:Completed 40 latency measurements for comby/rust/semantic_search/small/simple
+INFO:__main__:Completed 40 latency measurements for comby/rust/semantic_search/small/medium
+INFO:__main__:Completed 40 latency measurements for comby/rust/semantic_search/small/complex
+INFO:__main__:Completed 40 latency measurements for comby/rust/semantic_search/medium/simple
+INFO:__main__:Completed 40 latency measurements for comby/rust/semantic_search/medium/medium
+INFO:__main__:Completed 40 latency measurements for comby/rust/semantic_search/medium/complex
+INFO:__main__:Completed 40 latency measurements for comby/rust/semantic_search/large/simple
