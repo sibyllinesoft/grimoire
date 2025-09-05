@@ -107,8 +107,7 @@ async fn main() {
             tracing::Level::INFO
         })
         .finish();
-    tracing::subscriber::set_global_default(subscriber)
-        .expect("Failed to set tracing subscriber");
+    tracing::subscriber::set_global_default(subscriber).expect("Failed to set tracing subscriber");
 
     match generate_semantic_diff(args).await {
         Ok(()) => std::process::exit(exit_codes::SUCCESS),
@@ -120,7 +119,10 @@ async fn main() {
 }
 
 async fn generate_semantic_diff(args: Args) -> Result<()> {
-    info!("Generating semantic diff between {:?} and {:?}", args.source, args.target);
+    info!(
+        "Generating semantic diff between {:?} and {:?}",
+        args.source, args.target
+    );
 
     // For now, implement a simple diff - real implementation would use tree-sitter
     let diff = SemanticDiff {

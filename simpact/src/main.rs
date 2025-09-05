@@ -7,7 +7,7 @@ use anyhow::Result;
 use clap::Parser;
 use lens_cli_sdk::{
     exit_codes, Budget, BudgetEnforcer, CommonArgs, JsonlOutput, LensClient, LensRef,
-    XrefRequest, ResolveRequest,
+    ResolveRequest, XrefRequest,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
@@ -65,11 +65,11 @@ struct ImpactResult {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 enum ImpactType {
-    Direct,      // Directly calls or references
-    Transitive,  // Calls something that uses the target
-    Structural,  // Same module/package structure
-    Data,        // Shares data dependencies
-    Interface,   // Implements same interface
+    Direct,     // Directly calls or references
+    Transitive, // Calls something that uses the target
+    Structural, // Same module/package structure
+    Data,       // Shares data dependencies
+    Interface,  // Implements same interface
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -96,8 +96,7 @@ async fn main() {
             tracing::Level::INFO
         })
         .finish();
-    tracing::subscriber::set_global_default(subscriber)
-        .expect("Failed to set tracing subscriber");
+    tracing::subscriber::set_global_default(subscriber).expect("Failed to set tracing subscriber");
 
     // Run impact analysis
     match analyze_impact(args).await {
@@ -114,7 +113,11 @@ async fn analyze_impact(args: Args) -> Result<()> {
     let start_time = Instant::now();
 
     // Set up budget enforcement
-    let budget = Budget::new(args.common.budget_ms, args.common.budget_mb, args.common.budget_ms);
+    let budget = Budget::new(
+        args.common.budget_ms,
+        args.common.budget_mb,
+        args.common.budget_ms,
+    );
     let budget_enforcer = BudgetEnforcer::new(budget);
 
     // Create Lens client
@@ -147,7 +150,10 @@ async fn analyze_impact(args: Args) -> Result<()> {
     budget_enforcer.check_all()?;
 
     // Step 2: Perform cross-reference analysis using symbol name or reference
-    info!("Performing cross-reference analysis with depth {}", args.depth);
+    info!(
+        "Performing cross-reference analysis with depth {}",
+        args.depth
+    );
     let xref_req = if let Some(ref_obj) = &target_ref {
         XrefRequest {
             reference: Some(ref_obj.to_string()),
@@ -172,14 +178,14 @@ async fn analyze_impact(args: Args) -> Result<()> {
 
     // Step 3: Analyze impact based on cross-references
     let mut impact_analyzer = ImpactAnalyzer::new(args.threshold, args.transitive);
-    
+
     // Combine definitions and references into analysis nodes
     let mut all_xrefs = xref_response.definitions.clone();
     all_xrefs.extend(xref_response.references.clone());
     if let Some(implementations) = &xref_response.implementations {
         all_xrefs.extend(implementations.clone());
     }
-    
+
     let impact_results = impact_analyzer.analyze(
         &args.target,
         &all_xrefs,
@@ -211,7 +217,11 @@ async fn analyze_impact(args: Args) -> Result<()> {
 
     // Output impact results
     for (rank, impact) in impact_results.iter().enumerate() {
-        let evidence = if args.explain { &impact.evidence } else { &Vec::new() };
+        let evidence = if args.explain {
+            &impact.evidence
+        } else {
+            &Vec::new()
+        };
         let impact_output = serde_json::json!({
             "type": "impact",
             "rank": rank + 1,
@@ -288,7 +298,7 @@ impl ImpactAnalyzer {
             seen_refs.insert(ref_str.clone());
 
             let impact = self.calculate_impact(&ref_str, &hits)?;
-            
+
             if impact.score >= self.threshold {
                 impacts.push(impact);
             }
@@ -303,7 +313,11 @@ impl ImpactAnalyzer {
         Ok(impacts)
     }
 
-    fn calculate_impact(&self, ref_str: &str, hits: &[&lens_cli_sdk::SpiSearchHit]) -> Result<ImpactResult> {
+    fn calculate_impact(
+        &self,
+        ref_str: &str,
+        hits: &[&lens_cli_sdk::SpiSearchHit],
+    ) -> Result<ImpactResult> {
         let mut score: f64 = 0.0;
         let mut evidence = Vec::new();
         let mut impact_type = ImpactType::Direct;
@@ -313,18 +327,20 @@ impl ImpactAnalyzer {
         // Analyze each hit for this reference
         for hit in hits {
             // Use symbol_kind or pattern_type to determine the relationship type
-            let hit_type = hit.symbol_kind.as_ref()
+            let hit_type = hit
+                .symbol_kind
+                .as_ref()
                 .map(|sk| format!("{:?}", sk).to_lowercase())
                 .or(hit.pattern_type.clone())
                 .unwrap_or_else(|| "unknown".to_string());
 
             // Calculate base score from relevance score and hit type
             let hit_score = match hit_type.as_str() {
-                "function" | "method" => hit.score * 0.9,  // High impact
-                "class" | "type" => hit.score * 0.8,      // High impact
+                "function" | "method" => hit.score * 0.9,   // High impact
+                "class" | "type" => hit.score * 0.8,        // High impact
                 "variable" | "property" => hit.score * 0.6, // Medium impact
-                "import" => hit.score * 0.4,             // Lower impact
-                _ => hit.score * 0.5,                    // Generic impact
+                "import" => hit.score * 0.4,                // Lower impact
+                _ => hit.score * 0.5,                       // Generic impact
             };
 
             score = score.max(hit_score);
@@ -341,10 +357,18 @@ impl ImpactAnalyzer {
             // Create evidence
             evidence.push(ImpactEvidence {
                 evidence_type: hit_type.clone(),
-                supporting_ref: hit.reference.clone().unwrap_or_else(|| format!("{}:{}", hit.file, hit.line)),
-                description: format!("{} in {} (line {})", 
-                    hit.symbol_name.clone().unwrap_or_else(|| "unknown".to_string()),
-                    hit.file, hit.line),
+                supporting_ref: hit
+                    .reference
+                    .clone()
+                    .unwrap_or_else(|| format!("{}:{}", hit.file, hit.line)),
+                description: format!(
+                    "{} in {} (line {})",
+                    hit.symbol_name
+                        .clone()
+                        .unwrap_or_else(|| "unknown".to_string()),
+                    hit.file,
+                    hit.line
+                ),
                 strength: hit.score,
             });
 

@@ -8,7 +8,7 @@ use clap::Parser;
 use lens_cli_sdk::{exit_codes, Budget, BudgetEnforcer, CommonArgs, JsonlOutput, LensClient};
 use serde::{Deserialize, Serialize};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
-use tracing::{debug, error, info, instrument, warn};
+use tracing::{error, info, instrument, warn};
 
 /// Health monitoring and guardrail system
 #[derive(Parser)]
@@ -120,8 +120,7 @@ async fn main() {
             tracing::Level::INFO
         })
         .finish();
-    tracing::subscriber::set_global_default(subscriber)
-        .expect("Failed to set tracing subscriber");
+    tracing::subscriber::set_global_default(subscriber).expect("Failed to set tracing subscriber");
 
     // Execute health command
     let result = match args.command.as_str() {
@@ -130,7 +129,10 @@ async fn main() {
         "monitor" => run_health_monitor(args).await,
         "enforce" => enforce_health_policies(args).await,
         _ => {
-            error!("Invalid command: {}. Use status, check, monitor, or enforce", args.command);
+            error!(
+                "Invalid command: {}. Use status, check, monitor, or enforce",
+                args.command
+            );
             std::process::exit(exit_codes::USAGE_ERROR);
         }
     };
@@ -149,7 +151,9 @@ async fn show_health_status(args: Args) -> Result<()> {
     info!("Checking system health status");
 
     let health_checker = HealthChecker::new(args.common.spi_url.clone());
-    let report = health_checker.generate_health_report(&args.component, args.detailed).await?;
+    let report = health_checker
+        .generate_health_report(&args.component, args.detailed)
+        .await?;
 
     let mut output = JsonlOutput::new(args.common.format);
     output.write_line(&report)?;
@@ -164,7 +168,7 @@ async fn show_health_status(args: Args) -> Result<()> {
                 warn!("System is degraded but continuing");
                 Ok(())
             }
-        },
+        }
         HealthStatus::Unhealthy | HealthStatus::Critical => {
             Err(anyhow::anyhow!("System is unhealthy"))
         }
@@ -179,7 +183,7 @@ async fn perform_health_check(args: Args) -> Result<()> {
     let report = health_checker.comprehensive_check(&args.component).await?;
 
     let mut output = JsonlOutput::new(args.common.format);
-    
+
     // Output detailed check results
     for component in &report.components {
         let check_result = serde_json::json!({
@@ -212,8 +216,11 @@ async fn run_health_monitor(args: Args) -> Result<()> {
 
     loop {
         let check_start = Instant::now();
-        
-        match health_checker.generate_health_report(&args.component, false).await {
+
+        match health_checker
+            .generate_health_report(&args.component, false)
+            .await
+        {
             Ok(report) => {
                 // Reset failure count on success
                 if matches!(report.status, HealthStatus::Healthy) {
@@ -235,13 +242,16 @@ async fn run_health_monitor(args: Args) -> Result<()> {
 
                 // Check failure threshold
                 if failure_count >= args.failure_threshold {
-                    error!("Health failure threshold exceeded: {} consecutive failures", failure_count);
-                    
+                    error!(
+                        "Health failure threshold exceeded: {} consecutive failures",
+                        failure_count
+                    );
+
                     if args.auto_downgrade {
                         warn!("Auto-downgrading system mode due to health issues");
                         // In a real implementation, this would trigger mode changes
                     }
-                    
+
                     if args.common.strict {
                         return Err(anyhow::anyhow!("Too many health check failures"));
                     }
@@ -250,7 +260,7 @@ async fn run_health_monitor(args: Args) -> Result<()> {
             Err(e) => {
                 failure_count += 1;
                 error!("Health check failed: {}", e);
-                
+
                 let error_data = serde_json::json!({
                     "type": "health_error",
                     "timestamp": current_timestamp(),
@@ -271,16 +281,20 @@ async fn enforce_health_policies(args: Args) -> Result<()> {
     info!("Enforcing health policies");
 
     let health_checker = HealthChecker::new(args.common.spi_url.clone());
-    let budget = Budget::new(args.common.budget_ms, args.common.budget_mb, args.common.budget_ms);
+    let budget = Budget::new(
+        args.common.budget_ms,
+        args.common.budget_mb,
+        args.common.budget_ms,
+    );
     let budget_enforcer = BudgetEnforcer::new(budget);
 
     // Check budget constraints
     if args.enforce_budgets {
         budget_enforcer.check_all()?;
-        
+
         if budget_enforcer.is_approaching_limit() {
             warn!("Budget limits approaching - consider reducing operations");
-            
+
             if args.common.strict {
                 return Err(anyhow::anyhow!("Budget enforcement: approaching limits"));
             }
@@ -289,7 +303,7 @@ async fn enforce_health_policies(args: Args) -> Result<()> {
 
     // Check system health
     let report = health_checker.generate_health_report("all", true).await?;
-    
+
     let mut output = JsonlOutput::new(args.common.format);
     let enforcement_result = serde_json::json!({
         "type": "policy_enforcement",
@@ -305,12 +319,16 @@ async fn enforce_health_policies(args: Args) -> Result<()> {
     match report.status {
         HealthStatus::Critical => {
             error!("Critical health status - blocking writes");
-            return Err(anyhow::anyhow!("Health enforcement: writes blocked due to critical status"));
+            return Err(anyhow::anyhow!(
+                "Health enforcement: writes blocked due to critical status"
+            ));
         }
         HealthStatus::Unhealthy => {
             warn!("Unhealthy status - limiting operations");
             if args.common.strict {
-                return Err(anyhow::anyhow!("Health enforcement: strict mode blocks unhealthy operations"));
+                return Err(anyhow::anyhow!(
+                    "Health enforcement: strict mode blocks unhealthy operations"
+                ));
             }
         }
         _ => {}
@@ -328,7 +346,11 @@ impl HealthChecker {
         Self { spi_url }
     }
 
-    async fn generate_health_report(&self, component: &str, detailed: bool) -> Result<HealthReport> {
+    async fn generate_health_report(
+        &self,
+        component: &str,
+        detailed: bool,
+    ) -> Result<HealthReport> {
         let mut components = Vec::new();
         let mut alerts = Vec::new();
         let mut recommendations = Vec::new();
@@ -359,7 +381,10 @@ impl HealthChecker {
                     alerts.push(HealthAlert {
                         severity: AlertSeverity::Error,
                         component: component.name.clone(),
-                        message: format!("Component {} is unhealthy: {}", component.name, component.details),
+                        message: format!(
+                            "Component {} is unhealthy: {}",
+                            component.name, component.details
+                        ),
                         timestamp: current_timestamp(),
                         count: 1,
                     });
@@ -368,7 +393,10 @@ impl HealthChecker {
                     alerts.push(HealthAlert {
                         severity: AlertSeverity::Critical,
                         component: component.name.clone(),
-                        message: format!("Component {} is critical: {}", component.name, component.details),
+                        message: format!(
+                            "Component {} is critical: {}",
+                            component.name, component.details
+                        ),
                         timestamp: current_timestamp(),
                         count: 1,
                     });
@@ -377,7 +405,10 @@ impl HealthChecker {
                     alerts.push(HealthAlert {
                         severity: AlertSeverity::Warning,
                         component: component.name.clone(),
-                        message: format!("Component {} is degraded: {}", component.name, component.details),
+                        message: format!(
+                            "Component {} is degraded: {}",
+                            component.name, component.details
+                        ),
                         timestamp: current_timestamp(),
                         count: 1,
                     });
@@ -413,10 +444,10 @@ impl HealthChecker {
 
     async fn check_spi_health(&self) -> ComponentHealth {
         let check_start = Instant::now();
-        
+
         // Try to connect to Lens SPI health endpoint
         let client = LensClient::new(self.spi_url.clone(), 5000);
-        
+
         match client.health().await {
             Ok(_) => {
                 let response_time = check_start.elapsed().as_millis() as u64;
@@ -433,16 +464,14 @@ impl HealthChecker {
                     details: "SPI endpoint responding normally".to_string(),
                 }
             }
-            Err(e) => {
-                ComponentHealth {
-                    name: "lens_spi".to_string(),
-                    status: HealthStatus::Critical,
-                    response_time_ms: None,
-                    error_rate: Some(1.0),
-                    last_check: current_timestamp(),
-                    details: format!("SPI health check failed: {}", e),
-                }
-            }
+            Err(e) => ComponentHealth {
+                name: "lens_spi".to_string(),
+                status: HealthStatus::Critical,
+                response_time_ms: None,
+                error_rate: Some(1.0),
+                last_check: current_timestamp(),
+                details: format!("SPI health check failed: {}", e),
+            },
         }
     }
 
@@ -473,11 +502,20 @@ impl HealthChecker {
     }
 
     fn determine_overall_status(&self, components: &[ComponentHealth]) -> HealthStatus {
-        if components.iter().any(|c| matches!(c.status, HealthStatus::Critical)) {
+        if components
+            .iter()
+            .any(|c| matches!(c.status, HealthStatus::Critical))
+        {
             HealthStatus::Critical
-        } else if components.iter().any(|c| matches!(c.status, HealthStatus::Unhealthy)) {
+        } else if components
+            .iter()
+            .any(|c| matches!(c.status, HealthStatus::Unhealthy))
+        {
             HealthStatus::Unhealthy
-        } else if components.iter().any(|c| matches!(c.status, HealthStatus::Degraded)) {
+        } else if components
+            .iter()
+            .any(|c| matches!(c.status, HealthStatus::Degraded))
+        {
             HealthStatus::Degraded
         } else {
             HealthStatus::Healthy
@@ -488,7 +526,7 @@ impl HealthChecker {
         // Collect basic system metrics
         // In a real implementation, this would use system APIs
         SystemMetrics {
-            memory_usage_mb: 128, // Placeholder
+            memory_usage_mb: 128,    // Placeholder
             cpu_usage_percent: 25.0, // Placeholder
             active_connections: 5,
             request_rate_per_sec: 2.5,
@@ -512,19 +550,20 @@ mod tests {
     #[test]
     fn test_health_status_determination() {
         let checker = HealthChecker::new("http://localhost:7700".to_string());
-        
-        let healthy_components = vec![
-            ComponentHealth {
-                name: "test".to_string(),
-                status: HealthStatus::Healthy,
-                response_time_ms: None,
-                error_rate: None,
-                last_check: current_timestamp(),
-                details: "OK".to_string(),
-            }
-        ];
-        
-        assert!(matches!(checker.determine_overall_status(&healthy_components), HealthStatus::Healthy));
+
+        let healthy_components = vec![ComponentHealth {
+            name: "test".to_string(),
+            status: HealthStatus::Healthy,
+            response_time_ms: None,
+            error_rate: None,
+            last_check: current_timestamp(),
+            details: "OK".to_string(),
+        }];
+
+        assert!(matches!(
+            checker.determine_overall_status(&healthy_components),
+            HealthStatus::Healthy
+        ));
     }
 
     #[test]

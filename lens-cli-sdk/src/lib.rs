@@ -29,7 +29,11 @@ pub mod exit_codes {
 #[derive(clap::Parser, Debug, Clone)]
 pub struct CommonArgs {
     /// Lens SPI endpoint URL
-    #[arg(long, env = "LENS_SPI_URL", default_value = "http://localhost:3000/v1/spi")]
+    #[arg(
+        long,
+        env = "LENS_SPI_URL",
+        default_value = "http://localhost:3000/v1/spi"
+    )]
     pub spi_url: String,
 
     /// Output format

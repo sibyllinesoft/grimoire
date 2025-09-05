@@ -63,16 +63,24 @@ impl LensRef {
         let repo_sha = captures.get(1).unwrap().as_str().to_string();
         let path = captures.get(2).unwrap().as_str().to_string();
         let source_hash = captures.get(3).unwrap().as_str().to_string();
-        let line_start: u32 = captures.get(4).unwrap().as_str().parse().map_err(|_| {
-            LensError::InvalidRef {
-                r#ref: s.to_string(),
-            }
-        })?;
-        let line_end: u32 = captures.get(5).unwrap().as_str().parse().map_err(|_| {
-            LensError::InvalidRef {
-                r#ref: s.to_string(),
-            }
-        })?;
+        let line_start: u32 =
+            captures
+                .get(4)
+                .unwrap()
+                .as_str()
+                .parse()
+                .map_err(|_| LensError::InvalidRef {
+                    r#ref: s.to_string(),
+                })?;
+        let line_end: u32 =
+            captures
+                .get(5)
+                .unwrap()
+                .as_str()
+                .parse()
+                .map_err(|_| LensError::InvalidRef {
+                    r#ref: s.to_string(),
+                })?;
         let ast_path = captures.get(6).map(|m| m.as_str().to_string());
 
         if line_start == 0 || line_end == 0 || line_start > line_end {
@@ -120,7 +128,7 @@ impl LensRef {
             || self.source_hash != other.source_hash
         {
             return Err(LensError::InvalidRef {
-                r#ref: format!("Cannot union refs from different files"),
+                r#ref: "Cannot union refs from different files".to_string(),
             });
         }
 

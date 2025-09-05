@@ -7,8 +7,8 @@
 use anyhow::Result;
 use clap::Parser;
 use lens_cli_sdk::{
-    exit_codes, Budget, BudgetEnforcer, CommonArgs, JsonlOutput, LensClient, OutputFormat,
-    SearchMode, SpiSearchRequest, SpiReturnOptions, Timing,
+    exit_codes, Budget, BudgetEnforcer, CommonArgs, JsonlOutput, LensClient,
+    SearchMode, SpiReturnOptions, SpiSearchRequest, Timing,
 };
 use std::time::Instant;
 use tracing::{debug, error, info, instrument};
@@ -60,8 +60,7 @@ async fn main() {
             tracing::Level::INFO
         })
         .finish();
-    tracing::subscriber::set_global_default(subscriber)
-        .expect("Failed to set tracing subscriber");
+    tracing::subscriber::set_global_default(subscriber).expect("Failed to set tracing subscriber");
 
     // Run the search
     match run_search(args).await {
@@ -91,7 +90,11 @@ async fn run_search(args: Args) -> Result<()> {
     };
 
     // Set up budget enforcement
-    let budget = Budget::new(args.common.budget_ms, args.common.budget_mb, args.common.budget_ms);
+    let budget = Budget::new(
+        args.common.budget_ms,
+        args.common.budget_mb,
+        args.common.budget_ms,
+    );
     let budget_enforcer = BudgetEnforcer::new(budget);
 
     // Create Lens client
@@ -103,13 +106,13 @@ async fn run_search(args: Args) -> Result<()> {
         q: args.query.clone(),
         mode,
         fuzzy: 1, // Default fuzzy distance
-        k: 10, // Default value, token_budget takes precedence
+        k: 10,    // Default value, token_budget takes precedence
         timeout_ms: Some(args.common.budget_ms as u32),
         scopes: args.file_filter.clone().map(|f| vec![f]),
         constraints: None,
         budget_ms: Some(args.common.budget_ms as u32),
         token_budget: Some(args.token_budget), // Token-based pagination
-        page: Some(args.page), // Page number
+        page: Some(args.page),                 // Page number
         r#return: Some(SpiReturnOptions {
             ast_path: Some(true),
             neighbors: Some(false),
@@ -117,8 +120,10 @@ async fn run_search(args: Args) -> Result<()> {
         }),
     };
 
-    info!("Performing search: query='{}', mode={:?}, k={}", 
-          search_request.q, search_request.mode, search_request.k);
+    info!(
+        "Performing search: query='{}', mode={:?}, k={}",
+        search_request.q, search_request.mode, search_request.k
+    );
 
     // Check budget before starting
     budget_enforcer.check_all()?;
@@ -195,15 +200,15 @@ async fn run_search(args: Args) -> Result<()> {
             "symbol_name": hit.symbol_name,
             "signature": hit.signature
         });
-        
+
         // Add stable reference if available
         if let Some(ref_str) = &hit.reference {
             result_output["ref"] = serde_json::Value::String(ref_str.clone());
             result_output["source_hash"] = serde_json::Value::String(
-                hit.source_hash.as_ref().unwrap_or(&String::new()).clone()
+                hit.source_hash.as_ref().unwrap_or(&String::new()).clone(),
             );
         }
-        
+
         output.write_line(&result_output)?;
     }
 
@@ -223,7 +228,10 @@ async fn run_search(args: Args) -> Result<()> {
         output.write_line(&stats)?;
     }
 
-    debug!("Search completed successfully in {}ms", start_time.elapsed().as_millis());
+    debug!(
+        "Search completed successfully in {}ms",
+        start_time.elapsed().as_millis()
+    );
     Ok(())
 }
 

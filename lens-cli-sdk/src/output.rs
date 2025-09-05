@@ -174,16 +174,25 @@ mod tests {
         });
 
         output.write_line(&test_obj).unwrap();
-        
+
         // For this test, we'll just verify it doesn't panic
         // In a real implementation, we'd need to extract the buffer content
     }
 
     #[test]
     fn test_output_format_parsing() {
-        assert!(matches!("jsonl".parse::<OutputFormat>().unwrap(), OutputFormat::Jsonl));
-        assert!(matches!("json".parse::<OutputFormat>().unwrap(), OutputFormat::Json));
-        assert!(matches!("text".parse::<OutputFormat>().unwrap(), OutputFormat::Text));
+        assert!(matches!(
+            "jsonl".parse::<OutputFormat>().unwrap(),
+            OutputFormat::Jsonl
+        ));
+        assert!(matches!(
+            "json".parse::<OutputFormat>().unwrap(),
+            OutputFormat::Json
+        ));
+        assert!(matches!(
+            "text".parse::<OutputFormat>().unwrap(),
+            OutputFormat::Text
+        ));
         assert!("invalid".parse::<OutputFormat>().is_err());
     }
 
@@ -194,7 +203,7 @@ mod tests {
         let mut output = JsonlOutput::with_writer(Box::new(cursor), OutputFormat::Jsonl);
 
         output.write_error("Test error message").unwrap();
-        
+
         // For this test, we'll just verify it doesn't panic
         // In a real implementation, we'd need to extract the buffer content
     }

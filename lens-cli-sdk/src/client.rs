@@ -3,7 +3,6 @@
 use crate::types::*;
 use anyhow::Result;
 use reqwest::Client;
-use serde_json::Value;
 use std::time::Duration;
 use thiserror::Error;
 use tracing::{debug, instrument};
@@ -83,7 +82,10 @@ impl LensClient {
 
     /// Perform enhanced SPI search with stable refs and budget control
     #[instrument(skip(self))]
-    pub async fn spi_search(&self, request: &SpiSearchRequest) -> Result<SpiSearchResponse, LensError> {
+    pub async fn spi_search(
+        &self,
+        request: &SpiSearchRequest,
+    ) -> Result<SpiSearchResponse, LensError> {
         debug!("Performing SPI search: query={}", request.q);
 
         let url = format!("{}/search", self.base_url);
@@ -195,11 +197,7 @@ impl LensClient {
         debug!("Checking Lens server health");
 
         let url = format!("{}/health", self.base_url);
-        let response = self
-            .client
-            .get(&url)
-            .send()
-            .await?;
+        let response = self.client.get(&url).send().await?;
 
         if !response.status().is_success() {
             let status = response.status().as_u16();
@@ -216,7 +214,10 @@ impl LensClient {
 
     /// Perform structural search using Lens API
     #[instrument(skip(self))]
-    pub async fn struct_search(&self, request: &StructRequest) -> Result<SearchResponse, LensError> {
+    pub async fn struct_search(
+        &self,
+        request: &StructRequest,
+    ) -> Result<SearchResponse, LensError> {
         debug!("Performing structural search: pattern={}", request.pattern);
 
         let url = format!("{}/struct", self.base_url);
@@ -243,8 +244,14 @@ impl LensClient {
 
     /// Find symbols near a location using Lens API
     #[instrument(skip(self))]
-    pub async fn symbols_near(&self, request: &SymbolsNearRequest) -> Result<SearchResponse, LensError> {
-        debug!("Finding symbols near: file={}, line={}", request.file, request.line);
+    pub async fn symbols_near(
+        &self,
+        request: &SymbolsNearRequest,
+    ) -> Result<SearchResponse, LensError> {
+        debug!(
+            "Finding symbols near: file={}, line={}",
+            request.file, request.line
+        );
 
         let url = format!("{}/symbols/near", self.base_url);
         let response = self

@@ -102,7 +102,7 @@ impl BudgetEnforcer {
         let (wall_ms, cpu_ms) = self.get_timing();
         let wall_pct = (wall_ms as f64 / self.budget.wall_ms as f64) * 100.0;
         let cpu_pct = (cpu_ms as f64 / self.budget.cpu_ms as f64) * 100.0;
-        
+
         wall_pct > 80.0 || cpu_pct > 80.0
     }
 }
@@ -114,7 +114,7 @@ fn get_cpu_time() -> Duration {
     // - Linux: /proc/self/stat or clock_gettime(CLOCK_PROCESS_CPUTIME_ID)
     // - macOS: getrusage() or mach task info
     // - Windows: GetProcessTimes()
-    
+
     // For now, return zero as placeholder
     Duration::from_millis(0)
 }
@@ -135,7 +135,7 @@ mod tests {
     fn test_budget_enforcer() {
         let budget = Budget::new(1000, 256, 2000);
         let enforcer = BudgetEnforcer::new(budget);
-        
+
         // Should not exceed budget immediately
         assert!(enforcer.check_wall_time().is_ok());
         assert!(enforcer.check_cpu_time().is_ok());
@@ -145,7 +145,7 @@ mod tests {
     fn test_approaching_limit() {
         let budget = Budget::new(10, 256, 20); // Very small budget
         let enforcer = BudgetEnforcer::new(budget);
-        
+
         // With very small budget, we shouldn't be approaching limit immediately
         // (since CPU time is placeholder returning 0)
         let approaching = enforcer.is_approaching_limit();

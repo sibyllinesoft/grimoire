@@ -7,15 +7,14 @@ use anyhow::Result;
 use clap::Parser;
 use lens_cli_sdk::{exit_codes, Budget, BudgetEnforcer, CommonArgs, JsonlOutput, LensClient};
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
 use std::path::PathBuf;
 use std::time::Instant;
-use tracing::{debug, error, info, instrument, warn};
+use tracing::{error, info, instrument, warn};
 
 // Module implementations are inline at the end of the file
 
 use ast_parser::AstParser;
-use patch_engine::{PatchEngine, PatchResult};
+use patch_engine::PatchEngine;
 use verification::VerificationGate;
 
 /// Structure-aware patch application with verification
@@ -147,15 +146,14 @@ async fn main() {
             tracing::Level::INFO
         })
         .finish();
-    tracing::subscriber::set_global_default(subscriber)
-        .expect("Failed to set tracing subscriber");
+    tracing::subscriber::set_global_default(subscriber).expect("Failed to set tracing subscriber");
 
     // Run patch application
     match apply_patches(args).await {
         Ok(()) => std::process::exit(exit_codes::SUCCESS),
         Err(e) => {
             error!("Patch application failed: {}", e);
-            
+
             // Check if this was a verification failure
             if e.to_string().contains("verification") {
                 std::process::exit(exit_codes::VERIFICATION_FAILED);
@@ -171,7 +169,11 @@ async fn apply_patches(args: Args) -> Result<()> {
     let start_time = Instant::now();
 
     // Set up budget enforcement
-    let budget = Budget::new(args.common.budget_ms, args.common.budget_mb, args.common.budget_ms);
+    let budget = Budget::new(
+        args.common.budget_ms,
+        args.common.budget_mb,
+        args.common.budget_ms,
+    );
     let budget_enforcer = BudgetEnforcer::new(budget);
 
     // Create Lens client for reference resolution
@@ -179,7 +181,10 @@ async fn apply_patches(args: Args) -> Result<()> {
 
     // Load patch plan
     let patch_plan = load_patch_plan(&args).await?;
-    info!("Loaded patch plan with {} patches", patch_plan.patches.len());
+    info!(
+        "Loaded patch plan with {} patches",
+        patch_plan.patches.len()
+    );
 
     // Initialize components
     let ast_parser = AstParser::new()?;
@@ -195,14 +200,21 @@ async fn apply_patches(args: Args) -> Result<()> {
 
     // Process each patch
     for (i, patch_spec) in patch_plan.patches.iter().enumerate() {
-        info!("Applying patch {}/{}: {}", i + 1, patch_plan.patches.len(), patch_spec.id);
+        info!(
+            "Applying patch {}/{}: {}",
+            i + 1,
+            patch_plan.patches.len(),
+            patch_spec.id
+        );
 
         // Check budget
         budget_enforcer.check_all()?;
 
         // Apply the patch
         let patch_start = Instant::now();
-        let result = patch_engine.apply_patch(patch_spec, &client, args.dry_run).await?;
+        let result = patch_engine
+            .apply_patch(patch_spec, &client, args.dry_run)
+            .await?;
         let patch_duration = patch_start.elapsed();
 
         // Check reliability threshold
@@ -211,7 +223,7 @@ async fn apply_patches(args: Args) -> Result<()> {
                 "Patch {} reliability ({:.2}) below threshold ({:.2})",
                 patch_spec.id, result.reliability, args.reliability
             );
-            
+
             if args.common.strict {
                 return Err(anyhow::anyhow!(
                     "Strict mode: patch reliability below threshold"
@@ -246,8 +258,10 @@ async fn apply_patches(args: Args) -> Result<()> {
     let verification_success = if let Some(verify_cmd) = &args.verify {
         if !args.dry_run {
             info!("Running verification command: {}", verify_cmd);
-            let verify_result = verification_gate.run_verification(verify_cmd, args.common.budget_ms).await?;
-            
+            let verify_result = verification_gate
+                .run_verification(verify_cmd, args.common.budget_ms)
+                .await?;
+
             let verify_output = serde_json::json!({
                 "type": "verification_result",
                 "command": verify_cmd,
@@ -332,7 +346,7 @@ async fn load_patch_plan(args: &Args) -> Result<PatchPlan> {
 
 async fn convert_diff_to_plan(diff_file: &PathBuf) -> Result<PatchPlan> {
     let diff_content = tokio::fs::read_to_string(diff_file).await?;
-    
+
     // Parse unified diff format
     // This is a simplified implementation - real diff parsing is complex
     let mut patches = Vec::new();
@@ -369,7 +383,7 @@ async fn convert_diff_to_plan(diff_file: &PathBuf) -> Result<PatchPlan> {
 fn parse_inline_patch(patch_spec: &str) -> Result<PatchPlan> {
     // Parse a simple inline format like "replace:old_text:new_text"
     let parts: Vec<&str> = patch_spec.split(':').collect();
-    
+
     if parts.len() != 3 || parts[0] != "replace" {
         return Err(anyhow::anyhow!(
             "Invalid inline patch format. Expected: replace:old:new"
@@ -407,10 +421,12 @@ async fn check_idempotence(
 
     for patch_spec in &plan.patches {
         let result = engine.apply_patch(patch_spec, client, true).await?;
-        
+
         if result.changes_made > 0 {
-            warn!("Patch {} is not idempotent - would make {} changes on re-application", 
-                  patch_spec.id, result.changes_made);
+            warn!(
+                "Patch {} is not idempotent - would make {} changes on re-application",
+                patch_spec.id, result.changes_made
+            );
             return Ok(false);
         }
     }
@@ -422,16 +438,16 @@ async fn check_idempotence(
 // Module implementations would go in separate files
 mod ast_parser {
     use anyhow::Result;
-    
+
     pub struct AstParser {
         // TODO: Initialize tree-sitter parsers for different languages
     }
-    
+
     impl AstParser {
         pub fn new() -> Result<Self> {
             Ok(Self {})
         }
-        
+
         pub fn parse_file(&self, _content: &str, _language: &str) -> Result<()> {
             // TODO: Implement AST parsing
             Ok(())
@@ -440,11 +456,11 @@ mod ast_parser {
 }
 
 mod patch_engine {
-    use super::{PatchSpec, LensClient};
+    use super::{LensClient, PatchSpec};
     use crate::ast_parser::AstParser;
     use anyhow::Result;
     use serde::{Deserialize, Serialize};
-    
+
     #[derive(Debug, Clone, Serialize, Deserialize)]
     pub struct PatchResult {
         pub success: bool,
@@ -453,16 +469,16 @@ mod patch_engine {
         pub files_modified: Vec<String>,
         pub message: String,
     }
-    
+
     pub struct PatchEngine {
         ast_parser: AstParser,
     }
-    
+
     impl PatchEngine {
         pub fn new(ast_parser: AstParser) -> Self {
             Self { ast_parser }
         }
-        
+
         pub async fn apply_patch(
             &mut self,
             patch_spec: &PatchSpec,
@@ -486,7 +502,7 @@ mod verification {
     use serde::{Deserialize, Serialize};
     use std::process::Command;
     use std::time::Instant;
-    
+
     #[derive(Debug, Clone, Serialize, Deserialize)]
     pub struct VerificationResult {
         pub success: bool,
@@ -495,33 +511,31 @@ mod verification {
         pub stderr: String,
         pub duration_ms: u64,
     }
-    
+
     pub struct VerificationGate;
-    
+
     impl VerificationGate {
         pub fn new() -> Self {
             Self
         }
-        
+
         pub async fn run_verification(
             &self,
             command: &str,
             timeout_ms: u64,
         ) -> Result<VerificationResult> {
             let start_time = Instant::now();
-            
+
             // Parse command and arguments
             let parts: Vec<&str> = command.split_whitespace().collect();
             if parts.is_empty() {
                 return Err(anyhow::anyhow!("Empty verification command"));
             }
-            
-            let output = Command::new(parts[0])
-                .args(&parts[1..])
-                .output()?;
-            
+
+            let output = Command::new(parts[0]).args(&parts[1..]).output()?;
+
             let duration = start_time.elapsed();
-            
+
             Ok(VerificationResult {
                 success: output.status.success(),
                 exit_code: output.status.code().unwrap_or(-1),
@@ -536,17 +550,17 @@ mod verification {
 #[cfg(test)]
 mod tests {
     use super::*;
-    
+
     #[test]
     fn test_inline_patch_parsing() {
         let result = parse_inline_patch("replace:old_code:new_code");
         assert!(result.is_ok());
-        
+
         let plan = result.unwrap();
         assert_eq!(plan.patches.len(), 1);
         assert_eq!(plan.patches[0].id, "inline_patch");
     }
-    
+
     #[test]
     fn test_invalid_inline_patch() {
         let result = parse_inline_patch("invalid_format");

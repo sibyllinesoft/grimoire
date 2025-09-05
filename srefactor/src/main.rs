@@ -56,8 +56,7 @@ async fn main() {
             tracing::Level::INFO
         })
         .finish();
-    tracing::subscriber::set_global_default(subscriber)
-        .expect("Failed to set tracing subscriber");
+    tracing::subscriber::set_global_default(subscriber).expect("Failed to set tracing subscriber");
 
     match perform_refactoring(args).await {
         Ok(()) => std::process::exit(exit_codes::SUCCESS),

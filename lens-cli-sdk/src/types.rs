@@ -12,6 +12,12 @@ pub struct Timing {
     pub breakdown: HashMap<String, u64>,
 }
 
+impl Default for Timing {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Timing {
     pub fn new() -> Self {
         Self {
@@ -29,20 +35,17 @@ impl Timing {
 /// Search mode enumeration
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
+#[derive(Default)]
 pub enum SearchMode {
     /// Lexical/token-based search
     Lex,
     /// Structural/AST-based search  
     Struct,
     /// Hybrid mode combining both approaches
+    #[default]
     Hybrid,
 }
 
-impl Default for SearchMode {
-    fn default() -> Self {
-        SearchMode::Hybrid
-    }
-}
 
 /// Search request to Lens API (matching TypeScript schema)
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -80,7 +83,7 @@ pub struct LegacySearchRequest {
 }
 
 fn default_k() -> u32 {
-    10  // Match Lens API default
+    10 // Match Lens API default
 }
 
 /// Structural search request to Lens API
@@ -517,7 +520,7 @@ pub struct SearchResult {
     pub path: String,
     /// Line number (1-based)
     pub line: u32,
-    /// Column number (1-based) 
+    /// Column number (1-based)
     pub column: u32,
     /// Matching text snippet
     pub snippet: String,
@@ -572,4 +575,3 @@ pub struct LegacySearchResponse {
     pub total_count: u32,
     pub timed_out: bool,
 }
-

@@ -5,7 +5,7 @@
 
 use anyhow::Result;
 use clap::Parser;
-use lens_cli_sdk::{exit_codes, CommonArgs, JsonlOutput, LensClient, ContextRequest};
+use lens_cli_sdk::{exit_codes, CommonArgs, ContextRequest, JsonlOutput, LensClient};
 use serde::{Deserialize, Serialize};
 use tracing::{error, info, warn};
 
@@ -66,8 +66,7 @@ async fn main() {
             tracing::Level::INFO
         })
         .finish();
-    tracing::subscriber::set_global_default(subscriber)
-        .expect("Failed to set tracing subscriber");
+    tracing::subscriber::set_global_default(subscriber).expect("Failed to set tracing subscriber");
 
     match answer_question(args).await {
         Ok(()) => std::process::exit(exit_codes::SUCCESS),
@@ -85,7 +84,7 @@ async fn answer_question(args: Args) -> Result<()> {
 
     // Collect all references
     let mut all_refs = args.refs.clone();
-    
+
     if let Some(context_file) = &args.context_file {
         let content = tokio::fs::read_to_string(context_file).await?;
         for line in content.lines() {
@@ -108,20 +107,25 @@ async fn answer_question(args: Args) -> Result<()> {
     };
 
     let context_response = client.context(&context_req).await?;
-    info!("Built context pack with {} tokens", context_response.token_usage.used);
+    info!(
+        "Built context pack with {} tokens",
+        context_response.token_usage.used
+    );
 
     // Generate answer (this would typically use an LLM)
-    let combined_content = context_response.contexts
+    let combined_content = context_response
+        .contexts
         .iter()
         .map(|ctx| ctx.content.clone())
         .collect::<Vec<String>>()
         .join("\n\n");
-    
-    let refs_included: Vec<String> = context_response.contexts
+
+    let refs_included: Vec<String> = context_response
+        .contexts
         .iter()
         .map(|ctx| ctx.reference.clone())
         .collect();
-    
+
     let answer = generate_answer(&args.question, &combined_content, &refs_included, &args)?;
 
     // Check agreement in strict mode
@@ -130,7 +134,9 @@ async fn answer_question(args: Args) -> Result<()> {
             if agreement < 0.8 {
                 warn!("Low agreement score ({:.2}) in strict mode", agreement);
                 if args.common.strict {
-                    return Err(anyhow::anyhow!("Strict mode: insufficient agreement between sources"));
+                    return Err(anyhow::anyhow!(
+                        "Strict mode: insufficient agreement between sources"
+                    ));
                 }
             }
         }
@@ -138,9 +144,11 @@ async fn answer_question(args: Args) -> Result<()> {
 
     // Check confidence threshold
     if answer.confidence < args.min_confidence {
-        warn!("Answer confidence ({:.2}) below threshold ({:.2})", 
-              answer.confidence, args.min_confidence);
-        
+        warn!(
+            "Answer confidence ({:.2}) below threshold ({:.2})",
+            answer.confidence, args.min_confidence
+        );
+
         if args.common.strict {
             return Err(anyhow::anyhow!("Strict mode: answer confidence too low"));
         }
@@ -152,24 +160,17 @@ async fn answer_question(args: Args) -> Result<()> {
     Ok(())
 }
 
-fn generate_answer(
-    question: &str,
-    context: &str,
-    refs: &[String],
-    args: &Args,
-) -> Result<Answer> {
+fn generate_answer(question: &str, context: &str, refs: &[String], args: &Args) -> Result<Answer> {
     // This is a placeholder implementation
     // Real implementation would use an extractive QA model
-    
-    let citations = vec![
-        Citation {
-            r#ref: refs.get(0).unwrap_or(&"unknown".to_string()).clone(),
-            span_start: 0,
-            span_end: 50,
-            supporting_text: "Supporting evidence from the context".to_string(),
-            relevance_score: 0.9,
-        }
-    ];
+
+    let citations = vec![Citation {
+        r#ref: refs.first().unwrap_or(&"unknown".to_string()).clone(),
+        span_start: 0,
+        span_end: 50,
+        supporting_text: "Supporting evidence from the context".to_string(),
+        relevance_score: 0.9,
+    }];
 
     // Calculate agreement score if multiple sources
     let agreement_score = if refs.len() > 1 && args.require_agreement {
@@ -211,12 +212,7 @@ mod tests {
             min_confidence: 0.7,
         };
 
-        let result = generate_answer(
-            &args.question,
-            "Test context",
-            &args.refs,
-            &args,
-        );
+        let result = generate_answer(&args.question, "Test context", &args.refs, &args);
 
         assert!(result.is_ok());
         let answer = result.unwrap();

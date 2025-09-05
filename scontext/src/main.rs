@@ -60,8 +60,7 @@ async fn main() {
             tracing::Level::INFO
         })
         .finish();
-    tracing::subscriber::set_global_default(subscriber)
-        .expect("Failed to set tracing subscriber");
+    tracing::subscriber::set_global_default(subscriber).expect("Failed to set tracing subscriber");
 
     // Run context pack building
     match build_context_pack(args).await {
@@ -78,7 +77,11 @@ async fn build_context_pack(args: Args) -> Result<()> {
     let start_time = Instant::now();
 
     // Set up budget enforcement
-    let budget = Budget::new(args.common.budget_ms, args.common.budget_mb, args.common.budget_ms);
+    let budget = Budget::new(
+        args.common.budget_ms,
+        args.common.budget_mb,
+        args.common.budget_ms,
+    );
     let budget_enforcer = BudgetEnforcer::new(budget);
 
     // Create Lens client
@@ -99,7 +102,9 @@ async fn build_context_pack(args: Args) -> Result<()> {
     }
 
     if all_refs.is_empty() {
-        return Err(anyhow::anyhow!("No references provided. Use --ref or --refs-file"));
+        return Err(anyhow::anyhow!(
+            "No references provided. Use --ref or --refs-file"
+        ));
     }
 
     info!("Building context pack from {} references", all_refs.len());
@@ -185,12 +190,13 @@ async fn build_context_pack(args: Args) -> Result<()> {
     }
 
     // Output the combined context pack
-    let combined_content = context_response.contexts
+    let combined_content = context_response
+        .contexts
         .iter()
         .map(|ctx| ctx.content.clone())
         .collect::<Vec<String>>()
         .join("\n\n---\n\n");
-    
+
     let pack_output = serde_json::json!({
         "type": "context_pack",
         "content": combined_content,
@@ -217,10 +223,12 @@ async fn build_context_pack(args: Args) -> Result<()> {
         output.write_line(&stats)?;
     }
 
-    debug!("Context pack built successfully in {}ms", start_time.elapsed().as_millis());
+    debug!(
+        "Context pack built successfully in {}ms",
+        start_time.elapsed().as_millis()
+    );
     Ok(())
 }
-
 
 #[cfg(test)]
 mod tests {
@@ -262,7 +270,7 @@ mod tests {
     fn test_ref_parsing() {
         let ref_str = "lens://abc123/src/main.rs@def456#B10:20";
         let lens_ref = LensRef::parse(ref_str).unwrap();
-        
+
         assert_eq!(lens_ref.line_count(), 11);
         assert!(lens_ref.is_valid());
     }

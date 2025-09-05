@@ -100,8 +100,7 @@ async fn main() {
             tracing::Level::INFO
         })
         .finish();
-    tracing::subscriber::set_global_default(subscriber)
-        .expect("Failed to set tracing subscriber");
+    tracing::subscriber::set_global_default(subscriber).expect("Failed to set tracing subscriber");
 
     // Run graph query
     match execute_graph_query(args).await {
@@ -117,8 +116,12 @@ async fn main() {
 async fn execute_graph_query(args: Args) -> Result<()> {
     let start_time = Instant::now();
 
-    // Set up budget enforcement  
-    let budget = Budget::new(args.common.budget_ms, args.common.budget_mb, args.common.budget_ms);
+    // Set up budget enforcement
+    let budget = Budget::new(
+        args.common.budget_ms,
+        args.common.budget_mb,
+        args.common.budget_ms,
+    );
     let budget_enforcer = BudgetEnforcer::new(budget);
 
     // Create Lens client
@@ -147,7 +150,12 @@ async fn execute_graph_query(args: Args) -> Result<()> {
         "json" => OutputFormat::Json,
         "dot" => OutputFormat::Dot,
         "text" => OutputFormat::Text,
-        _ => return Err(anyhow::anyhow!("Invalid output format: {}", args.output_format)),
+        _ => {
+            return Err(anyhow::anyhow!(
+                "Invalid output format: {}",
+                args.output_format
+            ))
+        }
     };
 
     // Execute the graph query
@@ -214,10 +222,18 @@ async fn query_dependencies(
 
     // Add dependency nodes and edges
     for hit in &xref_response.definitions {
-        let hit_ref = hit.reference.clone().unwrap_or_else(|| format!("{}:{}", hit.file, hit.line));
+        let hit_ref = hit
+            .reference
+            .clone()
+            .unwrap_or_else(|| format!("{}:{}", hit.file, hit.line));
         if should_include_in_scope(&hit_ref, &args.scope) {
-            let symbol_name = hit.symbol_name.clone().unwrap_or_else(|| "unknown".to_string());
-            let symbol_kind = hit.symbol_kind.as_ref()
+            let symbol_name = hit
+                .symbol_name
+                .clone()
+                .unwrap_or_else(|| "unknown".to_string());
+            let symbol_kind = hit
+                .symbol_kind
+                .as_ref()
                 .map(|sk| format!("{:?}", sk).to_lowercase())
                 .unwrap_or_else(|| "unknown".to_string());
 
@@ -284,10 +300,18 @@ async fn query_reverse_dependencies(
 
     // Add dependent nodes and edges
     for hit in &xref_response.references {
-        let hit_ref = hit.reference.clone().unwrap_or_else(|| format!("{}:{}", hit.file, hit.line));
+        let hit_ref = hit
+            .reference
+            .clone()
+            .unwrap_or_else(|| format!("{}:{}", hit.file, hit.line));
         if should_include_in_scope(&hit_ref, &args.scope) {
-            let symbol_name = hit.symbol_name.clone().unwrap_or_else(|| "unknown".to_string());
-            let symbol_kind = hit.symbol_kind.as_ref()
+            let symbol_name = hit
+                .symbol_name
+                .clone()
+                .unwrap_or_else(|| "unknown".to_string());
+            let symbol_kind = hit
+                .symbol_kind
+                .as_ref()
                 .map(|sk| format!("{:?}", sk).to_lowercase())
                 .unwrap_or_else(|| "unknown".to_string());
 
@@ -321,12 +345,12 @@ async fn query_calls(
     // Similar to deps but filtered for call relationships
     let mut graph = query_dependencies(client, args, budget_enforcer).await?;
     graph.query_info.query_type = "calls".to_string();
-    
+
     // Filter edges to only call relationships
-    graph.edges.retain(|edge| {
-        edge.label.as_ref().map_or(false, |label| label == "call")
-    });
-    
+    graph
+        .edges
+        .retain(|edge| edge.label.as_ref().is_some_and(|label| label == "call"));
+
     Ok(graph)
 }
 
@@ -338,12 +362,12 @@ async fn query_callers(
     // Similar to rdeps but filtered for call relationships
     let mut graph = query_reverse_dependencies(client, args, budget_enforcer).await?;
     graph.query_info.query_type = "callers".to_string();
-    
+
     // Filter edges to only call relationships
-    graph.edges.retain(|edge| {
-        edge.label.as_ref().map_or(false, |label| label == "call")
-    });
-    
+    graph
+        .edges
+        .retain(|edge| edge.label.as_ref().is_some_and(|label| label == "call"));
+
     Ok(graph)
 }
 
@@ -379,21 +403,32 @@ async fn query_path(
     let mut all_nodes: HashMap<String, lens_cli_sdk::SpiSearchHit> = HashMap::new();
 
     // Process all hits from both responses
-    let all_hits = source_response.definitions.iter()
+    let all_hits = source_response
+        .definitions
+        .iter()
         .chain(source_response.references.iter())
         .chain(target_response.definitions.iter())
         .chain(target_response.references.iter());
 
     for hit in all_hits {
-        let symbol_name = hit.symbol_name.clone().unwrap_or_else(|| "unknown".to_string());
+        let symbol_name = hit
+            .symbol_name
+            .clone()
+            .unwrap_or_else(|| "unknown".to_string());
         all_nodes.insert(symbol_name.clone(), hit.clone());
         adjacency.entry(symbol_name.clone()).or_default();
     }
 
     // Add edges based on relationships (simplified)
     for hit in &all_nodes.values().cloned().collect::<Vec<_>>() {
-        let symbol_name = hit.symbol_name.clone().unwrap_or_else(|| "unknown".to_string());
-        adjacency.entry(args.source.clone()).or_default().push(symbol_name);
+        let symbol_name = hit
+            .symbol_name
+            .clone()
+            .unwrap_or_else(|| "unknown".to_string());
+        adjacency
+            .entry(args.source.clone())
+            .or_default()
+            .push(symbol_name);
     }
 
     // Find shortest path using BFS
@@ -418,11 +453,12 @@ async fn query_path(
         graph.nodes.push(GraphNode {
             id: symbol.clone(),
             label: symbol.clone(),
-            node_type: node_info.map_or("unknown".to_string(), |n| 
-                n.symbol_kind.as_ref()
+            node_type: node_info.map_or("unknown".to_string(), |n| {
+                n.symbol_kind
+                    .as_ref()
                     .map(|sk| format!("{:?}", sk).to_lowercase())
                     .unwrap_or_else(|| "unknown".to_string())
-            ),
+            }),
             r#ref: node_info.and_then(|n| n.reference.clone()),
             weight: if args.weighted {
                 node_info.map(|n| n.score)
@@ -464,14 +500,14 @@ fn find_shortest_path(
             // Reconstruct path
             let mut path = Vec::new();
             let mut node = target.to_string();
-            
+
             while let Some(p) = parent.get(&node) {
                 path.push(node.clone());
                 node = p.clone();
             }
             path.push(source.to_string());
             path.reverse();
-            
+
             return Ok(path);
         }
 
@@ -486,7 +522,11 @@ fn find_shortest_path(
         }
     }
 
-    Err(anyhow::anyhow!("No path found from {} to {}", source, target))
+    Err(anyhow::anyhow!(
+        "No path found from {} to {}",
+        source,
+        target
+    ))
 }
 
 fn should_include_in_scope(ref_str: &str, scope: &Option<String>) -> bool {
@@ -524,19 +564,22 @@ fn output_dot_format(graph: &CodeGraph) -> Result<()> {
     println!("digraph CodeGraph {{");
     println!("  rankdir=LR;");
     println!("  node [shape=box];");
-    
+
     // Output nodes
     for node in &graph.nodes {
         let label = node.label.replace('"', "\\\"");
         println!("  \"{}\" [label=\"{}\"];", node.id, label);
     }
-    
+
     // Output edges
     for edge in &graph.edges {
         let label = edge.label.as_deref().unwrap_or("");
-        println!("  \"{}\" -> \"{}\" [label=\"{}\"];", edge.from, edge.to, label);
+        println!(
+            "  \"{}\" -> \"{}\" [label=\"{}\"];",
+            edge.from, edge.to, label
+        );
     }
-    
+
     println!("}}");
     Ok(())
 }
@@ -551,37 +594,37 @@ fn output_text_format(graph: &CodeGraph, show_stats: bool) -> Result<()> {
     }
     println!("Depth: {}", graph.query_info.depth);
     println!();
-    
+
     println!("Nodes ({}):", graph.nodes.len());
     for node in &graph.nodes {
         println!("  - {} ({})", node.label, node.node_type);
     }
     println!();
-    
+
     println!("Edges ({}):", graph.edges.len());
     for edge in &graph.edges {
         let label = edge.label.as_deref().unwrap_or("");
         println!("  {} -> {} ({})", edge.from, edge.to, label);
     }
-    
+
     if show_stats {
         println!();
         println!("Statistics:");
         println!("  Total nodes: {}", graph.nodes.len());
         println!("  Total edges: {}", graph.edges.len());
-        
-        let node_types: std::collections::HashMap<String, usize> = 
+
+        let node_types: std::collections::HashMap<String, usize> =
             graph.nodes.iter().fold(HashMap::new(), |mut acc, node| {
                 *acc.entry(node.node_type.clone()).or_insert(0) += 1;
                 acc
             });
-        
+
         println!("  Node types:");
         for (node_type, count) in node_types {
             println!("    {}: {}", node_type, count);
         }
     }
-    
+
     Ok(())
 }
 
@@ -594,15 +637,21 @@ mod tests {
         let mut adjacency = HashMap::new();
         adjacency.insert("A".to_string(), vec!["B".to_string()]);
         adjacency.insert("B".to_string(), vec!["C".to_string()]);
-        
+
         let path = find_shortest_path(&adjacency, "A", "C").unwrap();
         assert_eq!(path, vec!["A", "B", "C"]);
     }
 
     #[test]
     fn test_scope_filtering() {
-        assert!(should_include_in_scope("src/main.rs", &Some("src".to_string())));
-        assert!(!should_include_in_scope("tests/mod.rs", &Some("src".to_string())));
+        assert!(should_include_in_scope(
+            "src/main.rs",
+            &Some("src".to_string())
+        ));
+        assert!(!should_include_in_scope(
+            "tests/mod.rs",
+            &Some("src".to_string())
+        ));
         assert!(should_include_in_scope("any/path", &None));
     }
 }
