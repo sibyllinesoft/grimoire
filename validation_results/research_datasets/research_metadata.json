@@ -1,0 +1,123 @@
+{
+  "dataset_info": {
+    "title": "Grimoire Tools Comprehensive Validation Dataset",
+    "description": "Performance, failure analysis, and interface compatibility data for Grimoire semantic code search tools",
+    "version": "1.0",
+    "created_date": "2025-09-06T10:25:08.493100",
+    "total_test_executions": 710,
+    "unique_tools_tested": 14,
+    "test_datasets": 5,
+    "query_patterns": 11
+  },
+  "data_schema": {
+    "performance_dataset": {
+      "file": "performance_research_dataset.csv",
+      "rows": 710,
+      "columns": [
+        "tool_name",
+        "query_id",
+        "dataset_name",
+        "type",
+        "language",
+        "execution_time_ms",
+        "log_execution_time",
+        "matches_found",
+        "accuracy_score",
+        "exit_code",
+        "execution_success",
+        "complexity",
+        "size_bytes",
+        "line_count",
+        "is_grimoire_tool",
+        "query_complexity_category",
+        "dataset_size_category",
+        "matches_per_ms"
+      ],
+      "primary_key": [
+        "tool_name",
+        "query_id",
+        "dataset_name"
+      ],
+      "target_variables": [
+        "execution_success",
+        "execution_time_ms",
+        "accuracy_score"
+      ]
+    },
+    "failure_dataset": {
+      "file": "failure_patterns_ml_dataset.csv",
+      "rows": 538,
+      "description": "Machine learning ready failure pattern recognition dataset"
+    }
+  },
+  "statistical_summary": {
+    "key_findings": [
+      "Total test executions: 710",
+      "Overall success rate: 27.0%",
+      "Grimoire tools success rate: 20.0%",
+      "Baseline tools success rate: 51.2%",
+      "Median execution time: 3.54ms"
+    ],
+    "statistical_tests": {
+      "grimoire_median_ms": 3.5190582275390625,
+      "baseline_median_ms": 4.009246826171875,
+      "mannwhitney_statistic": 39956.0,
+      "p_value": 0.07659226230436943,
+      "significant_difference": "False"
+    },
+    "confidence_level": 0.95
+  },
+  "experimental_setup": {
+    "test_queries": 11,
+    "query_types": [
+      "semantic",
+      "regex",
+      "literal"
+    ],
+    "programming_languages": [
+      "log",
+      "python",
+      "typescript",
+      "go",
+      "rust"
+    ],
+    "baseline_tools": [
+      "ripgrep",
+      "ag",
+      "grep",
+      "find"
+    ],
+    "grimoire_tools": [
+      "scontext",
+      "sdiffx",
+      "spatch",
+      "sdoc",
+      "sqa",
+      "sgraph",
+      "srefactor",
+      "simpact",
+      "shealth",
+      "sripgrep"
+    ]
+  },
+  "reproducibility": {
+    "environment": "Ubuntu Linux x86_64",
+    "validation_framework": "Python-based comprehensive testing suite",
+    "random_seed": "Fixed seeds used where applicable",
+    "data_collection_date": "2025-09-06T10:20:30.327565"
+  },
+  "usage_notes": {
+    "ml_applications": [
+      "Tool performance prediction",
+      "Failure pattern classification",
+      "Interface compatibility analysis",
+      "Query complexity impact modeling"
+    ],
+    "research_applications": [
+      "Code search tool evaluation",
+      "Software engineering tool analysis",
+      "Performance benchmarking research",
+      "Human-AI interaction studies"
+    ]
+  }
+}

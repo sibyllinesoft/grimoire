@@ -1,0 +1,25 @@
+{
+  "tool_name": [
+    "ag",
+    "find",
+    "grep",
+    "rg",
+    "scontext",
+    "sdoc",
+    "sgraph",
+    "shealth",
+    "simpact",
+    "spatch",
+    "sqa",
+    "sripgrep"
+  ],
+  "failure_category": [
+    "interface_mismatch",
+    "low_accuracy",
+    "unknown"
+  ],
+  "tool_interface_type": [
+    "spi_service",
+    "unknown"
+  ]
+}

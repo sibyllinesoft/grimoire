@@ -1,0 +1,322 @@
+{
+  "sripgrep_vs_rg": {
+    "grimoire_tool": "sripgrep",
+    "baseline_tool": "rg",
+    "performance_ratio": 2.178299492385787,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": false,
+    "grimoire_more_accurate": false
+  },
+  "sripgrep_vs_ag": {
+    "grimoire_tool": "sripgrep",
+    "baseline_tool": "ag",
+    "performance_ratio": 1.0168336871205015,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": false,
+    "grimoire_more_accurate": false
+  },
+  "sripgrep_vs_grep": {
+    "grimoire_tool": "sripgrep",
+    "baseline_tool": "grep",
+    "performance_ratio": 1.2758129451842675,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": false,
+    "grimoire_more_accurate": false
+  },
+  "sripgrep_vs_find": {
+    "grimoire_tool": "sripgrep",
+    "baseline_tool": "find",
+    "performance_ratio": 0.3144540791402052,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "scontext_vs_rg": {
+    "grimoire_tool": "scontext",
+    "baseline_tool": "rg",
+    "performance_ratio": 1.6500634517766497,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": false,
+    "grimoire_more_accurate": false
+  },
+  "scontext_vs_ag": {
+    "grimoire_tool": "scontext",
+    "baseline_tool": "ag",
+    "performance_ratio": 0.7702522584785506,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "scontext_vs_grep": {
+    "grimoire_tool": "scontext",
+    "baseline_tool": "grep",
+    "performance_ratio": 0.9664292350572933,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "scontext_vs_find": {
+    "grimoire_tool": "scontext",
+    "baseline_tool": "find",
+    "performance_ratio": 0.23819919394235467,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "spatch_vs_rg": {
+    "grimoire_tool": "spatch",
+    "baseline_tool": "rg",
+    "performance_ratio": 1.3370346869712353,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": false,
+    "grimoire_more_accurate": false
+  },
+  "spatch_vs_ag": {
+    "grimoire_tool": "spatch",
+    "baseline_tool": "ag",
+    "performance_ratio": 0.6241299303944315,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "spatch_vs_grep": {
+    "grimoire_tool": "spatch",
+    "baseline_tool": "grep",
+    "performance_ratio": 0.7830907401672345,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "spatch_vs_find": {
+    "grimoire_tool": "spatch",
+    "baseline_tool": "find",
+    "performance_ratio": 0.1930111138251099,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "simpact_vs_rg": {
+    "grimoire_tool": "simpact",
+    "baseline_tool": "rg",
+    "performance_ratio": 1.4675338409475465,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": false,
+    "grimoire_more_accurate": false
+  },
+  "simpact_vs_ag": {
+    "grimoire_tool": "simpact",
+    "baseline_tool": "ag",
+    "performance_ratio": 0.6850471441970677,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "simpact_vs_grep": {
+    "grimoire_tool": "simpact",
+    "baseline_tool": "grep",
+    "performance_ratio": 0.859523072158563,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "simpact_vs_find": {
+    "grimoire_tool": "simpact",
+    "baseline_tool": "find",
+    "performance_ratio": 0.21184965803615047,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "sgraph_vs_rg": {
+    "grimoire_tool": "sgraph",
+    "baseline_tool": "rg",
+    "performance_ratio": 1.3275169204737733,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": false,
+    "grimoire_more_accurate": false
+  },
+  "sgraph_vs_ag": {
+    "grimoire_tool": "sgraph",
+    "baseline_tool": "ag",
+    "performance_ratio": 0.6196870217702523,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "sgraph_vs_grep": {
+    "grimoire_tool": "sgraph",
+    "baseline_tool": "grep",
+    "performance_ratio": 0.7775162589036854,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "sgraph_vs_find": {
+    "grimoire_tool": "sgraph",
+    "baseline_tool": "find",
+    "performance_ratio": 0.19163715192965314,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "shealth_vs_rg": {
+    "grimoire_tool": "shealth",
+    "baseline_tool": "rg",
+    "performance_ratio": 1.5473773265651438,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": false,
+    "grimoire_more_accurate": false
+  },
+  "shealth_vs_ag": {
+    "grimoire_tool": "shealth",
+    "baseline_tool": "ag",
+    "performance_ratio": 0.722318210988794,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "shealth_vs_grep": {
+    "grimoire_tool": "shealth",
+    "baseline_tool": "grep",
+    "performance_ratio": 0.9062867760916693,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "shealth_vs_find": {
+    "grimoire_tool": "shealth",
+    "baseline_tool": "find",
+    "performance_ratio": 0.22337567171470443,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "sdoc_vs_rg": {
+    "grimoire_tool": "sdoc",
+    "baseline_tool": "rg",
+    "performance_ratio": 1.3732021996615906,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": false,
+    "grimoire_more_accurate": false
+  },
+  "sdoc_vs_ag": {
+    "grimoire_tool": "sdoc",
+    "baseline_tool": "ag",
+    "performance_ratio": 0.6410129831663128,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "sdoc_vs_grep": {
+    "grimoire_tool": "sdoc",
+    "baseline_tool": "grep",
+    "performance_ratio": 0.8042737689687209,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "sdoc_vs_find": {
+    "grimoire_tool": "sdoc",
+    "baseline_tool": "find",
+    "performance_ratio": 0.19823216902784563,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "sdiffx_vs_rg": {
+    "grimoire_tool": "sdiffx",
+    "baseline_tool": "rg",
+    "performance_ratio": 1.5550972927241962,
+    "accuracy_difference": 0.6000000000000001,
+    "grimoire_faster": false,
+    "grimoire_more_accurate": true
+  },
+  "sdiffx_vs_ag": {
+    "grimoire_tool": "sdiffx",
+    "baseline_tool": "ag",
+    "performance_ratio": 0.7259219035395172,
+    "accuracy_difference": 0.6000000000000001,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": true
+  },
+  "sdiffx_vs_grep": {
+    "grimoire_tool": "sdiffx",
+    "baseline_tool": "grep",
+    "performance_ratio": 0.9108082997832146,
+    "accuracy_difference": 0.6000000000000001,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": true
+  },
+  "sdiffx_vs_find": {
+    "grimoire_tool": "sdiffx",
+    "baseline_tool": "find",
+    "performance_ratio": 0.22449010747435272,
+    "accuracy_difference": 0.6000000000000001,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": true
+  },
+  "sqa_vs_rg": {
+    "grimoire_tool": "sqa",
+    "baseline_tool": "rg",
+    "performance_ratio": 1.509412013536379,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": false,
+    "grimoire_more_accurate": false
+  },
+  "sqa_vs_ag": {
+    "grimoire_tool": "sqa",
+    "baseline_tool": "ag",
+    "performance_ratio": 0.7045959421434566,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "sqa_vs_grep": {
+    "grimoire_tool": "sqa",
+    "baseline_tool": "grep",
+    "performance_ratio": 0.884050789718179,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "sqa_vs_find": {
+    "grimoire_tool": "sqa",
+    "baseline_tool": "find",
+    "performance_ratio": 0.21789509037616023,
+    "accuracy_difference": 0.0,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": false
+  },
+  "srefactor_vs_rg": {
+    "grimoire_tool": "srefactor",
+    "baseline_tool": "rg",
+    "performance_ratio": 1.5146996615905246,
+    "accuracy_difference": 0.6000000000000001,
+    "grimoire_faster": false,
+    "grimoire_more_accurate": true
+  },
+  "srefactor_vs_ag": {
+    "grimoire_tool": "srefactor",
+    "baseline_tool": "ag",
+    "performance_ratio": 0.7070642247124451,
+    "accuracy_difference": 0.6000000000000001,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": true
+  },
+  "srefactor_vs_grep": {
+    "grimoire_tool": "srefactor",
+    "baseline_tool": "grep",
+    "performance_ratio": 0.887147723753484,
+    "accuracy_difference": 0.6000000000000001,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": true
+  },
+  "srefactor_vs_find": {
+    "grimoire_tool": "srefactor",
+    "baseline_tool": "find",
+    "performance_ratio": 0.2186584025403029,
+    "accuracy_difference": 0.6000000000000001,
+    "grimoire_faster": true,
+    "grimoire_more_accurate": true
+  }
+}

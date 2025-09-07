@@ -1,0 +1,64 @@
+{
+  "retrieval_task": {
+    "task_id": "rt_python_001",
+    "language": "python",
+    "query": "find function calls with deprecated API usage",
+    "repository": "flask/flask", 
+    "commit_sha": "a1b2c3d4e5f6789",
+    "file_path": "src/flask/app.py",
+    "target_spans": [
+      {
+        "start_line": 245,
+        "end_line": 247,
+        "start_col": 12,
+        "end_col": 35,
+        "content": "self.url_map.add_url_rule(\n    rule, endpoint, view_func\n)",
+        "ast_path": "ClassDef[name='Flask'].FunctionDef[name='add_url_rule'].body[0]",
+        "semantic_context": {
+          "symbol_type": "method_call",
+          "target_object": "self.url_map", 
+          "method_name": "add_url_rule",
+          "deprecation_reason": "replaced_by_route_decorator"
+        }
+      }
+    ],
+    "ground_truth_relevance": 1.0,
+    "labeling_metadata": {
+      "annotator": "expert_python_dev",
+      "validation_method": "ast_boundary_check",
+      "conflict_resolution": "first_commit_tiebreak"
+    }
+  },
+  
+  "patch_task": {
+    "task_id": "pt_typescript_042", 
+    "language": "typescript",
+    "source_file": "src/components/Button.tsx",
+    "target_transformation": {
+      "pattern": "React.FC<Props>",
+      "replacement": "React.FunctionComponent<Props>", 
+      "reason": "deprecated_type_alias_migration"
+    },
+    "expected_outcome": {
+      "before": "const Button: React.FC<ButtonProps> = ({ children, onClick }) => {",
+      "after": "const Button: React.FunctionComponent<ButtonProps> = ({ children, onClick }) => {",
+      "semantic_preservation": true,
+      "type_safety": true
+    },
+    "risk_assessment": {
+      "confidence_score": 0.94,
+      "risk_factors": [
+        {"factor": "pattern_complexity", "weight": 0.2, "value": "low"},
+        {"factor": "ast_depth", "weight": 0.3, "value": 2},
+        {"factor": "context_similarity", "weight": 0.5, "value": 0.97}
+      ],
+      "predicted_success_probability": 0.94
+    },
+    "verification_criteria": {
+      "compile_check": true,
+      "type_equivalence": true, 
+      "semantic_equivalence": true,
+      "test_suite_passes": true
+    }
+  }
+}

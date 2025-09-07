@@ -1,0 +1,74 @@
+{
+  "performance_data_quality": {
+    "total_records": 710,
+    "missing_values": {
+      "tool_name": 0,
+      "query_id": 0,
+      "dataset_name": 0,
+      "type": 0,
+      "language": 0,
+      "execution_time_ms": 0,
+      "log_execution_time": 0,
+      "matches_found": 0,
+      "accuracy_score": 0,
+      "exit_code": 0,
+      "execution_success": 0,
+      "complexity": 0,
+      "size_bytes": 0,
+      "line_count": 0,
+      "is_grimoire_tool": 0,
+      "query_complexity_category": 0,
+      "dataset_size_category": 0,
+      "matches_per_ms": 0
+    },
+    "duplicate_records": "0",
+    "outliers": {
+      "execution_time_outliers": 8,
+      "accuracy_outliers": 0
+    },
+    "data_completeness": 1.0,
+    "value_distributions": {
+      "execution_time_stats": {
+        "count": 710.0,
+        "mean": 9.810403031362615,
+        "std": 61.3241615986634,
+        "min": 2.084970474243164,
+        "25%": 3.223896026611328,
+        "50%": 3.540158271789551,
+        "75%": 4.063069820404053,
+        "max": 1164.2658710479736
+      },
+      "accuracy_stats": {
+        "count": 710.0,
+        "mean": 0.3552112676056339,
+        "std": 0.2711198068406224,
+        "min": 0.1,
+        "25%": 0.2,
+        "50%": 0.3,
+        "75%": 0.3,
+        "max": 0.9
+      }
+    }
+  },
+  "failure_data_quality": {
+    "total_records": 538,
+    "missing_values": {
+      "failure_id": 0,
+      "tool_name": 0,
+      "query_id": 0,
+      "dataset_name": 0,
+      "failure_category": 0,
+      "failure_type": 0,
+      "error_message": 93,
+      "root_cause": 0,
+      "tool_requires_spi": 0,
+      "tool_interface_type": 0,
+      "tool_status": 0
+    },
+    "category_distribution": {
+      "interface_mismatch": 440,
+      "unknown": 78,
+      "low_accuracy": 20
+    }
+  }
+}

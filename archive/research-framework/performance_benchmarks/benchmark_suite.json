@@ -1,0 +1,194 @@
+{
+  "total_benchmarks": 38620,
+  "tools_tested": [
+    "grimoire",
+    "tree-sitter",
+    "comby",
+    "ripgrep"
+  ],
+  "languages_tested": [
+    "javascript",
+    "go",
+    "rust",
+    "python",
+    "typescript"
+  ],
+  "latency_distributions": {
+    "grimoire": {
+      "p50": 261.7325782775879,
+      "p95": 4389.094161987303,
+      "p99": 6523.120813369751,
+      "mean": 909.0076198944488,
+      "std_dev": 1474.8224143632392,
+      "min_value": 50.99844932556152,
+      "max_value": 15537.587642669678,
+      "sample_size": 9625
+    },
+    "comby": {
+      "p50": 523.252010345459,
+      "p95": 8809.457397460934,
+      "p99": 12632.447576522834,
+      "mean": 1814.8645367664485,
+      "std_dev": 2947.06964863156,
+      "min_value": 101.63426399230957,
+      "max_value": 29508.129119873047,
+      "sample_size": 9625
+    },
+    "tree-sitter": {
+      "p50": 421.14830017089844,
+      "p95": 7000.809955596918,
+      "p99": 10654.57214355469,
+      "mean": 1458.3199964736343,
+      "std_dev": 2395.2938739029796,
+      "min_value": 81.41827583312988,
+      "max_value": 36664.137840270996,
+      "sample_size": 9625
+    },
+    "ripgrep": {
+      "p50": 104.49957847595215,
+      "p95": 1742.0488357543945,
+      "p99": 2666.1788654327434,
+      "mean": 364.67386757243764,
+      "std_dev": 600.0070510125096,
+      "min_value": 20.39504051208496,
+      "max_value": 9228.149890899658,
+      "sample_size": 9625
+    }
+  },
+  "throughput_metrics": {
+    "grimoire": {
+      "peak_qps": 673.4482084179485,
+      "sustained_qps": 209.37931213532647,
+      "queries_per_second_by_load": {
+        "load_1": 6.726198157230797,
+        "load_5": 33.91364667290369,
+        "load_10": 68.01540358711853,
+        "load_25": 169.37403162957392,
+        "load_50": 333.3055908245019,
+        "load_100": 650.9366739845515
+      },
+      "scalability_factor": 105.4997933683257
+    },
+    "comby": {
+      "peak_qps": 340.52759034421564,
+      "sustained_qps": 105.4816524426017,
+      "queries_per_second_by_load": {
+        "load_1": 3.3478036314407067,
+        "load_5": 16.939812609000743,
+        "load_10": 33.938833204945055,
+        "load_25": 83.92497642907566,
+        "load_50": 168.5558495772369,
+        "load_100": 335.25228825232745
+      },
+      "scalability_factor": 108.9143876913584
+    },
+    "tree-sitter": {
+      "peak_qps": 427.50342028050176,
+      "sustained_qps": 132.05393632666093,
+      "queries_per_second_by_load": {
+        "load_1": 4.2315763526386565,
+        "load_5": 21.149870851270833,
+        "load_10": 42.096801460870886,
+        "load_25": 105.62210902381024,
+        "load_50": 210.04100902367568,
+        "load_100": 419.144638757461
+      },
+      "scalability_factor": 107.85802944678622
+    },
+    "ripgrep": {
+      "peak_qps": 909.0549372032045,
+      "sustained_qps": 380.1906508003834,
+      "queries_per_second_by_load": {
+        "load_1": 16.732577084176718,
+        "load_5": 82.83958078895603,
+        "load_10": 165.85693790585057,
+        "load_25": 411.99114528079696,
+        "load_50": 775.3272753778508,
+        "load_100": 848.2425310993087
+      },
+      "scalability_factor": 58.30695400133949
+    }
+  },
+  "resource_utilization": {
+    "grimoire": {
+      "peak_memory_mb": 211.22265625,
+      "avg_memory_mb": 211.22265625,
+      "peak_cpu_percent": 1.8,
+      "avg_cpu_percent": 0.0536,
+      "memory_growth_rate": 0.0,
+      "cpu_efficiency": 31.95197554942688
+    },
+    "comby": {
+      "peak_memory_mb": 211.22265625,
+      "avg_memory_mb": 211.22265625,
+      "peak_cpu_percent": 1.0,
+      "avg_cpu_percent": 0.0296,
+      "memory_growth_rate": 0.0,
+      "cpu_efficiency": 30.937952843172614
+    },
+    "tree-sitter": {
+      "peak_memory_mb": 211.22265625,
+      "avg_memory_mb": 211.22265625,
+      "peak_cpu_percent": 1.2,
+      "avg_cpu_percent": 0.0372,
+      "memory_growth_rate": 0.0,
+      "cpu_efficiency": 29.552673427257304
+    },
+    "ripgrep": {
+      "peak_memory_mb": 211.22265625,
+      "avg_memory_mb": 211.22265625,
+      "peak_cpu_percent": 4.7,
+      "avg_cpu_percent": 0.1548,
+      "memory_growth_rate": 0.0,
+      "cpu_efficiency": 27.59303733707779
+    }
+  },
+  "scalability_analysis": {
+    "grimoire": {
+      "avg_scalability_factor": 0.05210906726380397,
+      "scalability_consistency": 0.9685495017700995,
+      "scales_better_than_linear": false
+    },
+    "comby": {
+      "avg_scalability_factor": 0.026628210187880502,
+      "scalability_consistency": 0.9831769703681507,
+      "scales_better_than_linear": false
+    },
+    "tree-sitter": {
+      "avg_scalability_factor": 0.0323316563145932,
+      "scalability_consistency": 0.9801478369155029,
+      "scales_better_than_linear": false
+    },
+    "ripgrep": {
+      "avg_scalability_factor": 0.13258433490400615,
+      "scalability_consistency": 0.9157814362956762,
+      "scales_better_than_linear": false
+    }
+  },
+  "performance_comparison": {
+    "grimoire": {
+      "latency_score": 0.00022783744506115085,
+      "throughput_score": 673.4482084179485,
+      "efficiency_score": 31.95197554942688,
+      "scalability_score": 0.05210906726380397
+    },
+    "comby": {
+      "latency_score": 0.0001135143692604973,
+      "throughput_score": 340.52759034421564,
+      "efficiency_score": 30.937952843172614,
+      "scalability_score": 0.026628210187880502
+    },
+    "tree-sitter": {
+      "latency_score": 0.0001428406150634803,
+      "throughput_score": 427.50342028050176,
+      "efficiency_score": 29.552673427257304,
+      "scalability_score": 0.0323316563145932
+    },
+    "ripgrep": {
+      "latency_score": 0.0005740367201399092,
+      "throughput_score": 909.0549372032045,
+      "efficiency_score": 27.59303733707779,
+      "scalability_score": 0.13258433490400615
+    }
+  }
+}

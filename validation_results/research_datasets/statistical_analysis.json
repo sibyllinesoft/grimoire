@@ -1,0 +1,151 @@
+{
+  "performance_comparison": {
+    "grimoire_median_ms": 3.5190582275390625,
+    "baseline_median_ms": 4.009246826171875,
+    "mannwhitney_statistic": 39956.0,
+    "p_value": 0.07659226230436943,
+    "significant_difference": "False"
+  },
+  "success_rates": {
+    "by_tool": {
+      "mean": {
+        "ag": 0.35,
+        "find": 1.0,
+        "grep": 0.35,
+        "rg": 0.35,
+        "scontext": 0.0,
+        "sdiffx": 1.0,
+        "sdoc": 0.0,
+        "sgraph": 0.0,
+        "shealth": 0.0,
+        "simpact": 0.0,
+        "spatch": 0.0,
+        "sqa": 0.0,
+        "srefactor": 1.0,
+        "sripgrep": 0.0
+      },
+      "count": {
+        "ag": 40,
+        "find": 40,
+        "grep": 40,
+        "rg": 40,
+        "scontext": 55,
+        "sdiffx": 55,
+        "sdoc": 55,
+        "sgraph": 55,
+        "shealth": 55,
+        "simpact": 55,
+        "spatch": 55,
+        "sqa": 55,
+        "srefactor": 55,
+        "sripgrep": 55
+      }
+    },
+    "grimoire_avg_success": 0.2,
+    "baseline_avg_success": 0.5125
+  },
+  "complexity_impact": {
+    "('execution_time_ms', 'mean')": {
+      "low": 19.012314081192017,
+      "medium": 3.853120974131993,
+      "high": 3.7537622451782227
+    },
+    "('execution_time_ms', 'median')": {
+      "low": 3.6782026290893555,
+      "medium": 3.475189208984375,
+      "high": 3.524661064147949
+    },
+    "('execution_time_ms', 'std')": {
+      "low": 97.01816809153397,
+      "medium": 1.63239742670151,
+      "high": 1.4573504453922672
+    },
+    "('execution_success', 'mean')": {
+      "low": 0.3107142857142857,
+      "medium": 0.26785714285714285,
+      "high": 0.2
+    },
+    "('accuracy_score', 'mean')": {
+      "low": 0.3435714285714286,
+      "medium": 0.41785714285714287,
+      "high": 0.26
+    }
+  },
+  "dataset_size_impact": {
+    "('execution_time_ms', 'mean')": {
+      "small": NaN,
+      "medium": 11.28132704278113,
+      "large": 3.9267069856885453
+    },
+    "('execution_time_ms', 'median')": {
+      "small": NaN,
+      "medium": 3.5375356674194336,
+      "large": 3.566265106201172
+    },
+    "('execution_time_ms', 'std')": {
+      "small": NaN,
+      "medium": 68.4903427832481,
+      "large": 1.6895983772606704
+    },
+    "('execution_success', 'mean')": {
+      "small": NaN,
+      "medium": 0.2852112676056338,
+      "large": 0.2112676056338028
+    },
+    "('matches_found', 'mean')": {
+      "small": NaN,
+      "medium": 0.22887323943661972,
+      "large": 0.15492957746478872
+    }
+  },
+  "correlations": {
+    "execution_time_ms": {
+      "execution_time_ms": 1.0,
+      "complexity": -0.1199745457863408,
+      "size_bytes": -0.04796672114005029,
+      "line_count": -0.04800590600937803,
+      "matches_found": -0.03986049247832364,
+      "accuracy_score": -0.0452714902760591
+    },
+    "complexity": {
+      "execution_time_ms": -0.1199745457863408,
+      "complexity": 1.0,
+      "size_bytes": 2.996514437586639e-17,
+      "line_count": 4.914698193929287e-18,
+      "matches_found": -0.040804567177212765,
+      "accuracy_score": -0.06408403006522052
+    },
+    "size_bytes": {
+      "execution_time_ms": -0.04796672114005029,
+      "complexity": 2.996514437586639e-17,
+      "size_bytes": 1.0,
+      "line_count": 0.9999979831402982,
+      "matches_found": -0.07210255454040802,
+      "accuracy_score": -0.06549788210734922
+    },
+    "line_count": {
+      "execution_time_ms": -0.04800590600937803,
+      "complexity": 4.914698193929287e-18,
+      "size_bytes": 0.9999979831402982,
+      "line_count": 1.0,
+      "matches_found": -0.07210749380015387,
+      "accuracy_score": -0.06550236892552913
+    },
+    "matches_found": {
+      "execution_time_ms": -0.03986049247832364,
+      "complexity": -0.040804567177212765,
+      "size_bytes": -0.07210255454040802,
+      "line_count": -0.07210749380015387,
+      "matches_found": 1.0,
+      "accuracy_score": 0.9645740712442186
+    },
+    "accuracy_score": {
+      "execution_time_ms": -0.0452714902760591,
+      "complexity": -0.06408403006522052,
+      "size_bytes": -0.06549788210734922,
+      "line_count": -0.06550236892552913,
+      "matches_found": 0.9645740712442186,
+      "accuracy_score": 1.0
+    }
+  }
+}

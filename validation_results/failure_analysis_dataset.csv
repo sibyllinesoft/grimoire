@@ -1,0 +1,4032 @@
+failure_id,tool_name,query_id,dataset_name,failure_category,failure_type,error_message,root_cause,tool_requires_spi,tool_interface_type,tool_status
+sripgrep_literal_async_rust_web_service,sripgrep,literal_async,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTION",True,spi_service,available
+sripgrep_literal_async_ml_service,sripgrep,literal_async,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_literal_async_dashboard,sripgrep,literal_async,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_literal_async_user_service,sripgrep,literal_async,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_literal_async_application,sripgrep,literal_async,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_literal_error_rust_web_service,sripgrep,literal_error,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTION",True,spi_service,available
+sripgrep_literal_error_ml_service,sripgrep,literal_error,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_literal_error_dashboard,sripgrep,literal_error,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_literal_error_user_service,sripgrep,literal_error,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_literal_error_application,sripgrep,literal_error,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_literal_import_rust_web_service,sripgrep,literal_import,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTION",True,spi_service,available
+sripgrep_literal_import_ml_service,sripgrep,literal_import,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_literal_import_dashboard,sripgrep,literal_import,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_literal_import_user_service,sripgrep,literal_import,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_literal_import_application,sripgrep,literal_import,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_regex_function_rust_web_service,sripgrep,regex_function,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTION",True,spi_service,available
+sripgrep_regex_function_ml_service,sripgrep,regex_function,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_regex_function_dashboard,sripgrep,regex_function,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_regex_function_user_service,sripgrep,regex_function,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_regex_function_application,sripgrep,regex_function,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_regex_sql_query_rust_web_service,sripgrep,regex_sql_query,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTION",True,spi_service,available
+sripgrep_regex_sql_query_ml_service,sripgrep,regex_sql_query,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_regex_sql_query_dashboard,sripgrep,regex_sql_query,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_regex_sql_query_user_service,sripgrep,regex_sql_query,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_regex_sql_query_application,sripgrep,regex_sql_query,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_regex_error_handling_rust_web_service,sripgrep,regex_error_handling,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTION",True,spi_service,available
+sripgrep_regex_error_handling_ml_service,sripgrep,regex_error_handling,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_regex_error_handling_dashboard,sripgrep,regex_error_handling,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_regex_error_handling_user_service,sripgrep,regex_error_handling,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_regex_error_handling_application,sripgrep,regex_error_handling,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_semantic_auth_rust_web_service,sripgrep,semantic_auth,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTION",True,spi_service,available
+sripgrep_semantic_auth_ml_service,sripgrep,semantic_auth,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_semantic_auth_dashboard,sripgrep,semantic_auth,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_semantic_auth_user_service,sripgrep,semantic_auth,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_semantic_auth_application,sripgrep,semantic_auth,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_semantic_database_rust_web_service,sripgrep,semantic_database,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTION",True,spi_service,available
+sripgrep_semantic_database_ml_service,sripgrep,semantic_database,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_semantic_database_dashboard,sripgrep,semantic_database,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_semantic_database_user_service,sripgrep,semantic_database,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_semantic_database_application,sripgrep,semantic_database,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_semantic_async_processing_rust_web_service,sripgrep,semantic_async_processing,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTION",True,spi_service,available
+sripgrep_semantic_async_processing_ml_service,sripgrep,semantic_async_processing,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_semantic_async_processing_dashboard,sripgrep,semantic_async_processing,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_semantic_async_processing_user_service,sripgrep,semantic_async_processing,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_semantic_async_processing_application,sripgrep,semantic_async_processing,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_perf_loops_rust_web_service,sripgrep,perf_loops,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTION",True,spi_service,available
+sripgrep_perf_loops_ml_service,sripgrep,perf_loops,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_perf_loops_dashboard,sripgrep,perf_loops,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_perf_loops_user_service,sripgrep,perf_loops,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_perf_loops_application,sripgrep,perf_loops,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_perf_memory_rust_web_service,sripgrep,perf_memory,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTION",True,spi_service,available
+sripgrep_perf_memory_ml_service,sripgrep,perf_memory,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_perf_memory_dashboard,sripgrep,perf_memory,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QU",True,spi_service,available
+sripgrep_perf_memory_user_service,sripgrep,perf_memory,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+sripgrep_perf_memory_application,sripgrep,perf_memory,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <QUERY>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <",True,spi_service,available
+scontext_literal_async_rust_web_service,scontext,literal_async,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTION",True,spi_service,available
+scontext_literal_async_ml_service,scontext,literal_async,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_literal_async_dashboard,scontext,literal_async,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_literal_async_user_service,scontext,literal_async,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_literal_async_application,scontext,literal_async,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_literal_error_rust_web_service,scontext,literal_error,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTION",True,spi_service,available
+scontext_literal_error_ml_service,scontext,literal_error,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_literal_error_dashboard,scontext,literal_error,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_literal_error_user_service,scontext,literal_error,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_literal_error_application,scontext,literal_error,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_literal_import_rust_web_service,scontext,literal_import,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTION",True,spi_service,available
+scontext_literal_import_ml_service,scontext,literal_import,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_literal_import_dashboard,scontext,literal_import,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_literal_import_user_service,scontext,literal_import,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_literal_import_application,scontext,literal_import,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_regex_function_rust_web_service,scontext,regex_function,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTION",True,spi_service,available
+scontext_regex_function_ml_service,scontext,regex_function,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_regex_function_dashboard,scontext,regex_function,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_regex_function_user_service,scontext,regex_function,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_regex_function_application,scontext,regex_function,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_regex_sql_query_rust_web_service,scontext,regex_sql_query,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTION",True,spi_service,available
+scontext_regex_sql_query_ml_service,scontext,regex_sql_query,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_regex_sql_query_dashboard,scontext,regex_sql_query,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_regex_sql_query_user_service,scontext,regex_sql_query,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_regex_sql_query_application,scontext,regex_sql_query,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_regex_error_handling_rust_web_service,scontext,regex_error_handling,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTION",True,spi_service,available
+scontext_regex_error_handling_ml_service,scontext,regex_error_handling,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_regex_error_handling_dashboard,scontext,regex_error_handling,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_regex_error_handling_user_service,scontext,regex_error_handling,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_regex_error_handling_application,scontext,regex_error_handling,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_semantic_auth_rust_web_service,scontext,semantic_auth,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTION",True,spi_service,available
+scontext_semantic_auth_ml_service,scontext,semantic_auth,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_semantic_auth_dashboard,scontext,semantic_auth,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_semantic_auth_user_service,scontext,semantic_auth,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_semantic_auth_application,scontext,semantic_auth,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_semantic_database_rust_web_service,scontext,semantic_database,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTION",True,spi_service,available
+scontext_semantic_database_ml_service,scontext,semantic_database,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_semantic_database_dashboard,scontext,semantic_database,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_semantic_database_user_service,scontext,semantic_database,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_semantic_database_application,scontext,semantic_database,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_semantic_async_processing_rust_web_service,scontext,semantic_async_processing,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTION",True,spi_service,available
+scontext_semantic_async_processing_ml_service,scontext,semantic_async_processing,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_semantic_async_processing_dashboard,scontext,semantic_async_processing,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_semantic_async_processing_user_service,scontext,semantic_async_processing,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_semantic_async_processing_application,scontext,semantic_async_processing,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_perf_loops_rust_web_service,scontext,perf_loops,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTION",True,spi_service,available
+scontext_perf_loops_ml_service,scontext,perf_loops,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_perf_loops_dashboard,scontext,perf_loops,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_perf_loops_user_service,scontext,perf_loops,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_perf_loops_application,scontext,perf_loops,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_perf_memory_rust_web_service,scontext,perf_memory,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: scontext [OPTION",True,spi_service,available
+scontext_perf_memory_ml_service,scontext,perf_memory,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_perf_memory_dashboard,scontext,perf_memory,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: scontext [OPTIONS]
+
+Fo",True,spi_service,available
+scontext_perf_memory_user_service,scontext,perf_memory,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+scontext_perf_memory_application,scontext,perf_memory,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: scontext [OPTIONS]
+
+",True,spi_service,available
+spatch_literal_async_rust_web_service,spatch,literal_async,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help",True,spi_service,available
+spatch_literal_async_ml_service,spatch,literal_async,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help",True,spi_service,available
+spatch_literal_async_dashboard,spatch,literal_async,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help",True,spi_service,available
+spatch_literal_async_user_service,spatch,literal_async,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help",True,spi_service,available
+spatch_literal_async_application,spatch,literal_async,application,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help",True,spi_service,available
+spatch_literal_error_rust_web_service,spatch,literal_error,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help",True,spi_service,available
+spatch_literal_error_ml_service,spatch,literal_error,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help",True,spi_service,available
+spatch_literal_error_dashboard,spatch,literal_error,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help",True,spi_service,available
+spatch_literal_error_user_service,spatch,literal_error,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help",True,spi_service,available
+spatch_literal_error_application,spatch,literal_error,application,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help",True,spi_service,available
+spatch_literal_import_rust_web_service,spatch,literal_import,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+spatch_literal_import_ml_service,spatch,literal_import,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+spatch_literal_import_dashboard,spatch,literal_import,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+spatch_literal_import_user_service,spatch,literal_import,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+spatch_literal_import_application,spatch,literal_import,application,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+spatch_regex_function_rust_web_service,spatch,regex_function,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--h",True,spi_service,available
+spatch_regex_function_ml_service,spatch,regex_function,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--h",True,spi_service,available
+spatch_regex_function_dashboard,spatch,regex_function,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--h",True,spi_service,available
+spatch_regex_function_user_service,spatch,regex_function,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--h",True,spi_service,available
+spatch_regex_function_application,spatch,regex_function,application,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--h",True,spi_service,available
+spatch_regex_sql_query_rust_web_service,spatch,regex_sql_query,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: spatch [OPTIONS]
+
+For more ",True,spi_service,available
+spatch_regex_sql_query_ml_service,spatch,regex_sql_query,ml_service,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: spatch [OPTIONS]
+
+For more ",True,spi_service,available
+spatch_regex_sql_query_dashboard,spatch,regex_sql_query,dashboard,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: spatch [OPTIONS]
+
+For more ",True,spi_service,available
+spatch_regex_sql_query_user_service,spatch,regex_sql_query,user_service,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: spatch [OPTIONS]
+
+For more ",True,spi_service,available
+spatch_regex_sql_query_application,spatch,regex_sql_query,application,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: spatch [OPTIONS]
+
+For more ",True,spi_service,available
+spatch_regex_error_handling_rust_web_service,spatch,regex_error_handling,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: spatch [OPTIONS]
+
+For more informat",True,spi_service,available
+spatch_regex_error_handling_ml_service,spatch,regex_error_handling,ml_service,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: spatch [OPTIONS]
+
+For more informat",True,spi_service,available
+spatch_regex_error_handling_dashboard,spatch,regex_error_handling,dashboard,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: spatch [OPTIONS]
+
+For more informat",True,spi_service,available
+spatch_regex_error_handling_user_service,spatch,regex_error_handling,user_service,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: spatch [OPTIONS]
+
+For more informat",True,spi_service,available
+spatch_regex_error_handling_application,spatch,regex_error_handling,application,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: spatch [OPTIONS]
+
+For more informat",True,spi_service,available
+spatch_semantic_auth_rust_web_service,spatch,semantic_auth,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: spatch [OPTIONS]
+
+For m",True,spi_service,available
+spatch_semantic_auth_ml_service,spatch,semantic_auth,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: spatch [OPTIONS]
+
+For m",True,spi_service,available
+spatch_semantic_auth_dashboard,spatch,semantic_auth,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: spatch [OPTIONS]
+
+For m",True,spi_service,available
+spatch_semantic_auth_user_service,spatch,semantic_auth,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: spatch [OPTIONS]
+
+For m",True,spi_service,available
+spatch_semantic_auth_application,spatch,semantic_auth,application,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: spatch [OPTIONS]
+
+For m",True,spi_service,available
+spatch_semantic_database_rust_web_service,spatch,semantic_database,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: spatch [OPTIONS]
+
+For more in",True,spi_service,available
+spatch_semantic_database_ml_service,spatch,semantic_database,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: spatch [OPTIONS]
+
+For more in",True,spi_service,available
+spatch_semantic_database_dashboard,spatch,semantic_database,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: spatch [OPTIONS]
+
+For more in",True,spi_service,available
+spatch_semantic_database_user_service,spatch,semantic_database,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: spatch [OPTIONS]
+
+For more in",True,spi_service,available
+spatch_semantic_database_application,spatch,semantic_database,application,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: spatch [OPTIONS]
+
+For more in",True,spi_service,available
+spatch_semantic_async_processing_rust_web_service,spatch,semantic_async_processing,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: spatch [OPTIONS]
+
+For mor",True,spi_service,available
+spatch_semantic_async_processing_ml_service,spatch,semantic_async_processing,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: spatch [OPTIONS]
+
+For mor",True,spi_service,available
+spatch_semantic_async_processing_dashboard,spatch,semantic_async_processing,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: spatch [OPTIONS]
+
+For mor",True,spi_service,available
+spatch_semantic_async_processing_user_service,spatch,semantic_async_processing,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: spatch [OPTIONS]
+
+For mor",True,spi_service,available
+spatch_semantic_async_processing_application,spatch,semantic_async_processing,application,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: spatch [OPTIONS]
+
+For mor",True,spi_service,available
+spatch_perf_loops_rust_web_service,spatch,perf_loops,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '-",True,spi_service,available
+spatch_perf_loops_ml_service,spatch,perf_loops,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '-",True,spi_service,available
+spatch_perf_loops_dashboard,spatch,perf_loops,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '-",True,spi_service,available
+spatch_perf_loops_user_service,spatch,perf_loops,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '-",True,spi_service,available
+spatch_perf_loops_application,spatch,perf_loops,application,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '-",True,spi_service,available
+spatch_perf_memory_rust_web_service,spatch,perf_memory,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+spatch_perf_memory_ml_service,spatch,perf_memory,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+spatch_perf_memory_dashboard,spatch,perf_memory,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+spatch_perf_memory_user_service,spatch,perf_memory,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+spatch_perf_memory_application,spatch,perf_memory,application,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: spatch [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+simpact_literal_async_rust_web_service,simpact,literal_async,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more infor",True,spi_service,available
+simpact_literal_async_ml_service,simpact,literal_async,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more infor",True,spi_service,available
+simpact_literal_async_dashboard,simpact,literal_async,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more infor",True,spi_service,available
+simpact_literal_async_user_service,simpact,literal_async,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more infor",True,spi_service,available
+simpact_literal_async_application,simpact,literal_async,application,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more infor",True,spi_service,available
+simpact_literal_error_rust_web_service,simpact,literal_error,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more infor",True,spi_service,available
+simpact_literal_error_ml_service,simpact,literal_error,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more infor",True,spi_service,available
+simpact_literal_error_dashboard,simpact,literal_error,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more infor",True,spi_service,available
+simpact_literal_error_user_service,simpact,literal_error,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more infor",True,spi_service,available
+simpact_literal_error_application,simpact,literal_error,application,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more infor",True,spi_service,available
+simpact_literal_import_rust_web_service,simpact,literal_import,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more info",True,spi_service,available
+simpact_literal_import_ml_service,simpact,literal_import,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more info",True,spi_service,available
+simpact_literal_import_dashboard,simpact,literal_import,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more info",True,spi_service,available
+simpact_literal_import_user_service,simpact,literal_import,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more info",True,spi_service,available
+simpact_literal_import_application,simpact,literal_import,application,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more info",True,spi_service,available
+simpact_regex_function_rust_web_service,simpact,regex_function,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more in",True,spi_service,available
+simpact_regex_function_ml_service,simpact,regex_function,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more in",True,spi_service,available
+simpact_regex_function_dashboard,simpact,regex_function,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more in",True,spi_service,available
+simpact_regex_function_user_service,simpact,regex_function,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more in",True,spi_service,available
+simpact_regex_function_application,simpact,regex_function,application,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more in",True,spi_service,available
+simpact_regex_sql_query_rust_web_service,simpact,regex_sql_query,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: simpact [OPTIONS] --target ",True,spi_service,available
+simpact_regex_sql_query_ml_service,simpact,regex_sql_query,ml_service,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: simpact [OPTIONS] --target ",True,spi_service,available
+simpact_regex_sql_query_dashboard,simpact,regex_sql_query,dashboard,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: simpact [OPTIONS] --target ",True,spi_service,available
+simpact_regex_sql_query_user_service,simpact,regex_sql_query,user_service,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: simpact [OPTIONS] --target ",True,spi_service,available
+simpact_regex_sql_query_application,simpact,regex_sql_query,application,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: simpact [OPTIONS] --target ",True,spi_service,available
+simpact_regex_error_handling_rust_web_service,simpact,regex_error_handling,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: simpact [OPTIONS] --target <TARGET>",True,spi_service,available
+simpact_regex_error_handling_ml_service,simpact,regex_error_handling,ml_service,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: simpact [OPTIONS] --target <TARGET>",True,spi_service,available
+simpact_regex_error_handling_dashboard,simpact,regex_error_handling,dashboard,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: simpact [OPTIONS] --target <TARGET>",True,spi_service,available
+simpact_regex_error_handling_user_service,simpact,regex_error_handling,user_service,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: simpact [OPTIONS] --target <TARGET>",True,spi_service,available
+simpact_regex_error_handling_application,simpact,regex_error_handling,application,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: simpact [OPTIONS] --target <TARGET>",True,spi_service,available
+simpact_semantic_auth_rust_web_service,simpact,semantic_auth,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: simpact [OPTIONS] --tar",True,spi_service,available
+simpact_semantic_auth_ml_service,simpact,semantic_auth,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: simpact [OPTIONS] --tar",True,spi_service,available
+simpact_semantic_auth_dashboard,simpact,semantic_auth,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: simpact [OPTIONS] --tar",True,spi_service,available
+simpact_semantic_auth_user_service,simpact,semantic_auth,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: simpact [OPTIONS] --tar",True,spi_service,available
+simpact_semantic_auth_application,simpact,semantic_auth,application,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: simpact [OPTIONS] --tar",True,spi_service,available
+simpact_semantic_database_rust_web_service,simpact,semantic_database,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: simpact [OPTIONS] --target <T",True,spi_service,available
+simpact_semantic_database_ml_service,simpact,semantic_database,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: simpact [OPTIONS] --target <T",True,spi_service,available
+simpact_semantic_database_dashboard,simpact,semantic_database,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: simpact [OPTIONS] --target <T",True,spi_service,available
+simpact_semantic_database_user_service,simpact,semantic_database,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: simpact [OPTIONS] --target <T",True,spi_service,available
+simpact_semantic_database_application,simpact,semantic_database,application,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: simpact [OPTIONS] --target <T",True,spi_service,available
+simpact_semantic_async_processing_rust_web_service,simpact,semantic_async_processing,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: simpact [OPTIONS] --targe",True,spi_service,available
+simpact_semantic_async_processing_ml_service,simpact,semantic_async_processing,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: simpact [OPTIONS] --targe",True,spi_service,available
+simpact_semantic_async_processing_dashboard,simpact,semantic_async_processing,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: simpact [OPTIONS] --targe",True,spi_service,available
+simpact_semantic_async_processing_user_service,simpact,semantic_async_processing,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: simpact [OPTIONS] --targe",True,spi_service,available
+simpact_semantic_async_processing_application,simpact,semantic_async_processing,application,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: simpact [OPTIONS] --targe",True,spi_service,available
+simpact_perf_loops_rust_web_service,simpact,perf_loops,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more ",True,spi_service,available
+simpact_perf_loops_ml_service,simpact,perf_loops,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more ",True,spi_service,available
+simpact_perf_loops_dashboard,simpact,perf_loops,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more ",True,spi_service,available
+simpact_perf_loops_user_service,simpact,perf_loops,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more ",True,spi_service,available
+simpact_perf_loops_application,simpact,perf_loops,application,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more ",True,spi_service,available
+simpact_perf_memory_rust_web_service,simpact,perf_memory,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more info",True,spi_service,available
+simpact_perf_memory_ml_service,simpact,perf_memory,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more info",True,spi_service,available
+simpact_perf_memory_dashboard,simpact,perf_memory,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more info",True,spi_service,available
+simpact_perf_memory_user_service,simpact,perf_memory,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more info",True,spi_service,available
+simpact_perf_memory_application,simpact,perf_memory,application,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: simpact [OPTIONS] --target <TARGET>
+
+For more info",True,spi_service,available
+sgraph_literal_async_rust_web_service,sgraph,literal_async,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+",True,spi_service,available
+sgraph_literal_async_ml_service,sgraph,literal_async,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+",True,spi_service,available
+sgraph_literal_async_dashboard,sgraph,literal_async,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+",True,spi_service,available
+sgraph_literal_async_user_service,sgraph,literal_async,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+",True,spi_service,available
+sgraph_literal_async_application,sgraph,literal_async,application,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+",True,spi_service,available
+sgraph_literal_error_rust_web_service,sgraph,literal_error,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+",True,spi_service,available
+sgraph_literal_error_ml_service,sgraph,literal_error,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+",True,spi_service,available
+sgraph_literal_error_dashboard,sgraph,literal_error,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+",True,spi_service,available
+sgraph_literal_error_user_service,sgraph,literal_error,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+",True,spi_service,available
+sgraph_literal_error_application,sgraph,literal_error,application,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+",True,spi_service,available
+sgraph_literal_import_rust_web_service,sgraph,literal_import,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>",True,spi_service,available
+sgraph_literal_import_ml_service,sgraph,literal_import,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>",True,spi_service,available
+sgraph_literal_import_dashboard,sgraph,literal_import,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>",True,spi_service,available
+sgraph_literal_import_user_service,sgraph,literal_import,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>",True,spi_service,available
+sgraph_literal_import_application,sgraph,literal_import,application,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>",True,spi_service,available
+sgraph_regex_function_rust_web_service,sgraph,regex_function,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURC",True,spi_service,available
+sgraph_regex_function_ml_service,sgraph,regex_function,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURC",True,spi_service,available
+sgraph_regex_function_dashboard,sgraph,regex_function,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURC",True,spi_service,available
+sgraph_regex_function_user_service,sgraph,regex_function,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURC",True,spi_service,available
+sgraph_regex_function_application,sgraph,regex_function,application,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURC",True,spi_service,available
+sgraph_regex_sql_query_rust_web_service,sgraph,regex_sql_query,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: sgraph [OPTIONS] --query <Q",True,spi_service,available
+sgraph_regex_sql_query_ml_service,sgraph,regex_sql_query,ml_service,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: sgraph [OPTIONS] --query <Q",True,spi_service,available
+sgraph_regex_sql_query_dashboard,sgraph,regex_sql_query,dashboard,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: sgraph [OPTIONS] --query <Q",True,spi_service,available
+sgraph_regex_sql_query_user_service,sgraph,regex_sql_query,user_service,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: sgraph [OPTIONS] --query <Q",True,spi_service,available
+sgraph_regex_sql_query_application,sgraph,regex_sql_query,application,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: sgraph [OPTIONS] --query <Q",True,spi_service,available
+sgraph_regex_error_handling_rust_web_service,sgraph,regex_error_handling,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --",True,spi_service,available
+sgraph_regex_error_handling_ml_service,sgraph,regex_error_handling,ml_service,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --",True,spi_service,available
+sgraph_regex_error_handling_dashboard,sgraph,regex_error_handling,dashboard,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --",True,spi_service,available
+sgraph_regex_error_handling_user_service,sgraph,regex_error_handling,user_service,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --",True,spi_service,available
+sgraph_regex_error_handling_application,sgraph,regex_error_handling,application,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --",True,spi_service,available
+sgraph_semantic_auth_rust_web_service,sgraph,semantic_auth,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: sgraph [OPTIONS] --quer",True,spi_service,available
+sgraph_semantic_auth_ml_service,sgraph,semantic_auth,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: sgraph [OPTIONS] --quer",True,spi_service,available
+sgraph_semantic_auth_dashboard,sgraph,semantic_auth,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: sgraph [OPTIONS] --quer",True,spi_service,available
+sgraph_semantic_auth_user_service,sgraph,semantic_auth,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: sgraph [OPTIONS] --quer",True,spi_service,available
+sgraph_semantic_auth_application,sgraph,semantic_auth,application,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: sgraph [OPTIONS] --quer",True,spi_service,available
+sgraph_semantic_database_rust_web_service,sgraph,semantic_database,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: sgraph [OPTIONS] --query <QUE",True,spi_service,available
+sgraph_semantic_database_ml_service,sgraph,semantic_database,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: sgraph [OPTIONS] --query <QUE",True,spi_service,available
+sgraph_semantic_database_dashboard,sgraph,semantic_database,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: sgraph [OPTIONS] --query <QUE",True,spi_service,available
+sgraph_semantic_database_user_service,sgraph,semantic_database,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: sgraph [OPTIONS] --query <QUE",True,spi_service,available
+sgraph_semantic_database_application,sgraph,semantic_database,application,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: sgraph [OPTIONS] --query <QUE",True,spi_service,available
+sgraph_semantic_async_processing_rust_web_service,sgraph,semantic_async_processing,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: sgraph [OPTIONS] --query ",True,spi_service,available
+sgraph_semantic_async_processing_ml_service,sgraph,semantic_async_processing,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: sgraph [OPTIONS] --query ",True,spi_service,available
+sgraph_semantic_async_processing_dashboard,sgraph,semantic_async_processing,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: sgraph [OPTIONS] --query ",True,spi_service,available
+sgraph_semantic_async_processing_user_service,sgraph,semantic_async_processing,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: sgraph [OPTIONS] --query ",True,spi_service,available
+sgraph_semantic_async_processing_application,sgraph,semantic_async_processing,application,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: sgraph [OPTIONS] --query ",True,spi_service,available
+sgraph_perf_loops_rust_web_service,sgraph,perf_loops,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOU",True,spi_service,available
+sgraph_perf_loops_ml_service,sgraph,perf_loops,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOU",True,spi_service,available
+sgraph_perf_loops_dashboard,sgraph,perf_loops,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOU",True,spi_service,available
+sgraph_perf_loops_user_service,sgraph,perf_loops,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOU",True,spi_service,available
+sgraph_perf_loops_application,sgraph,perf_loops,application,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOU",True,spi_service,available
+sgraph_perf_memory_rust_web_service,sgraph,perf_memory,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>",True,spi_service,available
+sgraph_perf_memory_ml_service,sgraph,perf_memory,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>",True,spi_service,available
+sgraph_perf_memory_dashboard,sgraph,perf_memory,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>",True,spi_service,available
+sgraph_perf_memory_user_service,sgraph,perf_memory,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>",True,spi_service,available
+sgraph_perf_memory_application,sgraph,perf_memory,application,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: sgraph [OPTIONS] --query <QUERY> --source <SOURCE>",True,spi_service,available
+shealth_literal_async_rust_web_service,shealth,literal_async,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+shealth_literal_async_ml_service,shealth,literal_async,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+shealth_literal_async_dashboard,shealth,literal_async,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+shealth_literal_async_user_service,shealth,literal_async,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+shealth_literal_async_application,shealth,literal_async,application,interface_mismatch,execution_failure,"error: unexpected argument 'async' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'async' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+shealth_literal_error_rust_web_service,shealth,literal_error,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+shealth_literal_error_ml_service,shealth,literal_error,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+shealth_literal_error_dashboard,shealth,literal_error,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+shealth_literal_error_user_service,shealth,literal_error,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+shealth_literal_error_application,shealth,literal_error,application,interface_mismatch,execution_failure,"error: unexpected argument 'Error' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'Error' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--hel",True,spi_service,available
+shealth_literal_import_rust_web_service,shealth,literal_import,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--he",True,spi_service,available
+shealth_literal_import_ml_service,shealth,literal_import,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--he",True,spi_service,available
+shealth_literal_import_dashboard,shealth,literal_import,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--he",True,spi_service,available
+shealth_literal_import_user_service,shealth,literal_import,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--he",True,spi_service,available
+shealth_literal_import_application,shealth,literal_import,application,interface_mismatch,execution_failure,"error: unexpected argument 'import' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'import' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--he",True,spi_service,available
+shealth_regex_function_rust_web_service,shealth,regex_function,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--",True,spi_service,available
+shealth_regex_function_ml_service,shealth,regex_function,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--",True,spi_service,available
+shealth_regex_function_dashboard,shealth,regex_function,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--",True,spi_service,available
+shealth_regex_function_user_service,shealth,regex_function,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--",True,spi_service,available
+shealth_regex_function_application,shealth,regex_function,application,interface_mismatch,execution_failure,"error: unexpected argument 'fn\s+\w+' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'fn\s+\w+' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--",True,spi_service,available
+shealth_regex_sql_query_rust_web_service,shealth,regex_sql_query,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: shealth [OPTIONS]
+
+For more",True,spi_service,available
+shealth_regex_sql_query_ml_service,shealth,regex_sql_query,ml_service,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: shealth [OPTIONS]
+
+For more",True,spi_service,available
+shealth_regex_sql_query_dashboard,shealth,regex_sql_query,dashboard,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: shealth [OPTIONS]
+
+For more",True,spi_service,available
+shealth_regex_sql_query_user_service,shealth,regex_sql_query,user_service,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: shealth [OPTIONS]
+
+For more",True,spi_service,available
+shealth_regex_sql_query_application,shealth,regex_sql_query,application,interface_mismatch,execution_failure,"error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(SELECT|INSERT|UPDATE|DELETE)' found
+
+Usage: shealth [OPTIONS]
+
+For more",True,spi_service,available
+shealth_regex_error_handling_rust_web_service,shealth,regex_error_handling,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: shealth [OPTIONS]
+
+For more informa",True,spi_service,available
+shealth_regex_error_handling_ml_service,shealth,regex_error_handling,ml_service,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: shealth [OPTIONS]
+
+For more informa",True,spi_service,available
+shealth_regex_error_handling_dashboard,shealth,regex_error_handling,dashboard,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: shealth [OPTIONS]
+
+For more informa",True,spi_service,available
+shealth_regex_error_handling_user_service,shealth,regex_error_handling,user_service,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: shealth [OPTIONS]
+
+For more informa",True,spi_service,available
+shealth_regex_error_handling_application,shealth,regex_error_handling,application,interface_mismatch,execution_failure,"error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument '(Error|Exception).*\(' found
+
+Usage: shealth [OPTIONS]
+
+For more informa",True,spi_service,available
+shealth_semantic_auth_rust_web_service,shealth,semantic_auth,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: shealth [OPTIONS]
+
+For ",True,spi_service,available
+shealth_semantic_auth_ml_service,shealth,semantic_auth,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: shealth [OPTIONS]
+
+For ",True,spi_service,available
+shealth_semantic_auth_dashboard,shealth,semantic_auth,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: shealth [OPTIONS]
+
+For ",True,spi_service,available
+shealth_semantic_auth_user_service,shealth,semantic_auth,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: shealth [OPTIONS]
+
+For ",True,spi_service,available
+shealth_semantic_auth_application,shealth,semantic_auth,application,interface_mismatch,execution_failure,"error: unexpected argument 'user authentication authorization' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'user authentication authorization' found
+
+Usage: shealth [OPTIONS]
+
+For ",True,spi_service,available
+shealth_semantic_database_rust_web_service,shealth,semantic_database,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: shealth [OPTIONS]
+
+For more i",True,spi_service,available
+shealth_semantic_database_ml_service,shealth,semantic_database,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: shealth [OPTIONS]
+
+For more i",True,spi_service,available
+shealth_semantic_database_dashboard,shealth,semantic_database,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: shealth [OPTIONS]
+
+For more i",True,spi_service,available
+shealth_semantic_database_user_service,shealth,semantic_database,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: shealth [OPTIONS]
+
+For more i",True,spi_service,available
+shealth_semantic_database_application,shealth,semantic_database,application,interface_mismatch,execution_failure,"error: unexpected argument 'database connection pooling' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'database connection pooling' found
+
+Usage: shealth [OPTIONS]
+
+For more i",True,spi_service,available
+shealth_semantic_async_processing_rust_web_service,shealth,semantic_async_processing,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: shealth [OPTIONS]
+
+For mo",True,spi_service,available
+shealth_semantic_async_processing_ml_service,shealth,semantic_async_processing,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: shealth [OPTIONS]
+
+For mo",True,spi_service,available
+shealth_semantic_async_processing_dashboard,shealth,semantic_async_processing,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: shealth [OPTIONS]
+
+For mo",True,spi_service,available
+shealth_semantic_async_processing_user_service,shealth,semantic_async_processing,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: shealth [OPTIONS]
+
+For mo",True,spi_service,available
+shealth_semantic_async_processing_application,shealth,semantic_async_processing,application,interface_mismatch,execution_failure,"error: unexpected argument 'asynchronous request processing' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'asynchronous request processing' found
+
+Usage: shealth [OPTIONS]
+
+For mo",True,spi_service,available
+shealth_perf_loops_rust_web_service,shealth,perf_loops,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '",True,spi_service,available
+shealth_perf_loops_ml_service,shealth,perf_loops,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '",True,spi_service,available
+shealth_perf_loops_dashboard,shealth,perf_loops,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '",True,spi_service,available
+shealth_perf_loops_user_service,shealth,perf_loops,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '",True,spi_service,available
+shealth_perf_loops_application,shealth,perf_loops,application,interface_mismatch,execution_failure,"error: unexpected argument 'for.*in.*{' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'for.*in.*{' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '",True,spi_service,available
+shealth_perf_memory_rust_web_service,shealth,perf_memory,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--he",True,spi_service,available
+shealth_perf_memory_ml_service,shealth,perf_memory,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--he",True,spi_service,available
+shealth_perf_memory_dashboard,shealth,perf_memory,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--he",True,spi_service,available
+shealth_perf_memory_user_service,shealth,perf_memory,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--he",True,spi_service,available
+shealth_perf_memory_application,shealth,perf_memory,application,interface_mismatch,execution_failure,"error: unexpected argument 'malloc' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'malloc' found
+
+Usage: shealth [OPTIONS]
+
+For more information, try '--he",True,spi_service,available
+sdoc_literal_async_rust_web_service,sdoc,literal_async,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <",True,spi_service,available
+sdoc_literal_async_ml_service,sdoc,literal_async,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_literal_async_dashboard,sdoc,literal_async,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_literal_async_user_service,sdoc,literal_async,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_literal_async_application,sdoc,literal_async,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_literal_error_rust_web_service,sdoc,literal_error,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <",True,spi_service,available
+sdoc_literal_error_ml_service,sdoc,literal_error,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_literal_error_dashboard,sdoc,literal_error,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_literal_error_user_service,sdoc,literal_error,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_literal_error_application,sdoc,literal_error,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_literal_import_rust_web_service,sdoc,literal_import,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <",True,spi_service,available
+sdoc_literal_import_ml_service,sdoc,literal_import,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_literal_import_dashboard,sdoc,literal_import,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_literal_import_user_service,sdoc,literal_import,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_literal_import_application,sdoc,literal_import,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_regex_function_rust_web_service,sdoc,regex_function,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <",True,spi_service,available
+sdoc_regex_function_ml_service,sdoc,regex_function,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_regex_function_dashboard,sdoc,regex_function,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_regex_function_user_service,sdoc,regex_function,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_regex_function_application,sdoc,regex_function,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_regex_sql_query_rust_web_service,sdoc,regex_sql_query,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <",True,spi_service,available
+sdoc_regex_sql_query_ml_service,sdoc,regex_sql_query,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_regex_sql_query_dashboard,sdoc,regex_sql_query,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_regex_sql_query_user_service,sdoc,regex_sql_query,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_regex_sql_query_application,sdoc,regex_sql_query,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_regex_error_handling_rust_web_service,sdoc,regex_error_handling,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <",True,spi_service,available
+sdoc_regex_error_handling_ml_service,sdoc,regex_error_handling,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_regex_error_handling_dashboard,sdoc,regex_error_handling,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_regex_error_handling_user_service,sdoc,regex_error_handling,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_regex_error_handling_application,sdoc,regex_error_handling,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_semantic_auth_rust_web_service,sdoc,semantic_auth,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <",True,spi_service,available
+sdoc_semantic_auth_ml_service,sdoc,semantic_auth,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_semantic_auth_dashboard,sdoc,semantic_auth,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_semantic_auth_user_service,sdoc,semantic_auth,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_semantic_auth_application,sdoc,semantic_auth,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_semantic_database_rust_web_service,sdoc,semantic_database,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <",True,spi_service,available
+sdoc_semantic_database_ml_service,sdoc,semantic_database,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_semantic_database_dashboard,sdoc,semantic_database,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_semantic_database_user_service,sdoc,semantic_database,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_semantic_database_application,sdoc,semantic_database,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_semantic_async_processing_rust_web_service,sdoc,semantic_async_processing,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <",True,spi_service,available
+sdoc_semantic_async_processing_ml_service,sdoc,semantic_async_processing,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_semantic_async_processing_dashboard,sdoc,semantic_async_processing,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_semantic_async_processing_user_service,sdoc,semantic_async_processing,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_semantic_async_processing_application,sdoc,semantic_async_processing,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_perf_loops_rust_web_service,sdoc,perf_loops,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <",True,spi_service,available
+sdoc_perf_loops_ml_service,sdoc,perf_loops,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_perf_loops_dashboard,sdoc,perf_loops,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_perf_loops_user_service,sdoc,perf_loops,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_perf_loops_application,sdoc,perf_loops,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_perf_memory_rust_web_service,sdoc,perf_memory,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sdoc [OPTIONS] <",True,spi_service,available
+sdoc_perf_memory_ml_service,sdoc,perf_memory,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_perf_memory_dashboard,sdoc,perf_memory,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sdoc [OPTIONS] <SYMBOL",True,spi_service,available
+sdoc_perf_memory_user_service,sdoc,perf_memory,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sdoc_perf_memory_application,sdoc,perf_memory,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMBOL>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sdoc [OPTIONS] <SYMB",True,spi_service,available
+sqa_literal_async_rust_web_service,sqa,literal_async,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <Q",True,spi_service,available
+sqa_literal_async_ml_service,sqa,literal_async,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_literal_async_dashboard,sqa,literal_async,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_literal_async_user_service,sqa,literal_async,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_literal_async_application,sqa,literal_async,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_literal_error_rust_web_service,sqa,literal_error,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <Q",True,spi_service,available
+sqa_literal_error_ml_service,sqa,literal_error,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_literal_error_dashboard,sqa,literal_error,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_literal_error_user_service,sqa,literal_error,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_literal_error_application,sqa,literal_error,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_literal_import_rust_web_service,sqa,literal_import,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <Q",True,spi_service,available
+sqa_literal_import_ml_service,sqa,literal_import,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_literal_import_dashboard,sqa,literal_import,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_literal_import_user_service,sqa,literal_import,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_literal_import_application,sqa,literal_import,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_regex_function_rust_web_service,sqa,regex_function,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <Q",True,spi_service,available
+sqa_regex_function_ml_service,sqa,regex_function,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_regex_function_dashboard,sqa,regex_function,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_regex_function_user_service,sqa,regex_function,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_regex_function_application,sqa,regex_function,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_regex_sql_query_rust_web_service,sqa,regex_sql_query,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <Q",True,spi_service,available
+sqa_regex_sql_query_ml_service,sqa,regex_sql_query,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_regex_sql_query_dashboard,sqa,regex_sql_query,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_regex_sql_query_user_service,sqa,regex_sql_query,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_regex_sql_query_application,sqa,regex_sql_query,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_regex_error_handling_rust_web_service,sqa,regex_error_handling,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <Q",True,spi_service,available
+sqa_regex_error_handling_ml_service,sqa,regex_error_handling,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_regex_error_handling_dashboard,sqa,regex_error_handling,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_regex_error_handling_user_service,sqa,regex_error_handling,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_regex_error_handling_application,sqa,regex_error_handling,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_semantic_auth_rust_web_service,sqa,semantic_auth,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <Q",True,spi_service,available
+sqa_semantic_auth_ml_service,sqa,semantic_auth,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_semantic_auth_dashboard,sqa,semantic_auth,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_semantic_auth_user_service,sqa,semantic_auth,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_semantic_auth_application,sqa,semantic_auth,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_semantic_database_rust_web_service,sqa,semantic_database,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <Q",True,spi_service,available
+sqa_semantic_database_ml_service,sqa,semantic_database,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_semantic_database_dashboard,sqa,semantic_database,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_semantic_database_user_service,sqa,semantic_database,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_semantic_database_application,sqa,semantic_database,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_semantic_async_processing_rust_web_service,sqa,semantic_async_processing,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <Q",True,spi_service,available
+sqa_semantic_async_processing_ml_service,sqa,semantic_async_processing,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_semantic_async_processing_dashboard,sqa,semantic_async_processing,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_semantic_async_processing_user_service,sqa,semantic_async_processing,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_semantic_async_processing_application,sqa,semantic_async_processing,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_perf_loops_rust_web_service,sqa,perf_loops,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <Q",True,spi_service,available
+sqa_perf_loops_ml_service,sqa,perf_loops,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_perf_loops_dashboard,sqa,perf_loops,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_perf_loops_user_service,sqa,perf_loops,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_perf_loops_application,sqa,perf_loops,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_perf_memory_rust_web_service,sqa,perf_memory,rust_web_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sqa [OPTIONS] <Q",True,spi_service,available
+sqa_perf_memory_ml_service,sqa,perf_memory,ml_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_perf_memory_dashboard,sqa,perf_memory,dashboard,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sqa [OPTIONS] <QUESTIO",True,spi_service,available
+sqa_perf_memory_user_service,sqa,perf_memory,user_service,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+sqa_perf_memory_application,sqa,perf_memory,application,interface_mismatch,execution_failure,"error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUESTION>
+
+For more information, try '--help'.
+","Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sqa [OPTIONS] <QUEST",True,spi_service,available
+find_literal_async_rust_web_service,find,literal_async,rust_web_service,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_literal_async_ml_service,find,literal_async,ml_service,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_literal_async_dashboard,find,literal_async,dashboard,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_literal_async_user_service,find,literal_async,user_service,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_literal_async_application,find,literal_async,application,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_literal_error_rust_web_service,find,literal_error,rust_web_service,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_literal_error_ml_service,find,literal_error,ml_service,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_literal_error_dashboard,find,literal_error,dashboard,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_literal_error_user_service,find,literal_error,user_service,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_literal_error_application,find,literal_error,application,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_literal_import_rust_web_service,find,literal_import,rust_web_service,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_literal_import_ml_service,find,literal_import,ml_service,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_literal_import_dashboard,find,literal_import,dashboard,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_literal_import_user_service,find,literal_import,user_service,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_literal_import_application,find,literal_import,application,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_perf_memory_rust_web_service,find,perf_memory,rust_web_service,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_perf_memory_ml_service,find,perf_memory,ml_service,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_perf_memory_dashboard,find,perf_memory,dashboard,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_perf_memory_user_service,find,perf_memory,user_service,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+find_perf_memory_application,find,perf_memory,application,low_accuracy,low_accuracy,,Low accuracy - pattern matching may be incorrect,False,unknown,unknown
+rg_literal_async_user_service,rg,literal_async,user_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_literal_async_application,rg,literal_async,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_literal_error_ml_service,rg,literal_error,ml_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_literal_error_application,rg,literal_error,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_literal_import_rust_web_service,rg,literal_import,rust_web_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_literal_import_application,rg,literal_import,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_regex_function_ml_service,rg,regex_function,ml_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_regex_function_dashboard,rg,regex_function,dashboard,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_regex_function_user_service,rg,regex_function,user_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_regex_function_application,rg,regex_function,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_regex_sql_query_ml_service,rg,regex_sql_query,ml_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_regex_sql_query_dashboard,rg,regex_sql_query,dashboard,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_regex_sql_query_user_service,rg,regex_sql_query,user_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_regex_sql_query_application,rg,regex_sql_query,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_regex_error_handling_ml_service,rg,regex_error_handling,ml_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_regex_error_handling_application,rg,regex_error_handling,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_perf_loops_rust_web_service,rg,perf_loops,rust_web_service,unknown,execution_failure,"rg: regex parse error:
+    (?:for.*in.*{)
+                 ^
+error: repetition quantifier expects a valid decimal
+","Execution error: rg: regex parse error:
+    (?:for.*in.*{)
+                 ^
+error: repetition quantifier expects a ",False,unknown,unknown
+rg_perf_loops_ml_service,rg,perf_loops,ml_service,unknown,execution_failure,"rg: regex parse error:
+    (?:for.*in.*{)
+                 ^
+error: repetition quantifier expects a valid decimal
+","Execution error: rg: regex parse error:
+    (?:for.*in.*{)
+                 ^
+error: repetition quantifier expects a ",False,unknown,unknown
+rg_perf_loops_dashboard,rg,perf_loops,dashboard,unknown,execution_failure,"rg: regex parse error:
+    (?:for.*in.*{)
+                 ^
+error: repetition quantifier expects a valid decimal
+","Execution error: rg: regex parse error:
+    (?:for.*in.*{)
+                 ^
+error: repetition quantifier expects a ",False,unknown,unknown
+rg_perf_loops_user_service,rg,perf_loops,user_service,unknown,execution_failure,"rg: regex parse error:
+    (?:for.*in.*{)
+                 ^
+error: repetition quantifier expects a valid decimal
+","Execution error: rg: regex parse error:
+    (?:for.*in.*{)
+                 ^
+error: repetition quantifier expects a ",False,unknown,unknown
+rg_perf_loops_application,rg,perf_loops,application,unknown,execution_failure,"rg: regex parse error:
+    (?:for.*in.*{)
+                 ^
+error: repetition quantifier expects a valid decimal
+","Execution error: rg: regex parse error:
+    (?:for.*in.*{)
+                 ^
+error: repetition quantifier expects a ",False,unknown,unknown
+rg_perf_memory_rust_web_service,rg,perf_memory,rust_web_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_perf_memory_ml_service,rg,perf_memory,ml_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_perf_memory_dashboard,rg,perf_memory,dashboard,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_perf_memory_user_service,rg,perf_memory,user_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+rg_perf_memory_application,rg,perf_memory,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_literal_async_user_service,ag,literal_async,user_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_literal_async_application,ag,literal_async,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_literal_error_ml_service,ag,literal_error,ml_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_literal_error_application,ag,literal_error,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_literal_import_rust_web_service,ag,literal_import,rust_web_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_literal_import_application,ag,literal_import,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_regex_function_ml_service,ag,regex_function,ml_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_regex_function_dashboard,ag,regex_function,dashboard,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_regex_function_user_service,ag,regex_function,user_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_regex_function_application,ag,regex_function,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_regex_sql_query_ml_service,ag,regex_sql_query,ml_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_regex_sql_query_dashboard,ag,regex_sql_query,dashboard,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_regex_sql_query_user_service,ag,regex_sql_query,user_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_regex_sql_query_application,ag,regex_sql_query,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_regex_error_handling_ml_service,ag,regex_error_handling,ml_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_regex_error_handling_application,ag,regex_error_handling,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_perf_loops_rust_web_service,ag,perf_loops,rust_web_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_perf_loops_ml_service,ag,perf_loops,ml_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_perf_loops_dashboard,ag,perf_loops,dashboard,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_perf_loops_user_service,ag,perf_loops,user_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_perf_loops_application,ag,perf_loops,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_perf_memory_rust_web_service,ag,perf_memory,rust_web_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_perf_memory_ml_service,ag,perf_memory,ml_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_perf_memory_dashboard,ag,perf_memory,dashboard,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_perf_memory_user_service,ag,perf_memory,user_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+ag_perf_memory_application,ag,perf_memory,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_literal_async_user_service,grep,literal_async,user_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_literal_async_application,grep,literal_async,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_literal_error_ml_service,grep,literal_error,ml_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_literal_error_application,grep,literal_error,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_literal_import_rust_web_service,grep,literal_import,rust_web_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_literal_import_application,grep,literal_import,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_regex_function_ml_service,grep,regex_function,ml_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_regex_function_dashboard,grep,regex_function,dashboard,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_regex_function_user_service,grep,regex_function,user_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_regex_function_application,grep,regex_function,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_regex_sql_query_ml_service,grep,regex_sql_query,ml_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_regex_sql_query_dashboard,grep,regex_sql_query,dashboard,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_regex_sql_query_user_service,grep,regex_sql_query,user_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_regex_sql_query_application,grep,regex_sql_query,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_regex_error_handling_ml_service,grep,regex_error_handling,ml_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_regex_error_handling_application,grep,regex_error_handling,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_perf_loops_rust_web_service,grep,perf_loops,rust_web_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_perf_loops_ml_service,grep,perf_loops,ml_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_perf_loops_dashboard,grep,perf_loops,dashboard,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_perf_loops_user_service,grep,perf_loops,user_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_perf_loops_application,grep,perf_loops,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_perf_memory_rust_web_service,grep,perf_memory,rust_web_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_perf_memory_ml_service,grep,perf_memory,ml_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_perf_memory_dashboard,grep,perf_memory,dashboard,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_perf_memory_user_service,grep,perf_memory,user_service,unknown,execution_failure,,Execution error: ,False,unknown,unknown
+grep_perf_memory_application,grep,perf_memory,application,unknown,execution_failure,,Execution error: ,False,unknown,unknown

@@ -1,0 +1,11 @@
+# Grimoire Tools Validation Report\n**Test Run ID:** validation_20250906_102023\n**Timestamp:** 2025-09-06T10:20:30.327565\n\n## Performance Summary\n- Total Tests: 710\n- Successful: 192 (27.0%)\n- Failed: 518\n- Average Execution Time: 9.81ms\n- P90 Execution Time: 5.15ms\n- P99 Execution Time: 203.10ms\n\n## Failure Analysis\n- execution_failure: 518 cases\n- low_accuracy: 20 cases\n\n### Top Failure Cases\n1. **sripgrep** on rust_web_service (literal_async): Execution error: error: unexpected argument 'validation_test_data/rust_web_service.rs' found
+
+Usage: sripgrep [OPTION\n2. **sripgrep** on ml_service (literal_async): Execution error: error: unexpected argument 'validation_test_data/ml_service.py' found
+
+Usage: sripgrep [OPTIONS] <QU\n3. **sripgrep** on dashboard (literal_async): Execution error: error: unexpected argument 'validation_test_data/dashboard.tsx' found
+
+Usage: sripgrep [OPTIONS] <QU\n4. **sripgrep** on user_service (literal_async): Execution error: error: unexpected argument 'validation_test_data/user_service.go' found
+
+Usage: sripgrep [OPTIONS] <\n5. **sripgrep** on application (literal_async): Execution error: error: unexpected argument 'validation_test_data/application.log' found
+
+Usage: sripgrep [OPTIONS] <\n\n## Baseline Comparison Summary\n- Grimoire tools faster in 28/40 comparisons\n- Grimoire tools more accurate in 8/40 comparisons\n- Median performance ratio: 0.78x\n\n## Tool-Specific Results\n- **sripgrep**: 0.0% success rate, 8.57ms avg time\n- **scontext**: 0.0% success rate, 10.39ms avg time\n- **spatch**: 0.0% success rate, 24.41ms avg time\n- **simpact**: 0.0% success rate, 17.35ms avg time\n- **sgraph**: 0.0% success rate, 11.33ms avg time\n- **shealth**: 0.0% success rate, 9.12ms avg time\n- **sdoc**: 0.0% success rate, 6.91ms avg time\n- **sdiffx**: 100.0% success rate, 5.51ms avg time\n- **sqa**: 0.0% success rate, 13.22ms avg time\n- **srefactor**: 100.0% success rate, 5.77ms avg time\n- **rg**: 35.0% success rate, 3.64ms avg time\n- **ag**: 35.0% success rate, 4.81ms avg time\n- **grep**: 35.0% success rate, 2.78ms avg time\n- **find**: 100.0% success rate, 8.11ms avg time\n
